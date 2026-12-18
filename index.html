@@ -1,14 +1,34 @@
 <include file="@layout/common.html" $title="Madrid 82 — Studio d’architecture" lang="fr">
-    <section class="bg-level-3" aria-labelledby="accueil-titre">
-        <div class="container-c space-y-section grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-            <header class="space-y-6" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
+    <section class="relative isolate flex min-h-[min(44rem,80svh)] items-center overflow-hidden bg-dark text-neutral-0"
+             aria-labelledby="accueil-titre" x-data="{ playing: false }">
+        <video class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+               src="/videos/madrid-82-architecture.mp4" poster="/images/madrid-82/hero-architecture.webp"
+               muted loop playsinline preload="none" aria-hidden="true" x-ref="heroVideo"
+               x-init="if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $el.play().catch(() => {})"
+               x-on:play="playing = true" x-on:pause="playing = false">
+        </video>
+        <div aria-hidden="true"
+             class="pointer-events-none absolute inset-0 bg-dark/65 lg:bg-transparent lg:bg-linear-to-r lg:from-dark/80 lg:via-dark/65 lg:via-65% lg:to-dark/15"></div>
+
+        <div class="container-c space-y-section relative w-full ps-16 lg:ps-20">
+            <header class="max-w-prose space-y-6 lg:max-w-[min(44rem,55vw)]" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
                 <h1 id="accueil-titre" class="h1">Transformer des lieux pour ceux qui les habitent</h1>
-                <p class="p-lg max-w-prose text-level-6">Madrid 82 est un studio d’architecture fictif basé à Madrid. Nous réhabilitons des bâtiments. Et surtout, nous n’existons pas.</p>
+                <p class="p-lg max-w-prose">Madrid 82 est un studio d’architecture fictif basé à Madrid. Nous réhabilitons des bâtiments. Et surtout, nous n’existons pas.</p>
                 <a class="btn btn-primary" href="/page-realisations.html">Découvrir nos réalisations</a>
             </header>
-            <img src="/images/madrid-82/tour-umbral-exterieur.webp" alt="La Tour Umbral au bord d’un parvis planté, avec son jardin ouvert dans les étages"
-                 width="1672" height="941" class="aspect-4/3 w-full rounded-lg object-cover" data-reveal="maskUp" data-reveal-delay="0.12" />
         </div>
+
+        <button type="button"
+                class="btn btn-circle absolute end-4 bottom-4 border-neutral-0/30 bg-dark text-neutral-0 hover:bg-neutral-700 focus-visible:outline-neutral-0 md:end-8 md:bottom-8"
+                aria-label="Lecture de la vidéo de fond" aria-pressed="false" x-cloak x-bind:aria-pressed="playing"
+                x-on:click="$refs.heroVideo.paused ? $refs.heroVideo.play().catch(() => {}) : $refs.heroVideo.pause()">
+            <span x-show="playing" aria-hidden="true">
+                <include file="@comp/icon.html" $icon="lucide/pause.svg" $size="20" />
+            </span>
+            <span x-show="!playing" aria-hidden="true">
+                <include file="@comp/icon.html" $icon="lucide/play.svg" $size="20" />
+            </span>
+        </button>
     </section>
 
     <section class="bg-level-0" aria-labelledby="accueil-projets">
