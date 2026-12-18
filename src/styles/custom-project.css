@@ -24,40 +24,47 @@
 
 .partner-logos {
     --logo-columns: 2;
+    --logo-height: clamp(8rem, 17vw, 14rem);
+}
+
+.partner-logo-grid {
+    display: grid;
     grid-template-columns: repeat(var(--logo-columns), minmax(0, 1fr));
 }
 
-.partner-logos > li {
+.partner-logo-grid > :is(li, .swiper) {
     min-width: 0;
-    height: clamp(8rem, 17vw, 14rem);
+    height: var(--logo-height);
+}
+
+.partner-logo-grid > .swiper {
+    width: 100%;
+}
+
+.partner-logo-grid > :is(li, .swiper):not(:last-child) {
     border-inline-end: 1px solid var(--color-level-4);
+}
+
+.partner-logo-grid > li {
     border-block-end: 1px solid var(--color-level-4);
 }
 
-.partner-logos > li > span {
+.partner-logo-grid :is(li, .swiper-slide) > span {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.375rem;
     height: 100%;
+    padding-inline: 0.75rem;
     text-align: center;
 }
 
-.partner-logos.is-rotating > li {
-    grid-row: 1;
-    border-block-end: 0;
-}
-
-.partner-logos.is-rotating > li:not(.is-visible) {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+.partner-logo-grid .swiper-wrapper {
+    transition-timing-function: linear(0, -0.026 31%, 0 37.5%, 0.1 43%, 0.5 50%, 0.9 57%, 1 62.5%, 1.026 69%, 1 87.5%, 1);
 }
 
 .partner-logo-serif {
-    font-family: var(--font-quote), serif;
+    font-family: "Crimson Pro", serif;
     font-style: italic;
 }
 

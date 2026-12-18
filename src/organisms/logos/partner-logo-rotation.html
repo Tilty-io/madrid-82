@@ -1,34 +1,29 @@
 <section class="bg-level-3" aria-labelledby="accueil-partenaires" x-data="logoRotation">
     <div class="container-c space-y-8 py-16 md:py-24">
-        <div class="flex items-center justify-between gap-4"
-             data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
-            <h2 id="accueil-partenaires" class="h2">Ils nous ont fait confiance</h2>
-            <button type="button" class="btn btn-ghost btn-circle shrink-0" hidden
-                    aria-label="Mettre en pause la rotation des logos" x-bind:hidden="!canRotate"
-                    x-bind:aria-pressed="paused" x-on:click="togglePause()">
-                <span aria-hidden="true" x-show="!paused"><include file="@comp/icon.html" $icon="lucide/pause.svg" $size="18" /></span>
-                <span aria-hidden="true" x-show="paused" x-cloak><include file="@comp/icon.html" $icon="lucide/play.svg" $size="18" /></span>
-            </button>
+        <h2 id="accueil-partenaires" class="h2" data-reveal="maskUp">Ils nous ont fait confiance</h2>
+        <div class="partner-logos relative overflow-hidden rounded-box border border-level-4 bg-level-0 text-level-9" x-ref="viewport"
+             role="group" aria-labelledby="accueil-partenaires" x-bind:tabindex="columns ? 0 : null">
+            <ul class="partner-logo-grid" x-ref="source" role="list">
+                <li><span class="h4 font-extrabold tracking-tight">Vallon.</span></li>
+                <li><span class="h5 uppercase tracking-widest">
+                    <include file="@comp/icon.html" $icon="lucide/layers.svg" $size="27" /> Alvéa
+                </span></li>
+                <li><span class="h4 partner-logo-serif">Casa Olmo</span></li>
+                <li><span class="h4 font-extrabold uppercase">P/LAN</span></li>
+                <li><span class="h5 flex-col uppercase tracking-widest">
+                    <include file="@comp/icon.html" $icon="lucide/waves.svg" $size="28" /> Rivage
+                </span></li>
+                <li><span class="h4 font-extralight tracking-wider">Lanterne</span></li>
+                <li><span class="h5 flex-col font-extrabold">
+                    <include file="@comp/icon.html" $icon="lucide/shapes.svg" $size="28" /> Nido
+                </span></li>
+                <li><span class="h4 partner-logo-serif">Meridiana</span></li>
+                <li><span class="h5 font-extrabold uppercase tracking-tight">Terrain 04</span></li>
+                <li><span class="h5 uppercase tracking-widest">
+                    <include file="@comp/icon.html" $icon="lucide/sparkle.svg" $size="24" /> Alisio
+                </span></li>
+            </ul>
+            <div class="partner-logo-grid" x-ref="tracks" aria-hidden="true" hidden></div>
         </div>
-        <ul class="partner-logos relative grid overflow-hidden rounded-box border border-level-4 bg-level-0 text-level-9" x-ref="list" role="list">
-            <li><span class="h4 font-bold">Vallon.</span></li>
-            <li><span class="h5 uppercase tracking-widest">
-                <include file="@comp/icon.html" $icon="lucide/layers.svg" $size="27" /> Alvéa
-            </span></li>
-            <li><span class="h4 partner-logo-serif">Casa Olmo</span></li>
-            <li><span class="h4 font-extrabold uppercase">P/LAN</span></li>
-            <li><span class="h5 flex-col uppercase tracking-widest">
-                <include file="@comp/icon.html" $icon="lucide/waves.svg" $size="28" /> Rivage
-            </span></li>
-            <li><span class="h4 font-extralight tracking-wider">Lanterne</span></li>
-            <li><span class="h5 flex-col">
-                <include file="@comp/icon.html" $icon="lucide/shapes.svg" $size="28" /> Nido
-            </span></li>
-            <li><span class="h4 partner-logo-serif">Meridiana</span></li>
-            <li><span class="h5 font-extrabold uppercase tracking-tight">Terrain 04</span></li>
-            <li><span class="h5 uppercase tracking-widest">
-                <include file="@comp/icon.html" $icon="lucide/sparkle.svg" $size="24" /> Alisio
-            </span></li>
-        </ul>
     </div>
 </section>
