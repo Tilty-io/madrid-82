@@ -1,6 +1,6 @@
 # Vous avez un projet ?
 
-Même un studio fictif peut avoir un formulaire. Pour essayer celui de Madrid 82, imaginez un bâtiment à transformer, des logements à construire ou un lieu à ouvrir au public. Une localisation inventée et quelques lignes sur ce que vous aimeriez y faire suffisent.
+Même un studio fictif peut avoir un formulaire. Celui-ci fait partie de la démonstration du template. Pour l’essayer, imaginez un bâtiment à transformer, des logements à construire ou un lieu à ouvrir au public. Une localisation inventée et quelques lignes sur ce que vous aimeriez y faire suffisent.
 
 ## Formulaire
 

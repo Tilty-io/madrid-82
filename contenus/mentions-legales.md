@@ -1,6 +1,6 @@
 # Mentions légales
 
-Madrid 82 est un studio d’architecture fictif basé à Madrid. Les membres de l’équipe et les projets présentés ont été imaginés pour cette démonstration.
+Madrid 82 est un studio d’architecture fictif basé à Madrid. Son équipe et ses projets ont été imaginés dans le seul but de montrer un exemple de template de site web.
 
 > Trame à compléter avec les informations vérifiées de l’exploitant du site avant publication.
 

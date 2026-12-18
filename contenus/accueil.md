@@ -4,7 +4,9 @@
 
 Madrid 82 est un studio d’architecture fictif basé à Madrid. Nous réhabilitons des bâtiments. Et surtout, nous n’existons pas.
 
-Nous dessinons aussi des logements et concevons des lieux publics. Dans chaque projet, nous imaginons les usages, les parcours, les heures où le soleil entre et celles où l’on cherche l’ombre.
+Notre seul but est de vous montrer un exemple de template de site web. Inventer tout un studio pour ça n’a pas beaucoup de sens. On a quand même dessiné des logements et conçu des lieux publics.
+
+Dans chaque projet, nous imaginons les usages, les parcours, les heures où le soleil entre et celles où l’on cherche l’ombre.
 
 [Découvrir nos projets](projets/index.md)
 
