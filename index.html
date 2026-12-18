@@ -1,20 +1,20 @@
 <include file="@layout/common.html" $title="Madrid 82 — Studio d’architecture" lang="fr">
     <section class="bg-level-3" aria-labelledby="accueil-titre">
         <div class="container-c space-y-section grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-            <header class="space-y-6">
+            <header class="space-y-6" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
                 <h1 id="accueil-titre" class="h1">Transformer des lieux pour ceux qui les habitent</h1>
                 <p class="p-lg max-w-prose text-level-6">Madrid 82 est un studio d’architecture fictif basé à Madrid. Nous réhabilitons des bâtiments. Et surtout, nous n’existons pas.</p>
                 <a class="btn btn-primary" href="/page-realisations.html">Découvrir nos réalisations</a>
             </header>
             <img src="/images/madrid-82/tour-umbral-exterieur.webp" alt="La Tour Umbral au bord d’un parvis planté, avec son jardin ouvert dans les étages"
-                 width="1672" height="941" class="aspect-4/3 w-full rounded-lg object-cover" />
+                 width="1672" height="941" class="aspect-4/3 w-full rounded-lg object-cover" data-reveal="maskUp" data-reveal-delay="0.12" />
         </div>
     </section>
 
     <section class="container-c space-y-section grid items-center gap-8 lg:grid-cols-2 lg:gap-14" aria-labelledby="accueil-demarche">
         <img src="/images/madrid-82/halle-des-savoirs-interieur.webp" alt="Grandes tables sous la charpente conservée de la Halle des Savoirs"
-             width="1536" height="1024" loading="lazy" decoding="async" class="w-full rounded-lg" />
-        <div class="space-y-5">
+             width="1536" height="1024" loading="lazy" decoding="async" class="w-full rounded-lg" data-reveal="maskUp" />
+        <div class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
             <h2 id="accueil-demarche" class="h2">Une attention à ce qui est déjà là</h2>
             <p class="p max-w-prose text-level-6">Une charpente qui peut servir encore, un terrain qui draine naturellement l’eau ou un arbre qui donne de l’ombre orientent nos décisions dès les premières esquisses.</p>
             <div class="flex flex-wrap gap-3">
@@ -23,4 +23,6 @@
             </div>
         </div>
     </section>
+
+    <include file="@org/logos/partner-logo-rotation.html" />
 </include>

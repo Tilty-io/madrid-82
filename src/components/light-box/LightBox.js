@@ -36,7 +36,7 @@ export class LightBox {
             const element = event.currentTarget;
             
             // Si la lightbox est déjà ouverte, on ne fait rien
-            if (this.instance.built && this.instance.isOpen()) {
+            if (this.instance.lightboxOpen) {
                 return;
             }
 
@@ -46,12 +46,13 @@ export class LightBox {
             let index = 0;
 
             if (galleryName) {
-                galleryElements = $(`${this.selector}[data-gallery="${galleryName}"]`).get();
+                galleryElements = $(this.selector).filter((_, item) => item.dataset.gallery === galleryName).get();
                 index = galleryElements.indexOf(element);
             }
 
             // Mise à jour des éléments et ouverture
             this.instance.setElements(galleryElements);
+            this.instance.once('close', () => element.focus({ preventScroll: true }));
             this.instance.openAt(index);
         });
 

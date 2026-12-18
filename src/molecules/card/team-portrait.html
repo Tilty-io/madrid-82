@@ -2,7 +2,8 @@
   team-portrait.html — Portrait, informations et biographie d’un membre fictif.
   Variables : $photo (nom du WebP), $name, $role, $department, $playlist.
 -->
-<li id="membre-{{$photo}}" class="card h-full scroll-mt-24 overflow-hidden rounded-box bg-level-0" x-data>
+<li id="membre-{{$photo}}" class="card h-full scroll-mt-24 overflow-hidden rounded-box bg-level-0" x-data
+    data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-selector="> :not(dialog)" data-reveal-stagger="0.07">
     <figure>
         <img src="/images/madrid-82/{{$photo}}.webp" alt="" width="1122" height="1402"
              loading="lazy" decoding="async" class="aspect-square w-full object-cover object-[center_28%]" />
@@ -16,7 +17,7 @@
             </div>
         </div>
         <h2 class="h5">
-            <button type="button" class="link link-hover text-left" aria-haspopup="dialog"
+            <button type="button" class="link-underline cursor-pointer text-left" aria-haspopup="dialog"
                     x-on:click="$refs.profile.showModal()">{{$name}}</button>
         </h2>
     </div>

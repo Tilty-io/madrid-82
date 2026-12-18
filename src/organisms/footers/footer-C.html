@@ -8,13 +8,12 @@
     <div class="container mx-auto px-6 py-12 flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-16">
       <slot name="call-to-action">
         <div class="flex-1 space-y-2 text-center md:text-left">
-          <h2 class="h4" data-reveal="maskUp" data-reveal-duration="0.7">Restez dans la boucle</h2>
-          <p class="p-sm max-w-md text-neutral-0/80" data-reveal="fadeUp" data-reveal-delay="0.1">
+          <h2 class="h4">Restez dans la boucle</h2>
+          <p class="p-sm max-w-md text-neutral-0/80">
             Recevez nos dernières actualités, offres et inspirations directement dans votre boîte mail.
           </p>
         </div>
-        <form class="flex w-full max-w-md gap-2" x-data x-on:submit.prevent
-              data-reveal="fadeLeft" data-reveal-delay="0.15" data-reveal-duration="0.7">
+        <form class="flex w-full max-w-md gap-2" x-data x-on:submit.prevent>
           <label class="sr-only" for="newsletter-email-c">Votre adresse e-mail</label>
           <input id="newsletter-email-c" type="email" name="email" placeholder="votre@email.fr" required
                  class="input min-w-0 flex-1 border-neutral-0/50 bg-neutral-0/10 text-neutral-0 placeholder:text-neutral-0/75 focus:border-primary" />
@@ -32,7 +31,7 @@
     <div class="footer sm:footer-horizontal">
 
       <!-- Brand -->
-      <div class="space-y-4" data-reveal="fadeUp" data-reveal-delay="0.05">
+      <div class="space-y-4">
         <a href="/" ty-href="globals.nav.logo.link">
           <img src="/images/madrid-82/logo.svg" alt="Madrid 82" width="160" height="32"
                class="h-8 w-auto brightness-0 invert" />
@@ -46,26 +45,26 @@
         <nav class="flex flex-col items-start gap-2" ty-list-item="colonne">
           <h6 class="footer-title" ty-text="title">Découvrir</h6>
           <div class="contents" ty-list="items">
-            <a class="link link-hover" href="/" ty-list-item="link" ty-href="url" ty-text="label">Accueil</a>
-            <a class="link link-hover" href="/page-doc.html" ty-list-item="ignore">Documentation</a>
+            <a class="link-underline" href="/" ty-list-item="link" ty-href="url" ty-text="label">Accueil</a>
+            <a class="link-underline" href="/page-doc.html" ty-list-item="ignore">Documentation</a>
           </div>
         </nav>
         <nav class="flex flex-col items-start gap-2" ty-list-item="contact">
           <h6 class="footer-title" ty-text="title">Contact</h6>
           <div class="contents" ty-list="items">
-            <a class="link link-hover" href="/page-formulaire.html" ty-list-item="mail" ty-href="url" ty-text="label">Écrivez-nous</a>
-            <a class="link link-hover" ty-list-item="phone" ty-href="url" ty-text="label"></a>
-            <a class="link link-hover" ty-list-item="localisation" ty-href="url" ty-text="label"></a>
+            <a class="link-underline" href="/page-formulaire.html" ty-list-item="mail" ty-href="url" ty-text="label">Écrivez-nous</a>
+            <a class="link-underline" ty-list-item="phone" ty-href="url" ty-text="label"></a>
+            <a class="link-underline" ty-list-item="localisation" ty-href="url" ty-text="label"></a>
           </div>
         </nav>
       </div>
 
-      <nav data-reveal="stagger" data-reveal-preset="fadeUp" data-reveal-stagger="0.06" data-reveal-delay="0.2" data-reveal-selector="h6,a,button">
+      <nav>
         <h6 class="footer-title">Légal</h6>
         <div class="contents" ty-list="globals.footer.bottomLinks">
-          <a class="link link-hover" href="/page-conditions.html" ty-list-item="link" ty-href="url" ty-text="label">Mentions légales et conditions</a>
+          <a class="link-underline" href="/page-conditions.html" ty-list-item="link" ty-href="url" ty-text="label">Mentions légales et conditions</a>
         </div>
-        <button class="link link-hover" type="button" data-cc="show-consentModal">Cookies</button>
+        <button class="link-underline cursor-pointer" type="button" data-cc="show-consentModal">Cookies</button>
       </nav>
 
     </div>
@@ -74,9 +73,8 @@
   <!-- Bande bas de page -->
   <div class="border-t border-neutral-0/15">
     <div class="container mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p class="caption text-neutral-0/80" data-reveal="fade" data-reveal-delay="0.3">© Madrid 82</p>
-      <div class="flex items-center gap-4"
-        data-reveal="stagger" data-reveal-preset="fade" data-reveal-stagger="0.08" data-reveal-delay="0.35" data-reveal-selector="a">
+      <p class="caption text-neutral-0/80">© Madrid 82</p>
+      <div class="flex items-center gap-4">
         <div class="contents" ty-list="globals.footer.socialLinks">
           <a class="text-neutral-0/80 hover:text-neutral-0 transition-colors" aria-label="Instagram"
              ty-list-item="instagram" ty-href="url">

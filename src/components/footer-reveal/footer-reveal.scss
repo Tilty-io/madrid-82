@@ -1,19 +1,19 @@
 /* Le masque suit le flux de la page et dévoile le panneau fixe placé derrière. */
-.footer-project {
+:is(.footer-project, .footer-reveal) {
     position: relative;
-    background: var(--color-level-0);
 
     &.is-revealing {
         height: var(--footer-panel-height);
         clip-path: inset(0);
 
-        .footer-project__panel {
+        > [x-ref="panel"] {
             position: fixed;
             inset: auto 0 0;
         }
     }
 }
 
+.footer-project,
 .footer-project__panel {
     background: var(--color-level-0);
 }
@@ -108,11 +108,11 @@
 }
 
 @media print {
-    .footer-project.is-revealing {
+    :is(.footer-project, .footer-reveal).is-revealing {
         height: auto;
         clip-path: none;
 
-        .footer-project__panel {
+        > [x-ref="panel"] {
             position: static;
         }
     }

@@ -3,9 +3,9 @@
   Variables : $href, $image (nom du WebP), $name.
 -->
 <li>
-    <a href="{{$href}}" class="group block rounded-field">
+    <a href="{{$href}}" class="block rounded-field" data-reveal="stagger" data-reveal-preset="maskUp">
         <img src="/images/madrid-82/{{$image}}.webp" alt="" width="1536" height="1024" loading="lazy"
              decoding="async" class="aspect-3/2 w-full rounded-field object-cover" />
-        <h3 class="h5 mt-3 group-hover:underline">{{$name}}</h3>
+        <h3 class="h5 mt-3"><span class="link-underline">{{$name}}</span></h3>
     </a>
 </li>

@@ -2,7 +2,8 @@
   page-title.html — Titre centré et informations éditoriales d’une page intérieure.
   Variables : $heading, $headingId. Slots : meta, title, details.
 -->
-<div class="space-y-5 pb-3 text-center md:pb-6">
+<div class="space-y-5 pb-3 text-center md:pb-6"
+     data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
     <slot name="meta" />
     <slot name="title">
         <h1 id="{{$headingId}}" class="headline text-balance">{{$heading}}</h1>

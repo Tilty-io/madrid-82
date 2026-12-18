@@ -8,9 +8,8 @@
 <div
   title="masonry-fluid"
   class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 [&>figure:nth-child(3n+1)]:sm:col-span-2 [&>figure:nth-child(3n+2)>a]:aspect-[3/4] [&>figure:nth-child(3n+3)>a]:aspect-[3/4] [&>figure>a>img]:h-full [&>figure>a>img]:w-full [&>figure>a>img]:object-cover"
-  ty-list="images"
-  ty-wy-ignore="self"
 >
+  <slot>
   <!-- Image 1 — carte large injectée automatiquement dans le flux -->
   <figure class="flex flex-col gap-3" ty-list-item="image" ty-wy-ignore="children">
     <a
@@ -104,4 +103,5 @@
     </a>
     <figcaption class="caption text-base-content/60">Photo éditoriale</figcaption>
   </figure>
+  </slot>
 </div>

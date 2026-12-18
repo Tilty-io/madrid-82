@@ -7,7 +7,7 @@
   <header class="fixed inset-x-0 top-0 z-[9999] text-level-9 backdrop-blur-sm transition-colors duration-300"
           x-bind:class="hasTopHero && !scrolled ? 'bg-level-0/60' : 'border-b border-level-3 bg-level-0'">
     <div class="navbar container-c relative">
-      <div class="navbar-start" ty-scope="logo" ty-wy-ignore="children">
+      <div class="navbar-start ps-4" ty-scope="logo" ty-wy-ignore="children">
         <a href="/" ty-href="link" class="flex min-h-11 min-w-11 items-center">
           <picture>
             <source media="(min-width: 64rem)" srcset="/images/madrid-82/logo.svg" width="110" height="22" />
@@ -20,7 +20,7 @@
       <div class="navbar-end ml-auto w-auto gap-3">
         <include file="@org/navs/madrid-navigation-links.html" class="hidden items-center gap-5 lg:flex"
                  $label="Navigation principale" $listClass="flex items-center gap-5"
-                 $linkClass="label block py-2 hover:underline" />
+                 $linkClass="label block py-2" />
         <button type="button" class="burger-button burger-button-arrow-right"
                 aria-label="Menu" aria-controls="fell-in-love-menu"
                 x-bind:aria-expanded="drawerOpen === true" x-on:click="toggleDrawer()">
@@ -46,6 +46,6 @@
 
     <include file="@org/navs/madrid-navigation-links.html" class="mx-auto max-w-3xl space-y-3 px-5 pt-9 pb-14"
              $label="Navigation plein écran" $listClass="space-y-3"
-             $linkClass="h1 block py-2 hover:underline" />
+             $linkClass="h1 block py-2" />
   </dialog>
 </div>

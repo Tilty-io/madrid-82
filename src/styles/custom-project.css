@@ -3,6 +3,76 @@
  * Utiliser exclusivement les tokens de couleur et les classes typographiques de Starter Zero.
  */
 
+.link-underline {
+    background-image: linear-gradient(var(--color-primary), var(--color-primary));
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    background-size: 0 0.125em;
+    text-decoration: none;
+}
+
+.link-underline:is(:hover, :focus-visible),
+:is(a, button):is(:hover, :focus-visible) .link-underline {
+    background-size: 100% 0.125em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .link-underline {
+        transition: background-size 260ms ease;
+    }
+}
+
+.partner-logos {
+    --logo-columns: 2;
+    grid-template-columns: repeat(var(--logo-columns), minmax(0, 1fr));
+}
+
+.partner-logos > li {
+    min-width: 0;
+    height: clamp(8rem, 17vw, 14rem);
+    border-inline-end: 1px solid var(--color-level-4);
+    border-block-end: 1px solid var(--color-level-4);
+}
+
+.partner-logos > li > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    height: 100%;
+    text-align: center;
+}
+
+.partner-logos.is-rotating > li {
+    grid-row: 1;
+    border-block-end: 0;
+}
+
+.partner-logos.is-rotating > li:not(.is-visible) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.partner-logo-serif {
+    font-family: var(--font-quote), serif;
+    font-style: italic;
+}
+
+@media (min-width: 40rem) {
+    .partner-logos { --logo-columns: 3; }
+}
+
+@media (min-width: 60rem) {
+    .partner-logos { --logo-columns: 4; }
+}
+
+@media (min-width: 80rem) {
+    .partner-logos { --logo-columns: 5; }
+}
+
 /* Tuile d'icône avec coque translucide et surface colorée. */
 .project-icon-tile {
     --project-icon-tile-padding: 1.25rem;

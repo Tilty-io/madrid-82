@@ -33,12 +33,13 @@ export class FooterReveal {
      */
     measure() {
         const height = Math.ceil(this.$refs.panel.getBoundingClientRect().height);
+        const navHeight = document.querySelector('.is-fixed-nav > header')?.offsetHeight ?? 0;
         const enabled = window.tyHtmlContext !== 'cms'
             && this.$el.dataset.footerReveal !== 'static'
             && !this.reducedMotion.matches
             && CSS.supports('clip-path', 'inset(0)')
             && height > 0
-            && height < window.innerHeight;
+            && height <= window.innerHeight - navHeight;
 
         this.$el.style.setProperty('--footer-panel-height', `${height}px`);
         this.$el.classList.toggle('is-revealing', enabled);
@@ -49,6 +50,8 @@ export class FooterReveal {
      * @returns {void}
      */
     revealFocusedLink() {
+        if (!this.$el.classList.contains('is-revealing')) return;
+
         const bounds = this.$el.getBoundingClientRect();
         if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
             this.$el.scrollIntoView({ block: 'end', behavior: 'instant' });

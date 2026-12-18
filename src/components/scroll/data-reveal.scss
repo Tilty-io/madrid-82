@@ -32,6 +32,15 @@ body[data-reveal="active"] {
     [data-reveal="maskLeft"]     { clip-path: inset(0 0 0 100%); }
     [data-reveal="maskRight"]    { clip-path: inset(0 100% 0 0); }
 
+    // Un lien ou un champ doit être visible dès qu’il reçoit le focus clavier.
+    [data-reveal="maskUp"]:focus-within,
+    [data-reveal^="stagger"][data-reveal-preset="maskUp"] :focus-within,
+    a[data-reveal^="stagger"][data-reveal-preset="maskUp"]:focus-visible > *,
+    a:focus-visible [data-reveal^="stagger"][data-reveal-preset="maskUp"] > * {
+        clip-path: none !important;
+        transform: none !important;
+    }
+
     /* ── Presets maskMove : masque fixe via overflow + animation des enfants ── */
     [data-reveal="maskMoveUp"],
     [data-reveal="maskMoveDown"],
