@@ -1,10 +1,25 @@
-<div class="inline-flex items-center gap-2" role="group" aria-label="Langues / Languages">
-    <a class="btn btn-ghost btn-sm gap-1" aria-label="Français" title="Français" lang="fr" hreflang="fr"
-       ty-href="root.meta.href.fr" ty-bind:aria-current="locale == 'fr' ? 'page' : 'false'">
-        <span aria-hidden="true">🇫🇷</span> FR
-    </a>
-    <a class="btn btn-ghost btn-sm gap-1" aria-label="English" title="English" lang="en" hreflang="en"
-       ty-href="root.meta.href.en" ty-bind:aria-current="locale == 'en' ? 'page' : 'false'">
-        <span aria-hidden="true">🇬🇧</span> EN
-    </a>
-</div>
+<details class="dropdown dropdown-center {{$placement}} hidden has-[a[href]]:inline-block" x-data
+         x-on:click.outside="$el.open = false"
+         x-on:keydown.escape="if ($el.open) { $event.preventDefault(); $el.open = false; $refs.trigger.focus() }">
+    <summary class="btn btn-ghost size-11 p-0" x-ref="trigger">
+        <img src="/images/madrid-82/flag-fr.svg" alt="Français" width="24" height="16" class="rounded-sm"
+             ty-if="locale == 'fr'" ty-src="'./images/madrid-82/flag-fr.svg'" />
+        <img src="/images/madrid-82/flag-gb.svg" alt="English" width="24" height="16" class="rounded-sm"
+             ty-if="locale == 'en'" ty-src="'./images/madrid-82/flag-gb.svg'" />
+    </summary>
+    <ul class="dropdown-content menu z-10 rounded-box border border-level-4 bg-level-0 p-1 text-level-9 shadow-sm"
+        aria-label="Langues / Languages">
+        <li ty-if="locale != 'fr'">
+            <a class="grid size-11 place-items-center p-0" lang="fr" hreflang="fr" title="Français" ty-href="root.meta.href.fr">
+                <img src="/images/madrid-82/flag-fr.svg" alt="Français" width="24" height="16" class="rounded-sm"
+                     ty-src="'./images/madrid-82/flag-fr.svg'" />
+            </a>
+        </li>
+        <li ty-if="locale != 'en'">
+            <a class="grid size-11 place-items-center p-0" lang="en" hreflang="en" title="English" ty-href="root.meta.href.en">
+                <img src="/images/madrid-82/flag-gb.svg" alt="English" width="24" height="16" class="rounded-sm"
+                     ty-src="'./images/madrid-82/flag-gb.svg'" />
+            </a>
+        </li>
+    </ul>
+</details>

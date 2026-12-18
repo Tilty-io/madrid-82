@@ -46,8 +46,11 @@
       </div>
     </div>
 
-    <include file="@org/navs/madrid-navigation-links.html" class="mx-auto w-full max-w-3xl space-y-3 px-5 py-9"
-             $label="Navigation plein écran" $listClass="space-y-3"
-             $linkClass="h1 block py-2" />
+    <div class="mx-auto w-full max-w-3xl space-y-3 px-5 py-9">
+      <include file="@org/navs/madrid-navigation-links.html" class="space-y-3"
+               $label="Navigation plein écran" $listClass="space-y-3"
+               $linkClass="h1 block py-2" />
+      <include file="@mol/nav/language-switch.html" $placement="dropdown-bottom" />
+    </div>
   </dialog>
 </div>
