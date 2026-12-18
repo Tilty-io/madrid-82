@@ -1,5 +1,27 @@
+@theme inline {
+    --text-color-primary: var(--color-primary-foreground);
+}
+
 @layer utilities {
     :where(.btn) {
         font-weight: 500;
+    }
+
+    :where(.link-primary, .range-primary),
+    :where(.btn-primary:is(.btn-outline, .btn-dash, .btn-ghost, .btn-link, .btn-soft):not(:disabled, [disabled], .btn-disabled)) {
+        color: var(--color-primary-foreground);
+    }
+
+    :where(.btn-primary, .checkbox-primary) {
+        outline-color: var(--color-primary-foreground);
+    }
+
+    :where(.checkbox-primary),
+    :where(.btn-primary:not(.btn-ghost, .btn-link, .btn-soft, :disabled, [disabled], .btn-disabled)) {
+        border-color: var(--color-primary-foreground);
+    }
+
+    :where(.radio-primary, .toggle-primary:is(:checked, [aria-checked="true"])) {
+        --input-color: var(--color-primary-foreground);
     }
 }

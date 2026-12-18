@@ -13,8 +13,9 @@
     --color-base-200: var(--color-level-2);
     --color-base-300: var(--color-level-3);
     --color-base-content: var(--color-level-9);
-    --color-primary: var(--color-neutral-800);
-    --color-primary-content: var(--color-neutral-0);
+    --color-primary: #FFF083;
+    --color-primary-content: var(--color-neutral-800);
+    --color-primary-foreground: var(--color-primary-content);
     --color-secondary: #E23CDA;
     --color-secondary-content:  #ffffff;
     --color-accent: #00A3D9;
@@ -50,6 +51,7 @@
     --color-base-content: var(--color-level-9);
     --color-primary: var(--color-primary-400);
     --color-primary-content: #ffffff;
+    --color-primary-foreground: var(--color-primary);
     --color-secondary: #E23CDA;
     --color-secondary-content:  #ffffff;
     --color-accent: #00A3D9;

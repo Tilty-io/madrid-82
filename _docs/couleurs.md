@@ -114,6 +114,8 @@ Les composants DaisyUI continuent d’utiliser `bg-primary`, `text-primary-conte
 <div class="bg-error text-error-content">Erreur</div>
 ```
 
+En mode clair, le jaune `#FFF083` sert de fond aux actions principales. `text-primary` utilise `--color-primary-foreground`, la couleur contrastée réservée au texte et aux contours des contrôles.
+
 Un attribut `data-theme="light|dark"` placé sur un composant crée un thème local pour les deux familles de tokens. Une couleur DaisyUI ne doit être remplacée que si le composant entier appartient explicitement à un lot de migration.
 
 ### Contrôle automatique
