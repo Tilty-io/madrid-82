@@ -72,23 +72,17 @@
 .partner-logo-grid {
     display: grid;
     grid-template-columns: repeat(var(--logo-columns), minmax(0, 1fr));
+    gap: 2px;
 }
 
 .partner-logo-grid > :is(li, .swiper) {
     min-width: 0;
     height: var(--logo-height);
+    background-color: var(--color-level-0);
 }
 
 .partner-logo-grid > .swiper {
     width: 100%;
-}
-
-.partner-logo-grid > :is(li, .swiper):not(:last-child) {
-    border-inline-end: 1px solid var(--color-level-4);
-}
-
-.partner-logo-grid > li {
-    border-block-end: 1px solid var(--color-level-4);
 }
 
 .partner-logo-grid :is(li, .swiper-slide) > span {
