@@ -23,6 +23,49 @@
   transition-duration: 120ms;
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .magnetic-cta {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      inset: calc(-1 * var(--magnetic-proximity, 44px));
+      content: '';
+    }
+  }
+
+  .magnetic-cta-content {
+    transform: translate3d(var(--magnetic-x), var(--magnetic-y), 0);
+    transition: transform 440ms cubic-bezier(.2, 1.4, .45, 1);
+  }
+
+  .magnetic-cta.magnetic--active .magnetic-cta-content {
+    transition-duration: 300ms;
+    transition-timing-function: ease-out;
+  }
+
+  .magnetic-cta-arrow {
+    rotate: var(--magnetic-angle, 0deg);
+    transition: rotate 350ms ease-out;
+  }
+
+  .magnetic-cta.magnetic--active > .btn:hover {
+    .magnetic-cta-content { transform: translate3d(0, 0, 0); }
+
+    .magnetic-cta-arrow {
+      rotate: var(--magnetic-resting-angle, 0deg);
+      animation: magnetic-cta-bounce 720ms ease-in-out 160ms infinite;
+    }
+  }
+}
+
+@keyframes magnetic-cta-bounce {
+  0%, 100% { translate: 0 0; }
+  34% { translate: 5px 0; }
+  58% { translate: -3px 0; }
+  80% { translate: 2px 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .magnetic__target {
     transform: none;

@@ -13,6 +13,7 @@
                   novalidate
                   action="https://api.web3forms.com/submit"
                   method="POST"
+                  x-on:invalid.capture="rotateValidationHint($event)"
                   x-on:submit="handleSubmit">
                 <input type="hidden" name="access_key" x-bind:value="accessKey">
                 <input type="hidden" name="formulaire" value="{{$formIdentifier=Formulaire configurable}}" ty-value="formIdentifier">
@@ -50,29 +51,56 @@
                           x-bind:disabled="loading || success"
                           x-bind:class="{ 'opacity-60': loading || success }">
                     <div class="configurable-form-fields grid" ty-list="fields">
+                        <div class="form-control w-full" ty-list-item="selectField" ty-wy-ignore="children" x-id="['form-field']">
+                            <label class="label mb-2" x-bind:for="$id('form-field')">
+                                <span class="label-text p-sm">
+                                    <span ty-text="label">De quoi voulez-vous nous parler ?</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
+                                </span>
+                            </label>
+                            <select class="select select-bordered w-full validator"
+                                    x-bind:id="$id('form-field')"
+                                    name="sujet"
+                                    data-required="true"
+                                    required
+                                    ty-bind:name="name"
+                                    ty-bind:data-required="required"
+                                    ty-list="options">
+                                <option value="" disabled selected ty-list-item="placeholderOption" ty-value="optionValue" ty-text="label">Choisissez une réponse</option>
+                                <option value="devis" ty-list-item="option" ty-value="optionValue" ty-text="label">Vous présenter un projet</option>
+                                <option value="rendez-vous" ty-list-item="ignore">Prendre rendez-vous</option>
+                                <option value="autre" ty-list-item="ignore">Poser une autre question</option>
+                            </select>
+                            <p class="validator-hint" ty-if="hint">
+                                <span data-hint-option ty-text="hint">Choisissez ce dont vous aimeriez parler.</span>
+                                <span data-hint-option hidden ty-text="hintAlternative">Il manque le motif de votre message.</span>
+                            </p>
+                        </div>
+
                         <div class="form-control w-full" ty-list-item="textField" ty-wy-ignore="children" x-id="['form-field']">
                             <label class="label mb-2" x-bind:for="$id('form-field')">
                                 <span class="label-text p-sm">
-                                    <span ty-text="label">Nom complet</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
+                                    <span ty-text="label">Votre nom</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
                                 </span>
                             </label>
                             <input class="input input-bordered w-full validator"
                                    x-bind:id="$id('form-field')"
                                    type="text"
                                    name="nom"
-                                   placeholder="Votre nom"
                                    data-required="true"
                                    required
                                    ty-bind:name="name"
                                    ty-placeholder="placeholder"
                                    ty-bind:data-required="required" />
-                            <p class="validator-hint" ty-if="hint" ty-text="hint">Ce champ est obligatoire.</p>
+                            <p class="validator-hint" ty-if="hint">
+                                <span data-hint-option ty-text="hint">Il nous manque votre nom.</span>
+                                <span data-hint-option hidden ty-text="hintAlternative">Comment pouvons-nous vous appeler ?</span>
+                            </p>
                         </div>
 
                         <div class="form-control w-full" ty-list-item="emailField" ty-wy-ignore="children" x-id="['form-field']">
                             <label class="label mb-2" x-bind:for="$id('form-field')">
                                 <span class="label-text p-sm">
-                                    <span ty-text="label">Adresse e-mail</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
+                                    <span ty-text="label">Votre adresse e-mail</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
                                 </span>
                             </label>
                             <input class="input input-bordered w-full validator"
@@ -85,13 +113,16 @@
                                    ty-bind:name="name"
                                    ty-placeholder="placeholder"
                                    ty-bind:data-required="required" />
-                            <p class="validator-hint" ty-if="hint" ty-text="hint">Saisissez une adresse e-mail valide.</p>
+                            <p class="validator-hint" ty-if="hint">
+                                <span data-hint-option ty-text="hint">Vérifiez votre adresse e-mail pour que nous puissions vous répondre.</span>
+                                <span data-hint-option hidden ty-text="hintAlternative">Indiquez une adresse complète, par exemple vous@exemple.com.</span>
+                            </p>
                         </div>
 
                         <div class="form-control w-full" ty-list-item="telField" ty-wy-ignore="children" x-id="['form-field']">
                             <label class="label mb-2" x-bind:for="$id('form-field')">
                                 <span class="label-text p-sm">
-                                    <span ty-text="label">Téléphone</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
+                                    <span ty-text="label">Votre téléphone</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
                                 </span>
                             </label>
                             <input class="input input-bordered w-full validator"
@@ -103,47 +134,32 @@
                                    ty-bind:name="name"
                                    ty-placeholder="placeholder"
                                    ty-bind:data-required="required" />
-                            <p class="validator-hint" ty-if="hint" ty-text="hint">Indiquez un numéro de téléphone valide.</p>
+                            <p class="validator-hint" ty-if="hint">
+                                <span data-hint-option ty-text="hint">Indiquez le numéro auquel nous pouvons vous joindre.</span>
+                                <span data-hint-option hidden ty-text="hintAlternative">Vérifiez que votre numéro est complet.</span>
+                            </p>
                         </div>
 
                         <div class="form-control w-full" ty-list-item="textareaField" ty-wy-ignore="children" x-id="['form-field']">
                             <label class="label mb-2" x-bind:for="$id('form-field')">
                                 <span class="label-text p-sm">
-                                    <span ty-text="label">Message</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
+                                    <span ty-text="label">Votre message</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
                                 </span>
                             </label>
                             <textarea class="textarea textarea-bordered min-h-36 w-full rounded-3xl validator"
                                       x-bind:id="$id('form-field')"
                                       name="message"
-                                      placeholder="Décrivez votre besoin..."
+                                      placeholder="Le lieu, vos idées ou les questions que vous vous posez…"
                                       data-required="true"
                                       required
                                       ty-bind:name="name"
                                       ty-placeholder="placeholder"
                                       ty-bind:data-required="required"></textarea>
-                            <p class="validator-hint" ty-if="hint" ty-text="hint">Le message est obligatoire.</p>
-                        </div>
-
-                        <div class="form-control w-full" ty-list-item="selectField" ty-wy-ignore="children" x-id="['form-field']">
-                            <label class="label mb-2" x-bind:for="$id('form-field')">
-                                <span class="label-text p-sm">
-                                    <span ty-text="label">Sujet</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
-                                </span>
-                            </label>
-                            <select class="select select-bordered w-full validator"
-                                    x-bind:id="$id('form-field')"
-                                    name="sujet"
-                                    data-required="true"
-                                    required
-                                    ty-bind:name="name"
-                                    ty-bind:data-required="required"
-                                    ty-list="options">
-                                <option value="" disabled selected ty-list-item="placeholderOption" ty-value="optionValue" ty-text="label">Sélectionnez un sujet</option>
-                                <option value="devis" ty-list-item="option" ty-value="optionValue" ty-text="label">Demande de devis</option>
-                                <option value="rendez-vous" ty-list-item="ignore">Prise de rendez-vous</option>
-                                <option value="autre" ty-list-item="ignore">Autre demande</option>
-                            </select>
-                            <p class="validator-hint" ty-if="hint" ty-text="hint">Veuillez sélectionner une option.</p>
+                            <p class="validator-hint" ty-if="hint">
+                                <span data-hint-option ty-text="hint">Vous avez oublié de nous dire pourquoi vous nous écrivez.</span>
+                                <span data-hint-option hidden ty-text="hintAlternative">Quelques mots sur votre idée nous aideront à vous répondre.</span>
+                                <span data-hint-option hidden ty-text="hintSecondAlternative">Dites-nous ce que vous aimeriez partager avec nous.</span>
+                            </p>
                         </div>
 
                         <div class="form-control w-full" ty-list-item="checkboxField" ty-wy-ignore="children">
@@ -159,9 +175,12 @@
                                        ty-checked="defaultValue"
                                        ty-bind:data-required="required" />
                                 <span class="p-sm">
-                                    <span ty-text="label">J'accepte d'être recontacté dans le cadre de ma demande.</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
+                                    <span ty-text="label">J’accepte que vous me recontactiez au sujet de mon message.</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
                                 </span>
-                                <span class="validator-hint col-start-2" ty-if="hint" ty-text="hint">Vous devez accepter pour continuer.</span>
+                                <span class="validator-hint col-start-2" ty-if="hint">
+                                    <span data-hint-option ty-text="hint">Cochez la case pour nous autoriser à vous répondre.</span>
+                                    <span data-hint-option hidden ty-text="hintAlternative">Il nous faut votre accord pour pouvoir vous recontacter.</span>
+                                </span>
                             </label>
                         </div>
 
@@ -174,13 +193,24 @@
                                ty-value="hiddenValue" />
                     </div>
 
-                    <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex flex-col items-start gap-4 pt-5 sm:flex-row sm:items-center sm:justify-between">
                         <p class="caption text-base-content/60" ty-if="requiredNotice" ty-text="requiredNotice">* Champs obligatoires</p>
-                        <button class="btn btn-primary btn-lg" type="submit" x-bind:disabled="loading">
-                            <span class="loading loading-spinner loading-sm" x-show="loading" x-cloak></span>
-                            <span x-show="!loading" ty-text="submitLabel">Envoyer</span>
-                            <span x-show="loading" x-cloak ty-text="loadingLabel">Envoi en cours...</span>
-                        </button>
+                        <div class="magnetic-cta" x-data="magnetic({ strength: 0.28, maxDistance: 11, proximity: 56 })"
+                             x-bind:class="{ 'magnetic--active': isActive }"
+                             x-bind:style="{ '--magnetic-proximity': options.proximity + 'px' }"
+                             x-on:pointermove="loading || success ? release() : attract($event)"
+                             x-on:pointerleave="release()" x-on:pointercancel="release()">
+                            <button class="btn btn-primary relative min-w-32 gap-2" type="submit" x-bind:disabled="loading">
+                                <span class="magnetic-cta-content inline-flex items-center gap-2" x-show="!loading" x-bind:style="magneticStyle">
+                                    <span ty-text="submitLabel">Envoyer</span>
+                                    <span class="magnetic-cta-arrow inline-flex" x-ref="arrow" aria-hidden="true">
+                                        <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="18" />
+                                    </span>
+                                </span>
+                                <span class="loading loading-spinner loading-sm" x-show="loading" x-cloak></span>
+                                <span x-show="loading" x-cloak ty-text="loadingLabel">Envoi en cours...</span>
+                            </button>
+                        </div>
                     </div>
                 </fieldset>
             </form>

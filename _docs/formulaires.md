@@ -142,6 +142,8 @@ Champs du formulaire :
 
 La liste `fields` accepte les modèles `textField`, `emailField`, `telField`, `textareaField`, `selectField`, `checkboxField` et `hiddenField`. Tous les champs sont affichés en pleine largeur. Les champs utilisent `name`, `label`, `placeholder`, `hint` (message en cas d'erreur), `required`, `checkedValue`, `hiddenValue` et, pour les listes déroulantes, `options` avec `optionValue`.
 
+`hintAlternative` permet d’ajouter une autre formulation au message d’erreur. Le champ de texte long accepte aussi `hintSecondAlternative`. Lors d’une tentative invalide, le formulaire choisit parmi les formulations renseignées et évite de répéter celle affichée.
+
 Chaque modèle de champ porte `ty-wy-ignore="children"` pour exposer uniquement les réglages utiles dans Tilty et masquer la structure HTML interne du champ. Ne pas utiliser `ty-list-item-ignore="children"` : ce n'est pas un attribut Tilty valide pour cet usage.
 
 Le layout `sections.html` expose ce formulaire dans la liste de sections via `ty-list-item="formulaire"`.

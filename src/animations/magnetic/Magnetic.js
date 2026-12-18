@@ -3,13 +3,14 @@
  */
 export class Magnetic {
     /**
-     * @param {{ strength?: number, maxDistance?: number }} options
+     * @param {{ strength?: number, maxDistance?: number, proximity?: number }} options
      */
     constructor(options = {}) {
-        /** @type {{ strength: number, maxDistance: number }} */
+        /** @type {{ strength: number, maxDistance: number, proximity: number }} */
         this.options = {
             strength: 0.18,
             maxDistance: 16,
+            proximity: 0,
             ...options,
         };
 
@@ -18,6 +19,9 @@ export class Magnetic {
 
         /** @type {number} */
         this.y = 0;
+
+        /** @type {number} */
+        this.angle = 0;
 
         /** @type {boolean} */
         this.isActive = false;
@@ -55,9 +59,31 @@ export class Magnetic {
         const centerX = bounds.left + (bounds.width / 2);
         const centerY = bounds.top + (bounds.height / 2);
 
-        this.x = this._clamp((event.clientX - centerX) * this.options.strength);
-        this.y = this._clamp((event.clientY - centerY) * this.options.strength);
+        const outsideX = Math.max(bounds.left - event.clientX, event.clientX - bounds.right, 0);
+        const outsideY = Math.max(bounds.top - event.clientY, event.clientY - bounds.bottom, 0);
+        const proximity = this.options.proximity;
+        const approach = proximity > 0 ? Math.max(0, 1 - Math.hypot(outsideX, outsideY) / proximity) : 1;
+        if (approach === 0) {
+            this.release();
+            return;
+        }
+
+        const pull = approach * approach * (3 - 2 * approach);
+        this.x = this._clamp((event.clientX - centerX) * this.options.strength) * pull;
+        this.y = this._clamp((event.clientY - centerY) * this.options.strength) * pull;
         this.isActive = true;
+
+        const arrow = this.$refs?.arrow;
+        if (!arrow) return;
+
+        const arrowBounds = arrow.getBoundingClientRect();
+        const dx = event.clientX - (arrowBounds.left + arrowBounds.width / 2);
+        const dy = event.clientY - (arrowBounds.top + arrowBounds.height / 2);
+        if (Math.hypot(dx, dy) < 6) return;
+
+        const direction = Math.atan2(dy, dx) * 180 / Math.PI * pull;
+        // Prend le chemin le plus court, y compris au passage de -180° à 180°.
+        this.angle = direction + 360 * Math.round((this.angle - direction) / 360);
     }
 
     /**
@@ -67,15 +93,17 @@ export class Magnetic {
     release() {
         this.x = 0;
         this.y = 0;
+        this.angle = 360 * Math.round(this.angle / 360);
         this.isActive = false;
     }
 
     /**
-     * Expose les coordonnées sous forme de propriétés CSS.
+     * Expose les coordonnées et l’orientation sous forme de propriétés CSS.
      * @returns {string}
      */
     get magneticStyle() {
-        return `--magnetic-x: ${this.x}px; --magnetic-y: ${this.y}px;`;
+        const restingAngle = 360 * Math.round(this.angle / 360);
+        return `--magnetic-x: ${this.x}px; --magnetic-y: ${this.y}px; --magnetic-angle: ${this.angle}deg; --magnetic-resting-angle: ${restingAngle}deg;`;
     }
 
     /**

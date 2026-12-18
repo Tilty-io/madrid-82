@@ -36,10 +36,18 @@
           <h2 class="h4">Parlons de votre projet</h2>
           <p class="p-sm max-w-md text-neutral-0/80">Un site à votre image, un CMS sur mesure.</p>
         </div>
-        <a href="/page-formulaire.html" ty-href="globals.nav.cta.link" class="btn btn-primary gap-2">
-          <span ty-text="globals.nav.cta.label">Contact</span>
-          <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="18" />
-        </a>
+        <div class="magnetic-cta" x-data="magnetic({ strength: 0.28, maxDistance: 11, proximity: 44 })"
+             x-bind:class="{ 'magnetic--active': isActive }"
+             x-on:pointermove="attract($event)" x-on:pointerleave="release()" x-on:pointercancel="release()">
+          <a href="/page-formulaire.html" ty-href="globals.nav.cta.link" class="btn btn-primary relative min-w-32">
+            <span class="magnetic-cta-content inline-flex items-center gap-2" x-bind:style="magneticStyle">
+              <span ty-text="globals.nav.cta.label">Contact</span>
+              <span class="magnetic-cta-arrow inline-flex" x-ref="arrow" aria-hidden="true">
+                <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="18" />
+              </span>
+            </span>
+          </a>
+        </div>
       </template>
     </include>
   </div>

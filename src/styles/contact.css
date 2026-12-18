@@ -16,7 +16,23 @@
     display: none;
 }
 
+.contact-page .form-control:has(> :is(.input, .textarea, .select)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    &:has(> :focus)::before {
+        --contact-focus-tint: color-mix(in srgb, var(--color-primary) 23%, transparent);
+
+        grid-area: 2 / 1;
+        background: linear-gradient(var(--contact-focus-tint), var(--contact-focus-tint)), var(--color-level-0);
+        pointer-events: none;
+        content: '';
+    }
+}
+
 .contact-page :is(.input, .textarea, .select) {
+    grid-area: 2 / 1;
+    z-index: 1;
     min-block-size: 3rem;
     padding-inline-start: 0;
     border-block-start: 0;
@@ -29,6 +45,11 @@
     background-color: transparent;
 }
 
+.contact-page :is(.input, .textarea)::placeholder {
+    color: var(--color-level-5);
+    opacity: 1;
+}
+
 .contact-page :is(.select, .select option) {
     background-color: var(--color-level-0);
     color: var(--color-level-9);
@@ -38,23 +59,28 @@
     padding-inline-start: 0.75rem;
 }
 
-.contact-page :is(.input, .textarea, .select):not(:focus, :user-invalid, :user-valid) {
+.contact-page :is(.input, .textarea, .select):not(:user-invalid, :user-valid) {
     border-block-end-color: var(--color-level-5);
 }
 
 .contact-page :is(.input, .textarea, .select):focus {
-    border-block-end-width: 2px;
+    background-color: transparent;
     outline: none;
 }
 
-.contact-page :is(.input, .textarea, .select):focus:not(:user-invalid, :user-valid) {
-    border-block-end-color: var(--color-primary-700);
+.contact-page :is(.input, .textarea, .select):focus-visible {
+    border-block-end-width: 2px;
+}
+
+.contact-page :is(.input, .textarea, .select):focus-visible:not(:user-invalid, :user-valid) {
+    border-block-end-color: var(--color-level-9);
 }
 
 .contact-page .checkbox {
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
-    border-radius: 0.5rem;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    padding: 0.1875rem;
+    border-radius: 0.25rem;
     box-shadow: none;
 }
 
@@ -67,13 +93,13 @@
 }
 
 .contact-page .checkbox:checked {
-    border-color: var(--color-primary-700);
-    background-color: var(--color-primary-700);
-    color: var(--color-neutral-0);
+    border-color: var(--color-level-9);
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
 }
 
 .contact-page .checkbox:focus-visible {
-    outline-color: var(--color-primary-700);
+    outline-color: var(--color-level-9);
 }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -88,7 +114,7 @@
 
 @keyframes contact-check-in {
     0% { scale: 0.7; }
-    65% { scale: 1.18; }
+    65% { scale: 1.08; }
     100% { scale: 1; }
 }
 

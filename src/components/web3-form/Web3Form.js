@@ -272,6 +272,25 @@ export class Web3Form {
     }
 
     /**
+     * Choisit une autre formulation parmi les messages d’aide du champ invalide.
+     * @param {Event} event
+     * @returns {void}
+     */
+    rotateValidationHint(event) {
+        if (!(event.target instanceof Element)) return;
+
+        const field = event.target.closest('.form-control');
+        if (!field) return;
+
+        const options = [...field.querySelectorAll('[data-hint-option]')];
+        const alternatives = options.filter((option) => option.hidden && option.textContent.trim());
+        if (!alternatives.length) return;
+
+        const selected = alternatives[Math.floor(Math.random() * alternatives.length)];
+        options.forEach((option) => { option.hidden = option !== selected; });
+    }
+
+    /**
      * Soumet le formulaire via fetch (AJAX) vers l'API Web3Forms.
      * Délègue la validation des champs à l'HTML5 via `checkValidity()`.
      * À lier via `x-on:submit="handleSubmit"` sur l'élément `<form>`.
