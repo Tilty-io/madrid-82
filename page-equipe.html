@@ -1,0 +1,23 @@
+<include file="@layout/common.html" $title="L’équipe — Madrid 82" lang="fr">
+    <section class="bg-level-3 text-level-9" aria-labelledby="equipe-titre">
+        <div class="container-c space-y-section">
+            <header class="mb-8 grid gap-3 md:mb-12 md:grid-cols-2 md:items-end md:gap-8">
+                <h1 id="equipe-titre" class="headline">L’équipe</h1>
+                <p class="p text-level-6 md:justify-self-end">Notre équipe est fictive.</p>
+            </header>
+
+            <ul role="list" class="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 md:grid-cols-3 md:gap-y-10 xl:grid-cols-5">
+                <include file="@mol/card/team-portrait.html" $photo="ines-valcarcel" $name="Inés Valcárcel" $role="Architecte associée" />
+                <include file="@mol/card/team-portrait.html" $photo="mateo-ferrer" $name="Mateo Ferrer" $role="Architecte associé" />
+                <include file="@mol/card/team-portrait.html" $photo="clara-ibanez" $name="Clara Ibáñez" $role="Architecte" />
+                <include file="@mol/card/team-portrait.html" $photo="leila-haddad" $name="Leïla Haddad" $role="Directrice de projets" />
+                <include file="@mol/card/team-portrait.html" $photo="javier-montero" $name="Javier Montero" $role="Ingénieur structure" />
+                <include file="@mol/card/team-portrait.html" $photo="amara-diallo" $name="Amara Diallo" $role="Paysagiste" />
+                <include file="@mol/card/team-portrait.html" $photo="julia-costas" $name="Julia Costas" $role="Responsable matériaux" />
+                <include file="@mol/card/team-portrait.html" $photo="noa-serrano" $name="Noa Serrano" $role="Architecte en charge des usages" />
+                <include file="@mol/card/team-portrait.html" $photo="hugo-benitez" $name="Hugo Benítez" $role="Maquettiste" />
+                <include file="@mol/card/team-portrait.html" $photo="alex-rios" $name="Alex Ríos" $role="Photographe et spécialiste de la visualisation" />
+            </ul>
+        </div>
+    </section>
+</include>
