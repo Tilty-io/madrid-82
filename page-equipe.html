@@ -1,9 +1,12 @@
 <include file="@layout/common.html" $title="L’équipe — Madrid 82" lang="fr">
     <section class="bg-level-3 text-level-9" aria-labelledby="equipe-titre">
-        <div class="container-c space-y-section">
-            <header class="mb-8 grid gap-3 md:mb-12 md:grid-cols-2 md:items-end md:gap-8">
-                <h1 id="equipe-titre" class="headline">L’équipe</h1>
-                <p class="p text-level-6 md:justify-self-end">Notre équipe est fictive.</p>
+        <div class="container-c space-top-section space-bottom-section">
+            <header class="mb-8">
+                <include file="@layout/page-title.html" $heading="L’équipe" $headingId="equipe-titre">
+                    <template slot="meta">
+                        <p class="caption text-level-6">Studio d’architecture fictif</p>
+                    </template>
+                </include>
             </header>
 
             <ul role="list" class="grid gap-5 md:grid-cols-2 md:gap-6 xl:grid-cols-3">

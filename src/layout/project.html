@@ -6,16 +6,19 @@
     <article aria-labelledby="projet-titre">
         <header class="bg-level-3">
             <div class="container-c space-top-section space-y-8 pb-10">
-                <div class="space-y-5 pb-3 text-center md:pb-6">
-                    <p class="caption text-level-6"><time datetime="{{$year}}">{{$year}}</time> · {{$place}} · Projet fictif</p>
-                    <h1 id="projet-titre" class="headline text-balance">{{$project}}</h1>
-                    <a class="link link-hover label inline-flex items-center gap-2 rounded-field"
-                       href="/page-equipe.html#membre-{{$leadPhoto}}" aria-label="Voir {{$leadName}} dans l’équipe">
-                        <img src="/images/madrid-82/{{$leadPhoto}}.webp" alt="" width="40" height="40"
-                             class="size-10 rounded-full object-cover object-[center_28%]" />
-                        {{$leadName}}
-                    </a>
-                </div>
+                <include file="@layout/page-title.html" $heading="{{$project}}" $headingId="projet-titre">
+                    <template slot="meta">
+                        <p class="caption text-level-6"><time datetime="{{$year}}">{{$year}}</time> · {{$place}} · Projet fictif</p>
+                    </template>
+                    <template slot="details">
+                        <a class="link link-hover label inline-flex items-center gap-2 rounded-field"
+                           href="/page-equipe.html#membre-{{$leadPhoto}}" aria-label="Voir {{$leadName}} dans l’équipe">
+                            <img src="/images/madrid-82/{{$leadPhoto}}.webp" alt="" width="40" height="40"
+                                 class="size-10 rounded-full object-cover object-[center_28%]" />
+                            {{$leadName}}
+                        </a>
+                    </template>
+                </include>
                 <img src="/images/madrid-82/{{$hero}}.webp" alt="{{$heroAlt}}" width="{{$width=1536}}" height="{{$height=1024}}"
                      class="w-full rounded-lg" />
             </div>

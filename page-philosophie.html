@@ -1,11 +1,18 @@
 <include file="@layout/common.html" $title="Notre philosophie — Madrid 82" lang="fr">
     <article aria-labelledby="philosophie-titre">
         <header class="bg-level-3">
-            <div class="container-c space-y-section grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-                <h1 id="philosophie-titre" class="headline">Notre philosophie</h1>
+            <div class="container-c space-top-section space-y-8 pb-10">
+                <include file="@layout/page-title.html" $heading="Notre philosophie" $headingId="philosophie-titre">
+                    <template slot="details">
+                        <a href="/page-equipe.html" class="link link-hover label inline-flex items-center gap-2 rounded-field">
+                            <img src="/favicon.svg" alt="" width="40" height="40" class="size-10 rounded-full bg-neutral-0 p-1.5" />
+                            Le studio Madrid 82
+                        </a>
+                    </template>
+                </include>
                 <img src="/images/madrid-82/halle-des-savoirs-brique.webp"
                      alt="Un banc en briques de réemploi sous une fenêtre de la Halle des Savoirs"
-                     width="1536" height="1024" class="aspect-3/2 w-full rounded-lg object-cover" />
+                     width="1536" height="1024" class="w-full rounded-lg" />
             </div>
         </header>
 

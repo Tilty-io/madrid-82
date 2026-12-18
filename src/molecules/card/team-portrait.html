@@ -3,15 +3,9 @@
   Variables : $photo (nom du WebP), $name, $role, $department, $playlist.
 -->
 <li id="membre-{{$photo}}" class="card h-full scroll-mt-24 overflow-hidden rounded-box bg-level-0" x-data>
-    <figure class="relative" x-data="{ playing: false }"
-            x-on:pointerenter="if ($event.pointerType !== 'touch') $refs.motion.play().catch(() => {})"
-            x-on:pointerleave="$refs.motion.pause(); $refs.motion.currentTime = 0; playing = false">
+    <figure>
         <img src="/images/madrid-82/{{$photo}}.webp" alt="" width="1122" height="1402"
              loading="lazy" decoding="async" class="aspect-square w-full object-cover object-[center_28%]" />
-        <video x-ref="motion" x-show="playing" x-cloak
-               x-on:playing="playing = !$el.paused" x-on:pause="playing = false" x-on:ended="playing = false"
-               src="/videos/madrid-82/{{$photo}}.mp4" muted playsinline preload="none" aria-hidden="true"
-               class="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_28%]"></video>
     </figure>
 
     <div class="flex items-center gap-3 px-5 py-4">

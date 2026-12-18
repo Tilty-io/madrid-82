@@ -1,9 +1,15 @@
 <include file="@layout/common.html" $title="Nos réalisations — Madrid 82" lang="fr">
     <section class="bg-level-3" aria-labelledby="realisations-titre">
-        <div class="container-c space-y-section">
-            <header class="mb-10 space-y-4 md:mb-14">
-                <h1 id="realisations-titre" class="headline">Nos réalisations</h1>
-                <p class="p-lg max-w-prose text-level-6">Nos projets fictifs se situent à Madrid et dans la Sierra. Dans chacun, un choix de plan, de matière ou d’implantation change la façon dont on pourrait utiliser le lieu.</p>
+        <div class="container-c space-top-section space-bottom-section">
+            <header class="mb-8">
+                <include file="@layout/page-title.html" $heading="Nos réalisations" $headingId="realisations-titre">
+                    <template slot="meta">
+                        <p class="caption text-level-6">Madrid et la Sierra · Projets fictifs</p>
+                    </template>
+                    <template slot="details">
+                        <p class="p-lg mx-auto max-w-prose text-level-6">Dans chaque projet, un choix de plan, de matière ou d’implantation change la façon dont on pourrait utiliser le lieu.</p>
+                    </template>
+                </include>
             </header>
 
             <ul role="list" class="grid gap-x-6 gap-y-10 md:grid-cols-2 md:gap-y-14">
