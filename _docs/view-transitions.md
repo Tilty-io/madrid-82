@@ -59,7 +59,7 @@ La règle `@view-transition { navigation: auto; }` est déclarée dans `src/layo
 
 `PageCurtain` utilise le même événement avec `detail.transition` égal à `page-curtain`. Le composant anime le départ avant de lancer la navigation native. La page d’arrivée affiche son titre et ouvre le rideau grâce à un marqueur de session limité à l’URL attendue.
 
-Dans le texte du rideau, `|` marque une coupure entre deux groupes. Une phrase sans séparateur défile par groupes de cinq mots au maximum.
+Le rideau limite chaque groupe à trois mots. Le séparateur `|` place une coupure plus tôt dans la phrase.
 
 `PageTransitionManager` émet un `CustomEvent` `page-transition:start` sur `window` lorsqu'une navigation interne valide démarre. L'émission se fait après les autres handlers du clic, pour respecter un éventuel `preventDefault`. Cet événement sert aux composants d'interface qui doivent nettoyer leur état avant que le navigateur quitte la page, par exemple fermer les sous-menus ouverts.
 

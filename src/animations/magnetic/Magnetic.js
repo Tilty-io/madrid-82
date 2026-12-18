@@ -41,9 +41,11 @@ export class Magnetic {
     /**
      * Calcule l'attraction depuis le centre de la zone survolée.
      * @param {PointerEvent} event
+     * @param {EventTarget|null} [target] Élément fixe qui sert de repère.
+     * @param {number} [proximity] Rayon d’attraction en pixels.
      * @returns {void}
      */
-    attract(event) {
+    attract(event, target = event.currentTarget, proximity = this.options.proximity) {
         if (
             event.pointerType !== 'mouse'
             || this._reducedMotion?.matches
@@ -52,7 +54,6 @@ export class Magnetic {
             return;
         }
 
-        const target = event.currentTarget;
         if (!(target instanceof HTMLElement)) return;
 
         const bounds = target.getBoundingClientRect();
@@ -61,7 +62,6 @@ export class Magnetic {
 
         const outsideX = Math.max(bounds.left - event.clientX, event.clientX - bounds.right, 0);
         const outsideY = Math.max(bounds.top - event.clientY, event.clientY - bounds.bottom, 0);
-        const proximity = this.options.proximity;
         const approach = proximity > 0 ? Math.max(0, 1 - Math.hypot(outsideX, outsideY) / proximity) : 1;
         if (approach === 0) {
             this.release();
@@ -81,7 +81,7 @@ export class Magnetic {
         const dy = event.clientY - (arrowBounds.top + arrowBounds.height / 2);
         if (Math.hypot(dx, dy) < 6) return;
 
-        const direction = Math.atan2(dy, dx) * 180 / Math.PI * pull;
+        const direction = Math.atan2(dy, dx) * 180 / Math.PI;
         // Prend le chemin le plus court, y compris au passage de -180° à 180°.
         this.angle = direction + 360 * Math.round((this.angle - direction) / 360);
     }

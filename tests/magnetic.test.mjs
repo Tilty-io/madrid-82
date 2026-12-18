@@ -34,4 +34,12 @@ test('oriente la flèche vers la souris sans tour complet et relâche sur écran
 
     nearby.attract({ currentTarget, pointerType: 'mouse', clientX: 164, clientY: 80 });
     assert.ok(nearby.y < -2 && nearby.y > -11);
+
+    nearby.$refs = magnetic.$refs;
+    nearby.attract({ pointerType: 'mouse', clientX: 464, clientY: -163 }, currentTarget, 600);
+    assert.ok(nearby.isActive && nearby.x > 0);
+    assert.equal(nearby.angle, -45);
+
+    nearby.attract({ pointerType: 'mouse', clientX: 829, clientY: 121 }, currentTarget, 600);
+    assert.equal(nearby.isActive, false);
 });

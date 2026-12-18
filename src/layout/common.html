@@ -7,7 +7,7 @@
     <span x-ref="phrase" hidden
           ty-text="has(globals.translations) && has(globals.translations.pageTransitionPhrase) && globals.translations.pageTransitionPhrase != ''
             ? globals.translations.pageTransitionPhrase
-            : 'Un template de projet fictif | que vous pouvez réutiliser et adapter | pour votre besoin'">Un template de projet fictif | que vous pouvez réutiliser et adapter | pour votre besoin</span>
+            : 'Un template | de projet fictif | que vous pouvez | réutiliser et adapter | pour votre besoin'">Un template | de projet fictif | que vous pouvez | réutiliser et adapter | pour votre besoin</span>
   </div>
   <script>
     try {
@@ -36,10 +36,11 @@
           <h2 class="h4">Parlons de votre projet</h2>
           <p class="p-sm max-w-md text-neutral-0/80">Un site à votre image, un CMS sur mesure.</p>
         </div>
-        <div class="magnetic-cta" x-data="magnetic({ strength: 0.28, maxDistance: 11, proximity: 44 })"
+        <div class="magnetic-cta" x-data="magnetic({ strength: 0.28, maxDistance: 11 })"
              x-bind:class="{ 'magnetic--active': isActive }"
-             x-on:pointermove="attract($event)" x-on:pointerleave="release()" x-on:pointercancel="release()">
-          <a href="/page-formulaire.html" ty-href="globals.nav.cta.link" class="btn btn-primary relative min-w-32">
+             x-on:pointermove.window="attract($event, $refs.control, window.innerWidth / 2)"
+             x-on:pointerout.window="if (!$event.relatedTarget) release()" x-on:pointercancel.window="release()">
+          <a href="/page-formulaire.html" ty-href="globals.nav.cta.link" class="btn btn-primary relative min-w-32" x-ref="control">
             <span class="magnetic-cta-content inline-flex items-center gap-2" x-bind:style="magneticStyle">
               <span ty-text="globals.nav.cta.label">Contact</span>
               <span class="magnetic-cta-arrow inline-flex" x-ref="arrow" aria-hidden="true">

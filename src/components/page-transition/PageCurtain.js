@@ -2,7 +2,7 @@ import { getInternalPageLink } from './PageTransitionManager.js';
 
 const STORAGE_KEY = 'madrid82-page-curtain';
 const FIRST_GROUP_DELAY = 170;
-const GROUP_DURATION = 650;
+const GROUP_DURATION = 250;
 
 /** Fait défiler une phrase par groupes de mots sur le rideau entre deux documents. */
 export class PageCurtain {
@@ -41,8 +41,7 @@ export class PageCurtain {
         event.preventDefault();
         if (this.departing) return;
 
-        const fragments = this.$refs.phrase?.textContent.split('|').map((fragment) => fragment.trim()).filter(Boolean) ?? [];
-        const groups = fragments.length > 1 ? fragments : fragments[0]?.match(/\S+(?:\s+\S+){0,4}/gu) ?? ['Madrid 82'];
+        const groups = this.$refs.phrase?.textContent?.match(/[^\s|]+(?:\s+[^\s|]+){0,2}/gu) ?? ['Madrid 82'];
         this.text = '';
         this.departing = true;
 

@@ -36,7 +36,7 @@ test('laisse le temps de lire les groupes de mots et respecte les liens natifs',
     };
 
     const curtain = new PageCurtain();
-    curtain.$refs = { phrase: { textContent: 'Un template de projet fictif | que vous pouvez réutiliser et adapter | pour votre besoin' } };
+    curtain.$refs = { phrase: { textContent: 'Un template | de projet fictif que vous pouvez | réutiliser et adapter | pour votre besoin' } };
     function click(href, options = {}) {
         let prevented = false;
         curtain.handleClick({ button: 0, target: new TestLink(href), ...options,
@@ -52,10 +52,10 @@ test('laisse le temps de lire les groupes de mots et respecte les liens natifs',
     reducedMotion = false;
 
     assert.equal(click('/contact#message'), true);
-    for (const group of ['Un template de projet fictif', 'que vous pouvez réutiliser et adapter', 'pour votre besoin']) {
+    for (const group of ['Un template', 'de projet fictif', 'que vous pouvez', 'réutiliser et adapter', 'pour votre besoin']) {
         next();
         assert.equal(curtain.text, group);
-        assert.equal(delay, 650);
+        assert.equal(delay, 250);
     }
     assert.equal(destination, undefined);
     next();
