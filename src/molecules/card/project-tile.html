@@ -1,18 +1,19 @@
 <!---
-  project-tile.html — Vignette cliquable avec flèche magnétique et description.
+  project-tile.html — Vignette cliquable avec flèche suiveuse et description.
   Variables : $href, $image (nom du WebP), $imageAlt, $name, $place, $description.
 -->
 <li>
     <a class="madrid-project-tile text-neutral-0" href="{{$href}}" aria-labelledby="titre-{{$image}}"
-       aria-describedby="lieu-{{$image}} detail-{{$image}}" x-data="magnetic({ strength: 0.16, maxDistance: 20 })"
+       aria-describedby="lieu-{{$image}} detail-{{$image}}" x-data="magnetic({ strength: 1, maxDistance: Infinity })"
+       x-on:pointerenter="attract($event)"
        x-on:pointermove="attract($event)" x-on:pointerleave="release()" x-on:pointercancel="release()"
        x-bind:class="{ 'magnetic--active': isActive }">
         <img class="madrid-project-tile-image" src="/images/madrid-82/{{$image}}.webp" alt="{{$imageAlt}}"
              loading="lazy" decoding="async" />
         <div class="flex items-start justify-between gap-5">
             <span id="lieu-{{$image}}" class="caption rounded-full bg-neutral-900/80 px-3 py-1">{{$place}}</span>
-            <span class="magnetic__target grid size-11 shrink-0 place-items-center rounded-full bg-primary-200 text-neutral-900"
-                  aria-hidden="true" x-bind:style="magneticStyle">
+            <span class="madrid-project-tile-arrow badge badge-primary pointer-events-none grid size-11 shrink-0 place-items-center rounded-full p-0"
+                  data-theme="light" aria-hidden="true" x-bind:style="magneticStyle">
                 <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="20" />
             </span>
         </div>

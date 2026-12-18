@@ -147,6 +147,17 @@
   .madrid-project-tile-detail { transition: grid-template-rows .35s ease, opacity .25s ease; }
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .madrid-project-tile.magnetic--active .madrid-project-tile-arrow {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    z-index: 1;
+    transform: translate3d(var(--magnetic-x), var(--magnetic-y), 0);
+    translate: -50% -50%;
+    transition: transform 120ms ease-out;
+  }
+}
+
 .madrid-project-facts {
   tbody > tr {
     border-color: color-mix(in srgb, var(--color-level-4) 60%, transparent);

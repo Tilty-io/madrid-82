@@ -45,12 +45,15 @@
             </div>
         </section>
 
-        <div class="container-a space-y-8 py-16 md:py-24">
-            <slot name="story" />
+        <div class="container-b space-y-section grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-20">
+            <img class="h-auto w-36 dark:invert lg:w-44" src="/images/madrid-82/logo.svg" alt=""
+                 width="220" height="44" loading="lazy" decoding="async" />
+            <div class="space-y-12 lg:space-y-20">
+                <slot name="story" />
+            </div>
         </div>
 
-        <section class="container-c space-bottom-section" aria-labelledby="projet-galerie">
-            <h2 id="projet-galerie" class="h2 mb-7" data-reveal="maskUp">Photographies du projet</h2>
+        <section id="projet-galerie" class="container-c space-bottom-section scroll-mt-24" aria-label="Photographies du projet">
             <include file="@org/grids/masonry-fluid.html" class="gap-y-8 md:gap-y-12">
                 <slot name="photos" />
             </include>
