@@ -60,6 +60,15 @@ test('rejette les palettes Tailwind natives et les fonds white ou les couleurs b
   assert.match(result.stdout, /raw-tailwind-base-color-class/);
 });
 
+test('accepte les jaunes de la marque et rejette le jaune Tailwind natif', () => {
+  const accepted = auditFixture('<time class="caption text-brand-ochre dark:text-brand-yellow">mars 2026</time>');
+  const rejected = auditFixture('<time class="text-yellow-300">mars 2026</time>');
+
+  assert.equal(accepted.status, 0, accepted.stdout + accepted.stderr);
+  assert.equal(rejected.status, 1);
+  assert.match(rejected.stdout, /raw-tailwind-color-class/);
+});
+
 test('rejette les couleurs arbitraires et les valeurs CSS brutes', () => {
   const result = auditFixture(`
     <div class="bg-[#fff] text-[rgb(0,0,0)]"></div>

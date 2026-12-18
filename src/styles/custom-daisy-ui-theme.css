@@ -13,7 +13,7 @@
     --color-base-200: var(--color-level-2);
     --color-base-300: var(--color-level-3);
     --color-base-content: var(--color-level-9);
-    --color-primary: #FFF083;
+    --color-primary: var(--color-brand-yellow);
     --color-primary-content: var(--color-neutral-800);
     --color-primary-foreground: var(--color-primary-content);
     --color-secondary: #E23CDA;

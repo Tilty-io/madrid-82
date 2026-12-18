@@ -31,6 +31,8 @@ Forbidden outside the color token files:
 
 The Tailwind native palettes are disabled in `src/styles/figma-colors.css`. Keep the audit because arbitrary values and stale or dynamically assembled class strings can still bypass compile-time availability.
 
+Use `text-brand-ochre` for yellow text on light surfaces and `text-brand-yellow` on dark surfaces.
+
 When a new Figma palette token is needed, edit `src/styles/figma-colors.css`. Keep `src/styles/custom-daisy-ui-theme.css` for the colors owned by existing DaisyUI components.
 
 ## Typography compliance
