@@ -11,7 +11,27 @@
         </div>
     </section>
 
-    <section class="container-c space-y-section grid items-center gap-8 lg:grid-cols-2 lg:gap-14" aria-labelledby="accueil-demarche">
+    <section class="bg-level-0" aria-labelledby="accueil-projets">
+        <div class="container-b space-y-section">
+            <h2 id="accueil-projets" class="h2 mb-8 scroll-mt-24 lg:mb-14">Derniers projets</h2>
+            <ul role="list" class="divide-y divide-level-4/60 border-y border-level-4/60">
+                <include file="@mol/card/project-row.html" $href="/page-tour-umbral.html"
+                         $image="tour-umbral-exterieur" $name="La Tour Umbral"
+                         $description="Une tour de bureaux et un parvis planté sur la Castellana." />
+                <include file="@mol/card/project-row.html" $href="/page-pavillon-des-pins.html"
+                         $image="pavillon-des-pins-sentier" $name="Le Pavillon des Pins"
+                         $description="Un abri pour les marcheurs et les classes en forêt à Cercedilla." />
+                <include file="@mol/card/project-row.html" $href="/page-halle-des-savoirs.html"
+                         $image="halle-des-savoirs-exterieur" $name="La Halle des Savoirs"
+                         $description="Réhabilitation d’un atelier en équipement de quartier à Usera." />
+                <include file="@mol/card/project-row.html" $href="/page-maisons-du-patio.html"
+                         $image="maisons-du-patio-cour" $name="Les Maisons du Patio"
+                         $description="Huit logements autour d’une cour à Carabanchel." />
+            </ul>
+        </div>
+    </section>
+
+    <section class="container-c space-bottom-section grid items-center gap-8 lg:grid-cols-2 lg:gap-14" aria-labelledby="accueil-demarche">
         <img src="/images/madrid-82/halle-des-savoirs-interieur.webp" alt="Grandes tables sous la charpente conservée de la Halle des Savoirs"
              width="1536" height="1024" loading="lazy" decoding="async" class="w-full rounded-lg" data-reveal="maskUp" />
         <div class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">

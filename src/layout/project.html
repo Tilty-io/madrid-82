@@ -27,25 +27,26 @@
             </div>
         </header>
 
-        <div class="container-c grid items-start gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
-            <div class="space-y-8">
-                <slot name="story" />
-            </div>
-
-            <section aria-labelledby="projet-fiche" class="overflow-hidden rounded-box border border-level-4/45 bg-level-0"
-                     data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
-                <h2 id="projet-fiche" class="h4 bg-level-3 px-5 py-4">Fiche technique</h2>
-                <table class="table p-sm [&_td]:text-level-6 [&_th]:align-top">
+        <section class="bg-level-3" aria-labelledby="projet-fiche">
+            <div class="container-b py-14 md:py-20">
+                <h2 id="projet-fiche" class="h2 mb-7 scroll-mt-24 md:mb-10">Fiche technique</h2>
+                <table class="table madrid-project-facts rounded-none border-y border-level-4/60" aria-labelledby="projet-fiche">
                     <tbody>
-                        <tr><th scope="row">Programme</th><td>{{$program}}</td></tr>
-                        <tr><th scope="row">Maître d’ouvrage</th><td>{{$client}}</td></tr>
-                        <tr><th scope="row">Équipe</th><td>{{$team}}</td></tr>
-                        <tr><th scope="row">Mission</th><td>{{$mission}}</td></tr>
-                        <tr><th scope="row">Surface</th><td>{{$area}}</td></tr>
-                        <tr><th scope="row">Statut</th><td>{{$status}}</td></tr>
+                        <tr><th scope="row" class="h4">Programme</th><td class="p">{{$program}}</td></tr>
+                        <tr><th scope="row" class="h4">Lieu</th><td class="p">{{$place}}</td></tr>
+                        <tr><th scope="row" class="h4">Maître d’ouvrage</th><td class="p">{{$client}}</td></tr>
+                        <tr><th scope="row" class="h4">Équipe</th><td class="p">{{$team}}</td></tr>
+                        <tr><th scope="row" class="h4">Mission</th><td class="p">{{$mission}}</td></tr>
+                        <tr><th scope="row" class="h4">Surface</th><td class="h4 text-primary-800 dark:text-primary-200">{{$area}}</td></tr>
+                        <tr><th scope="row" class="h4">Année</th><td class="h4 text-primary-800 dark:text-primary-200"><time datetime="{{$year}}">{{$year}}</time></td></tr>
+                        <tr><th scope="row" class="h4">Statut</th><td class="p">{{$status}}</td></tr>
                     </tbody>
                 </table>
-            </section>
+            </div>
+        </section>
+
+        <div class="container-a space-y-8 py-16 md:py-24">
+            <slot name="story" />
         </div>
 
         <section class="container-c space-bottom-section" aria-labelledby="projet-galerie">

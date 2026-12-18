@@ -1,0 +1,21 @@
+<!---
+  project-row.html — Lien projet en ligne avec un aperçu flottant.
+  Variables : $href, $image (nom du WebP), $name, $description.
+-->
+<li>
+    <a class="madrid-project-row" href="{{$href}}" x-data="magnetic({ strength: 1, maxDistance: 70 })"
+       x-on:pointermove="attract($event)" x-on:pointerleave="release()" x-on:pointercancel="release()">
+        <div class="madrid-project-row-window">
+            <div class="madrid-project-row-line">
+                <h3 class="h3">{{$name}}</h3>
+                <p class="p-sm text-level-6">{{$description}}</p>
+            </div>
+            <div class="madrid-project-row-line" aria-hidden="true">
+                <span class="h3">{{$name}}</span>
+                <p class="p-sm text-level-6">{{$description}}</p>
+            </div>
+        </div>
+        <img class="madrid-project-row-preview" x-bind:style="magneticStyle"
+             src="/images/madrid-82/{{$image}}.webp" alt="" loading="lazy" decoding="async" />
+    </a>
+</li>
