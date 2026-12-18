@@ -1,11 +1,11 @@
 <include file="@layout/common.html" $title="Madrid 82 — Studio d’architecture" lang="fr">
     <section class="relative isolate flex min-h-[min(44rem,80svh)] items-center overflow-hidden bg-dark text-neutral-0"
-             aria-labelledby="accueil-titre" x-data="{ playing: false }">
+             aria-labelledby="accueil-titre">
         <video class="pointer-events-none absolute inset-0 h-full w-full object-cover"
-               src="/videos/madrid-82-architecture.mp4" poster="/images/madrid-82/hero-architecture.webp"
-               muted loop playsinline preload="none" aria-hidden="true" x-ref="heroVideo"
+               src="/videos/madrid-82-architecture.mp4#t=0,4.5" poster="/images/madrid-82/hero-architecture.webp"
+               muted playsinline preload="none" aria-hidden="true" x-data
                x-init="if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $el.play().catch(() => {})"
-               x-on:play="playing = true" x-on:pause="playing = false">
+               x-on:timeupdate="if ($el.currentTime >= 4.5) $el.pause()">
         </video>
         <div aria-hidden="true"
              class="pointer-events-none absolute inset-0 bg-dark/65 lg:bg-transparent lg:bg-linear-to-r lg:from-dark/80 lg:via-dark/65 lg:via-65% lg:to-dark/15"></div>
@@ -17,18 +17,6 @@
                 <a class="btn btn-primary" href="/page-realisations.html">Découvrir nos réalisations</a>
             </header>
         </div>
-
-        <button type="button"
-                class="btn btn-circle absolute end-4 bottom-4 border-neutral-0/30 bg-dark text-neutral-0 hover:bg-neutral-700 focus-visible:outline-neutral-0 md:end-8 md:bottom-8"
-                aria-label="Lecture de la vidéo de fond" aria-pressed="false" x-cloak x-bind:aria-pressed="playing"
-                x-on:click="$refs.heroVideo.paused ? $refs.heroVideo.play().catch(() => {}) : $refs.heroVideo.pause()">
-            <span x-show="playing" aria-hidden="true">
-                <include file="@comp/icon.html" $icon="lucide/pause.svg" $size="20" />
-            </span>
-            <span x-show="!playing" aria-hidden="true">
-                <include file="@comp/icon.html" $icon="lucide/play.svg" $size="20" />
-            </span>
-        </button>
     </section>
 
     <section class="bg-level-0" aria-labelledby="accueil-projets">
