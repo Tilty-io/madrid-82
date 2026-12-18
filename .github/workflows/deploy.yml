@@ -29,10 +29,21 @@ jobs:
           npm install
           npm install @rollup/rollup-linux-x64-gnu # Installation explicite du package manquant
 
-      - name: Build
+      - name: Build for GitHub Pages
         run: |
           npm run build
-          ls -la dist
+          node --input-type=module <<'JS'
+          import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+
+          // Toutes les pages générées sont à la racine de dist.
+          for (const file of readdirSync('dist', { withFileTypes: true })) {
+            if (!file.isFile() || !file.name.endsWith('.html')) continue;
+            const path = `dist/${file.name}`;
+            const html = readFileSync(path, 'utf8');
+            const links = html.replace(/(<a(?=\s)[^>]*?\shref\s*=\s*["'])\/(?!\/)/gi, '$1./');
+            writeFileSync(path, links);
+          }
+          JS
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
