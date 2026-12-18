@@ -9,8 +9,11 @@
       <div class="navbar container-c relative">
         <div class="navbar-start" ty-scope="logo" ty-wy-ignore="children">
           <a href="/" ty-href="link">
-            <img src="https://media-gone-wild.tilty.io/logo" ty-src="image.resize(600,300)"
-                 alt="Madrid 82" ty-alt="image.description" class="h-8 w-auto" />
+            <picture>
+              <source media="(min-width: 64rem)" srcset="/images/madrid-82/logo.svg" width="160" height="32" />
+              <img src="/favicon.svg" alt="Madrid 82" width="40" height="40"
+                   class="size-10 brightness-0 dark:invert lg:h-8 lg:w-auto" />
+            </picture>
           </a>
         </div>
 
