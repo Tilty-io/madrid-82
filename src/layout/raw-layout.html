@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,7 +11,7 @@
     <script>
       (() => {
         const storageKey = 'starter-zero-color-theme';
-        let activeTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        let activeTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 
         try {
           const savedTheme = window.localStorage.getItem(storageKey);
@@ -20,7 +20,7 @@
             activeTheme = savedTheme;
           }
         } catch {
-          // Le thème sombre par défaut reste utilisé si le stockage est indisponible.
+          // Conserver le thème du layout si le stockage est indisponible.
         }
 
         document.documentElement.dataset.theme = activeTheme;

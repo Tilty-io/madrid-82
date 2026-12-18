@@ -221,7 +221,7 @@ Si aucun token ne couvre le besoin, arrêter la modification colorimétrique et 
 - **Alias fixes** : `dark` et `light`.
 
 Le thème commun aux tokens Figma et aux composants DaisyUI utilise exclusivement `data-theme="light|dark"`.
-Le thème sombre est le mode par défaut du projet. Le thème système ne doit pas être consulté ; seul un choix manuel mémorisé peut remplacer ce défaut.
+Le thème clair est le mode par défaut du projet. Un choix manuel mémorisé peut remplacer ce défaut, indépendamment du thème du système.
 
 Les alias Figma `primary` et `neutral` ne sont volontairement pas exposés afin de ne pas entrer en collision avec DaisyUI. Utiliser respectivement `primary-400` et `neutral-600`.
 

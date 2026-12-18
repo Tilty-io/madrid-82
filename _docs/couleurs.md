@@ -79,7 +79,7 @@ Les alias fixes `dark` et `light` correspondent respectivement à `neutral-900` 
 Le thème commun aux tokens Figma et aux composants DaisyUI est porté par `data-theme` :
 
 ```html
-<html data-theme="dark">
+<html data-theme="light">
 ```
 
 | Token | Mode clair | Mode sombre |
@@ -97,7 +97,7 @@ Le thème commun aux tokens Figma et aux composants DaisyUI est porté par `data
 | `primary-1` | `primary-50` | `primary-700` |
 | `primary-2` | `primary-10` | `primary-900` |
 
-Sans choix mémorisé, le mode sombre déclaré sur le layout est utilisé. Le composant Alpine `colorTheme` permet de le basculer et mémorise ensuite le choix manuel :
+Sans choix mémorisé, le mode clair déclaré sur le layout est utilisé. Le composant Alpine `colorTheme` permet de le basculer et mémorise ensuite le choix manuel :
 
 ```html
 <button x-data="colorTheme" type="button" x-on:click="toggle()" x-text="toggleLabel"></button>

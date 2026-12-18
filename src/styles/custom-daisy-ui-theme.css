@@ -6,15 +6,15 @@
  */
 @plugin "daisyui/theme" {
     name: "light";
-    default: false;
+    default: true;
     prefersdark: false;
     color-scheme: "light";
     --color-base-100: var(--color-level-1);
     --color-base-200: var(--color-level-2);
     --color-base-300: var(--color-level-3);
     --color-base-content: var(--color-level-9);
-    --color-primary: var(--color-primary-400);
-    --color-primary-content: #ffffff;
+    --color-primary: var(--color-neutral-800);
+    --color-primary-content: var(--color-neutral-0);
     --color-secondary: #E23CDA;
     --color-secondary-content:  #ffffff;
     --color-accent: #00A3D9;
@@ -31,17 +31,17 @@
     --color-error-content: #FBFBFB;
     --radius-selector: 0.5rem;
     --radius-field: 0.5rem;
-    --radius-box: 2rem;
+    --radius-box: 0.75rem;
     --size-selector: 0.3125rem;
-    --size-field: 0.3125rem;
+    --size-field: 0.2625rem;
     --border: 1px;
-    --depth: 1;
-    --noise: 1;
+    --depth: 0;
+    --noise: 0;
 }
 
 @plugin "daisyui/theme" {
     name: "dark";
-    default: true;
+    default: false;
     prefersdark: false;
     color-scheme: "dark";
     --color-base-100: var(--color-level-1);
@@ -66,10 +66,10 @@
     --color-error-content: #FBFBFB;
     --radius-selector: 0.5rem;
     --radius-field: 0.5rem;
-    --radius-box: 2rem;
+    --radius-box: 0.75rem;
     --size-selector: 0.3125rem;
-    --size-field: 0.3125rem;
+    --size-field: 0.2625rem;
     --border: 1px;
-    --depth: 1;
-    --noise: 1;
+    --depth: 0;
+    --noise: 0;
 }

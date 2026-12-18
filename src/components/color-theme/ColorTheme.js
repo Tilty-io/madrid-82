@@ -1,5 +1,5 @@
 const COLOR_THEME_STORAGE_KEY = 'starter-zero-color-theme';
-const DEFAULT_COLOR_THEME = 'dark';
+const DEFAULT_COLOR_THEME = 'light';
 
 /** @typedef {'light' | 'dark'} ColorThemeName */
 
@@ -8,7 +8,7 @@ const DEFAULT_COLOR_THEME = 'dark';
  */
 export class ColorTheme {
     /**
-     * Prépare l'état du thème à partir du stockage ou du thème sombre par défaut.
+     * Prépare l'état du thème à partir du stockage ou du thème clair par défaut.
      */
     constructor() {
         /** @type {ColorThemeName} */
@@ -59,7 +59,7 @@ export class ColorTheme {
     }
 
     /**
-     * Lit le thème déclaré à la racine ou utilise le thème sombre par défaut.
+     * Lit le thème déclaré à la racine ou utilise le thème clair par défaut.
      * @returns {ColorThemeName}
      */
     getDefaultTheme() {

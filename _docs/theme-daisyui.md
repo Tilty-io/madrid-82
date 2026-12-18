@@ -59,7 +59,7 @@ Un `MutationObserver` suit uniquement l'attribut `data-theme` de la racine. Le c
 
 Les comparaisons isolent chaque effet : la paire de relief impose `--noise: 0`, la paire de texture impose `--depth: 0`, et chaque témoin impose les deux effets à zéro. Les exemples « Votre relief » et « Votre texture » héritent de la valeur essayée pour leur effet respectif. Les effets restent ceux de DaisyUI, sans ombre ou texture ajoutée à la main. Le bruit natif ne texture pas le fond des cartes.
 
-Les déclarations CSS sont générées dans l'ordre de `THEME_VARIABLES`. Elles constituent un extrait à reporter manuellement dans le bloc `light` ou `dark` concerné, pas un thème complet. Dans la configuration du projet, les formes et effets sont identiques dans les deux modes et `--radius-field` vaut `0.5rem`.
+Les déclarations CSS sont générées dans l'ordre de `THEME_VARIABLES`. Elles constituent un extrait à reporter manuellement dans le bloc `light` ou `dark` concerné, pas un thème complet. Dans les deux modes, le bouton standard mesure 42 px, les boutons et champs ont un arrondi de 8 px et les cartes un arrondi de 12 px. Les bordures mesurent 1 px et le relief et la texture sont désactivés.
 
 ### Maintenance et vérification
 

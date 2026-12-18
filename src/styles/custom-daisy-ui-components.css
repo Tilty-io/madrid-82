@@ -1,1 +1,5 @@
-/* Surcharges des composants DaisyUI. */
+@layer utilities {
+    :where(.btn) {
+        font-weight: 500;
+    }
+}

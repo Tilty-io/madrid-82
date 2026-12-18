@@ -42,21 +42,20 @@
 
     --color-dark: var(--color-neutral-900);
     --color-light: var(--color-neutral-15);
-    --color-level-0: var(--color-neutral-900);
-    --color-level-1: var(--color-neutral-800);
-    --color-level-2: var(--color-neutral-700);
-    --color-level-3: var(--color-neutral-600);
-    --color-level-4: var(--color-neutral-500);
-    --color-level-5: var(--color-neutral-300);
-    --color-level-6: var(--color-neutral-50);
-    --color-level-7: var(--color-neutral-25);
-    --color-level-8: var(--color-neutral-15);
-    --color-level-9: var(--color-neutral-0);
-    --color-primary-1: var(--color-primary-700);
-    --color-primary-2: var(--color-primary-900);
+    --color-level-0: var(--color-neutral-0);
+    --color-level-1: var(--color-neutral-15);
+    --color-level-2: var(--color-neutral-25);
+    --color-level-3: var(--color-neutral-50);
+    --color-level-4: var(--color-neutral-300);
+    --color-level-5: var(--color-neutral-500);
+    --color-level-6: var(--color-neutral-600);
+    --color-level-7: var(--color-neutral-700);
+    --color-level-8: var(--color-neutral-800);
+    --color-level-9: var(--color-neutral-900);
+    --color-primary-1: var(--color-primary-50);
+    --color-primary-2: var(--color-primary-10);
 }
 
-:root,
 [data-theme="dark"] {
     --color-level-0: var(--color-neutral-900);
     --color-level-1: var(--color-neutral-800);
@@ -72,6 +71,7 @@
     --color-primary-2: var(--color-primary-900);
 }
 
+:root:where(:not([data-theme="dark"])),
 [data-theme="light"] {
     --color-level-0: var(--color-neutral-0);
     --color-level-1: var(--color-neutral-15);
