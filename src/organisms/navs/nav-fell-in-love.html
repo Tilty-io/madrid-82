@@ -35,7 +35,7 @@
           x-init="$el.querySelectorAll('nav a').forEach((link, index) => link.style.setProperty('--menu-entry-delay', (index * 75) + 'ms'))"
           x-effect="if (drawerOpen && !$el.open) $el.showModal(); else if (!drawerOpen && $el.open) $el.close()"
           x-on:close="drawerOpen = false">
-    <div class="sticky inset-x-0 top-0 z-10 border-b border-level-3 bg-level-0">
+    <div class="sticky inset-x-0 top-0 z-10 self-start border-b border-level-3 bg-level-0">
       <div class="navbar container-c justify-end">
         <button type="button" class="burger-button burger-button-arrow-right is-opened"
                 aria-label="Fermer le menu" autofocus x-on:click="toggleDrawer()">
@@ -44,7 +44,7 @@
       </div>
     </div>
 
-    <include file="@org/navs/madrid-navigation-links.html" class="mx-auto max-w-3xl space-y-3 px-5 pt-9 pb-14"
+    <include file="@org/navs/madrid-navigation-links.html" class="mx-auto w-full max-w-3xl space-y-3 px-5 py-9"
              $label="Navigation plein écran" $listClass="space-y-3"
              $linkClass="h1 block py-2" />
   </dialog>

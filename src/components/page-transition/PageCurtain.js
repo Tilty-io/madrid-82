@@ -2,7 +2,7 @@ import { getInternalPageLink } from './PageTransitionManager.js';
 
 const STORAGE_KEY = 'madrid82-page-curtain';
 const FIRST_GROUP_DELAY = 170;
-const GROUP_DURATION = 850;
+const GROUP_DURATION = 650;
 
 /** Fait défiler une phrase par groupes de mots sur le rideau entre deux documents. */
 export class PageCurtain {

@@ -55,7 +55,7 @@ test('laisse le temps de lire les groupes de mots et respecte les liens natifs',
     for (const group of ['Un template de projet fictif', 'que vous pouvez réutiliser et adapter', 'pour votre besoin']) {
         next();
         assert.equal(curtain.text, group);
-        assert.equal(delay, 850);
+        assert.equal(delay, 650);
     }
     assert.equal(destination, undefined);
     next();

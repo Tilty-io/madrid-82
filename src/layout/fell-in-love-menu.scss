@@ -1,3 +1,8 @@
+.fell-in-love-menu[open] {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .fell-in-love-menu[open] nav a > span > span {
         animation: fell-in-love-entry 480ms cubic-bezier(.17, .55, .55, 1)
