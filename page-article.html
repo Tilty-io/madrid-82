@@ -12,7 +12,7 @@
                     <template slot="details">
                         <p class="p-lg mx-auto max-w-prose text-level-6" ty-if="introduction != null && introduction != ''" ty-text="introduction"></p>
                         <a class="label inline-flex items-center gap-2 rounded-field" href="./page-equipe.html"
-                           ty-scope="bouton" ty-if="lien != null && lien.href != ''" ty-href="lien">
+                           ty-scope="bouton" ty-if="has(lien.href) && lien.href != null && lien.href != ''" ty-href="lien">
                             <span class="link-underline" ty-text="libelle">Le studio Madrid 82</span>
                         </a>
                     </template>
@@ -40,7 +40,7 @@
                 <div class="rich-text" ty-html="texte">
                     <p>Nous regardons où l’on s’arrête, quels raccourcis se dessinent et à quels moments le lieu est désert ou animé.</p>
                 </div>
-                <a class="link inline-block" ty-scope="bouton" ty-if="lien != null && lien.href != ''" ty-href="lien" ty-text="libelle"></a>
+                <a class="link inline-block" ty-scope="bouton" ty-if="has(lien.href) && lien.href != null && lien.href != ''" ty-href="lien" ty-text="libelle"></a>
             </section>
             <section class="bg-level-3" ty-list-item="equipe">
                 <div class="container-c py-14 md:py-20">

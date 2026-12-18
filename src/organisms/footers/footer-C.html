@@ -73,27 +73,27 @@
       <div class="footer-social-links flex items-center gap-4">
         <div class="contents" ty-scope="globals.nav.footer">
           <a class="hover-icon text-neutral-0/80" aria-label="Instagram"
-             ty-if="instagram != null && instagram.href != ''" ty-href="instagram">
+             ty-if="has(instagram.href) && instagram.href != null && instagram.href != ''" ty-href="instagram">
             <include file="@comp/icon.html" $icon="brands/instagram.svg" $size="16" $color="currentColor" />
           </a>
           <a class="hover-icon text-neutral-0/80" aria-label="Facebook"
-             ty-if="facebook != null && facebook.href != ''" ty-href="facebook">
+             ty-if="has(facebook.href) && facebook.href != null && facebook.href != ''" ty-href="facebook">
             <include file="@comp/icon.html" $icon="brands/facebook.svg" $size="16" $color="currentColor" />
           </a>
           <a class="hover-icon text-neutral-0/80" aria-label="LinkedIn"
-             ty-if="linkedin != null && linkedin.href != ''" ty-href="linkedin">
+             ty-if="has(linkedin.href) && linkedin.href != null && linkedin.href != ''" ty-href="linkedin">
             <include file="@comp/icon.html" $icon="brands/linkedin.svg" $size="16" $color="currentColor" />
           </a>
           <a class="hover-icon text-neutral-0/80" aria-label="X"
-             ty-if="x != null && x.href != ''" ty-href="x">
+             ty-if="has(x.href) && x.href != null && x.href != ''" ty-href="x">
             <include file="@comp/icon.html" $icon="brands/x.svg" $size="16" $color="currentColor" />
           </a>
           <a class="hover-icon text-neutral-0/80" aria-label="Newsletter"
-             ty-if="newsletter != null && newsletter.href != ''" ty-href="newsletter">
+             ty-if="has(newsletter.href) && newsletter.href != null && newsletter.href != ''" ty-href="newsletter">
             <include file="@comp/icon.html" $icon="lucide/mail.svg" $size="16" $color="currentColor" />
           </a>
           <a href="./page-formulaire.html" class="hover-icon text-neutral-0/80" aria-label="Contact"
-             ty-if="contact != null && contact.href != ''" ty-href="contact">
+             ty-if="has(contact.href) && contact.href != null && contact.href != ''" ty-href="contact">
             <include file="@comp/icon.html" $icon="lucide/message-circle.svg" $size="16" $color="currentColor" />
           </a>
         </div>
