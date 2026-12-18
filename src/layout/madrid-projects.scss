@@ -148,13 +148,22 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .madrid-project-tile.magnetic--active .madrid-project-tile-arrow {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    z-index: 1;
-    transform: translate3d(var(--magnetic-x), var(--magnetic-y), 0);
-    translate: -50% -50%;
-    transition: transform 120ms ease-out;
+  .madrid-project-tile.magnetic--active {
+    cursor: none;
+
+    .madrid-project-tile-arrow {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      z-index: 1;
+      transform: translate3d(var(--magnetic-x), var(--magnetic-y), 0);
+      translate: -50% -50%;
+      transition: transform 120ms ease-out;
+    }
+
+    .madrid-project-tile-arrow-icon {
+      rotate: calc(var(--magnetic-angle) + 45deg);
+      transition: rotate 150ms ease-out;
+    }
   }
 }
 
