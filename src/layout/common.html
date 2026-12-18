@@ -1,18 +1,20 @@
 <include file="@layout/raw-layout.html" $title="{{$title}}">
-  <!-- la nav
-  <include file="@org/navs/nav-transparent.html" />
   <include file="@org/navs/nav-fell-in-love.html" />
-  <include file="@org/navs/nav-dead-leaves.html" />
-  -->
 
-    <include file="@org/navs/megamenu/mega-menu-pill.html" />
   <main>
     <slot />
   </main>
 
-  <include file="@layout/drawer-organisms-catalog.html" />
-  <include file="@layout/drawer-pages-catalog.html" />
-
-    <include file="@org/footers/footer-project.html" class="mt-auto"/>
-
+  <include file="@org/footers/footer-C.html" class="mt-auto">
+    <template slot="call-to-action">
+      <div class="flex-1 space-y-2 text-center md:text-left">
+        <h2 class="h4">Parlons de votre projet</h2>
+        <p class="p-sm max-w-md text-neutral-0/80">Un site à votre image, un CMS sur mesure.</p>
+      </div>
+      <a href="/page-formulaire.html" ty-href="globals.nav.cta.link" class="btn btn-primary gap-2">
+        <span ty-text="globals.nav.cta.label">Contact</span>
+        <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="18" />
+      </a>
+    </template>
+  </include>
 </include>

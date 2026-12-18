@@ -168,6 +168,11 @@ export class MegaMenu {
      */
     openMobilePanel(panelId) {
         this.mobilePanel = panelId;
+        this.$nextTick(() => {
+            if (this.mobilePanel === panelId) {
+                document.getElementById(panelId)?.querySelector('button')?.focus();
+            }
+        });
     }
 
     /**
@@ -193,7 +198,9 @@ export class MegaMenu {
      */
     handleEscape() {
         if (this.mobileOpen === true && this.mobilePanel !== null) {
+            const trigger = this.$el.querySelector(`[aria-controls="${this.mobilePanel}"]`);
             this.closeMobilePanel();
+            trigger?.focus();
             return;
         }
 

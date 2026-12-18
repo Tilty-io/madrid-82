@@ -5,7 +5,7 @@
             ty-list-item="dropdown"
             x-id="['mega-menu-dropdown']">
             <button type="button"
-                    class="btn btn-ghost btn-lg"
+                    class="{{$itemClass=btn btn-ghost btn-lg}}"
                     x-on:mouseenter="window.clearTimeout(_closeTimeout); activeDesktopMenu = $id('mega-menu-dropdown')"
                     x-on:focus="window.clearTimeout(_closeTimeout); activeDesktopMenu = $id('mega-menu-dropdown')"
                     x-on:click="if (clickedDesktopMenu === $id('mega-menu-dropdown')) { activeDesktopMenu = null; clickedDesktopMenu = null } else { activeDesktopMenu = $id('mega-menu-dropdown'); clickedDesktopMenu = $id('mega-menu-dropdown') }"
@@ -18,7 +18,7 @@
                 </span>
             </button>
             <div x-bind:id="$id('mega-menu-dropdown')"
-                 class="absolute left-1/2 top-full mt-6 max-h-[calc(100vh-6rem)] w-fit max-w-[calc(100vw-2rem)] -translate-x-1/2 overflow-auto rounded-2xl bg-base-100 p-8 text-base-content shadow-xl"
+                 class="absolute top-full mt-6 max-h-[calc(100vh-6rem)] w-fit max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl bg-base-100 p-8 text-base-content shadow-xl {{$panelPlacement=left-1/2 -translate-x-1/2}}"
                  data-lenis-prevent
                  x-show="activeDesktopMenu === $id('mega-menu-dropdown')"
                  x-on:mouseenter="window.clearTimeout(_closeTimeout); activeDesktopMenu = $id('mega-menu-dropdown')"
@@ -65,10 +65,10 @@
         </li>
 
         <li ty-list-item="link" ty-wy-ignore="children">
-            <a href="#"
+            <a href="{{$navLinkHref=#}}"
                ty-href="link"
                ty-text="label"
-               class="btn btn-ghost btn-lg">Réalisations</a>
+               class="{{$itemClass=btn btn-ghost btn-lg}}">{{$navLinkLabel=Réalisations}}</a>
         </li>
 
     </ul>

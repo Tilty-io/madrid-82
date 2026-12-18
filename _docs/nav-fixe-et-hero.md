@@ -2,6 +2,8 @@
 
 ## 🟢 Mise en service rapide
 
+Les pages qui utilisent le layout commun partagent la barre Fell In Love. Le logo, les liens, les sous-menus et l’action de contact se règlent dans la navigation globale du projet. Le bouton Menu ouvre le panneau plein écran sur ordinateur comme sur mobile.
+
 ### Cas 1 — Page avec une navbar fixe, sans hero en haut
 
 Rien à faire de spécial. Le système ajoute automatiquement un `padding-top` au `<body>` dès qu'une navbar fixe est détectée sur la page. Le contenu ne sera jamais masqué derrière la barre de navigation.
@@ -18,7 +20,7 @@ Il faut indiquer au système que la page commence par un hero, afin de désactiv
 </section>
 ```
 
-La navbar passera automatiquement en mode transparent/dégradé par-dessus le hero.
+La barre Fell In Love laisse apparaître le hero à travers son fond en haut de page. Son fond devient opaque au défilement.
 
 ### Checklist
 
@@ -78,10 +80,9 @@ this.hasTopHero = firstContent?.classList.contains('is-top-hero') ?? false;
 Cette prop est détectée une seule fois au `init()` et reste statique. Elle est utilisée dans le HTML des navbars pour conditionner leur apparence :
 
 ```html
-<!-- Transparent + dégradé par-dessus un hero -->
 x-bind:class="{
-  'bg-base-100 text-base-content': !hasTopHero || scrolled || drawerOpen,
-  'bg-gradient-to-b from-black/50 to-transparent text-white': hasTopHero && !scrolled && !drawerOpen
+  'bg-level-0': !hasTopHero || scrolled,
+  'bg-level-0/60': hasTopHero && !scrolled
 }"
 ```
 
@@ -97,6 +98,6 @@ x-bind:class="{
 | Organism | Comportement sans hero | Comportement avec hero |
 |---|---|---|
 | `nav-dead-leaves.html` | `bg-base-100` opaque | Transparent + dégradé + verre dépoli |
-| `nav-fell-in-love.html` | `bg-base-100` + verre dépoli | Dégradé `from-black/50` + verre dépoli |
+| `nav-fell-in-love.html` | Fond opaque `bg-level-0` | Fond translucide `bg-level-0/60` en haut, puis opaque au défilement |
 | `nav-transparent.html` | Dégradé permanent (toujours transparent) | Idem |
 

@@ -1,6 +1,6 @@
 <!-- Drawer mobile : panneau principal plein écran qui slide depuis la droite. -->
 <div id="mega-menu-mobile"
-     class="fixed inset-0 z-40 overflow-hidden bg-base-100 text-base-content will-change-transform xl:hidden"
+     class="fixed inset-0 z-40 overflow-hidden bg-base-100 text-base-content will-change-transform {{$menuVisibility=xl:hidden}}"
      data-lenis-prevent
      x-show="mobileOpen === true"
      x-transition:enter="transition-transform duration-300 ease-out"
@@ -19,7 +19,7 @@
                 <li ty-list-item="dropdown" x-id="['mega-menu-mobile-panel']">
                     <button type="button"
                             class="btn btn-ghost h-auto min-h-0 w-full justify-between rounded-btn px-4 py-4 text-left"
-                            x-on:click="mobilePanel = $id('mega-menu-mobile-panel')"
+                            x-on:click="openMobilePanel($id('mega-menu-mobile-panel'))"
                             x-bind:aria-expanded="isMobilePanelOpen($id('mega-menu-mobile-panel'))"
                             x-bind:aria-controls="$id('mega-menu-mobile-panel')">
                         <span ty-text="label" class="p-lg font-bold">Services</span>
@@ -44,7 +44,7 @@
                             <div class="flex w-full items-center justify-start">
                                 <button type="button"
                                         class="btn btn-primary btn-square rounded-full"
-                                        x-on:click="mobilePanel = null"
+                                        x-on:click="handleEscape()"
                                         aria-label="Retour au menu principal">
                                     <include file="@comp/icon.html" $icon="lucide/chevron-left.svg" $size="24" $color="currentColor" />
                                 </button>
@@ -114,16 +114,17 @@
                 </li>
 
                 <li ty-list-item="link" ty-wy-ignore="children">
-                    <a href="#"
+                    <a href="{{$navLinkHref=#}}"
                        ty-href="link"
                        x-on:click="mobileOpen = false; mobilePanel = null"
                        class="btn btn-ghost h-auto min-h-0 w-full justify-start rounded-btn px-4 py-4 text-left">
-                        <span ty-text="label" class="p-lg font-bold">Réalisations</span>
+                        <span ty-text="label" class="p-lg font-bold">{{$navLinkLabel=Réalisations}}</span>
                     </a>
                 </li>
                 <li ty-list-item="ignore"><a href="#" class="btn btn-ghost h-auto min-h-0 w-full justify-start rounded-btn px-4 py-4 text-left"><span class="p-lg font-bold">Méthode</span></a></li>
                 <li ty-list-item="ignore"><a href="#" class="btn btn-ghost h-auto min-h-0 w-full justify-start rounded-btn px-4 py-4 text-left"><span class="p-lg font-bold">Ressources</span></a></li>
             </ul>
+            <slot name="actions" />
         </div>
     </nav>
 </div>
