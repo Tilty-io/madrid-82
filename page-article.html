@@ -26,7 +26,7 @@
 
         <nav class="container-a pt-10" aria-label="Sommaire / Contents" ty-if="titre.sommaire == true" ty-wy-ignore>
             <ul class="grid gap-x-6 gap-y-2 rounded-box bg-level-3 p-5 sm:grid-cols-2 md:p-7"
-                role="list" ty-list="blocs" ty-void="equipe,cookies">
+                role="list" ty-list="blocs" ty-void="equipe">
                 <li ty-list-item="texte" ty-if="ancre != null && ancre != ''">
                     <a class="link-underline p-sm" href="#article-contenu" ty-href="'#' + ancre" ty-text="titre">Regarder avant de dessiner</a>
                 </li>
@@ -44,17 +44,26 @@
             </section>
             <section class="bg-level-3" ty-list-item="equipe">
                 <div class="container-c py-14 md:py-20">
-                    <ul role="list" class="grid gap-5 md:grid-cols-2 md:gap-6 xl:grid-cols-3" ty-list="membres">
-                        <include file="@mol/card/team-portrait.html" ty-list-item="membre"
-                                 $photo="ines-valcarcel" $name="Inés Valcárcel" $role="Architecte associée et directrice d’atelier"
-                                 $department="Direction et réhabilitation" $playlist="Portishead · Radiohead" />
+                    <ul role="list" class="grid gap-5 md:grid-cols-2 md:gap-6 xl:grid-cols-3" ty-selection="profils">
+                        <include file="@mol/card/team-portrait.html" ty-selection-item
+                                 $photo="ines-valcarcel" $name="Inés Valcárcel">
+                            <template slot="name">
+                                <a class="link-underline" ty-href="this" ty-text="nom">Inés Valcárcel</a>
+                            </template>
+                            <template slot="contacts">
+                                <include file="@mol/card/team-contact.html" $labelClass="sr-only" />
+                            </template>
+                            <template slot="action">
+                                <a class="btn btn-ghost btn-circle hover-icon" ty-href="this"
+                                   ty-bind:aria-label="globals.translations.equipe.ouvrir + ' ' + nom">
+                                    <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="22" aria-hidden="true" />
+                                </a>
+                            </template>
+                            <template slot="profile"></template>
+                        </include>
                     </ul>
                 </div>
             </section>
-            <div class="container-a" ty-list-item="cookies">
-                <button type="button" class="btn btn-outline" data-cc="show-consentModal"
-                        ty-text="libelle">Gérer mes préférences de cookies</button>
-            </div>
         </div>
     </article>
 </include>

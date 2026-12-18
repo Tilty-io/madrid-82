@@ -1,35 +1,54 @@
-<section class="bg-level-3" aria-labelledby="accueil-partenaires" ty-scope="partenaires" x-data="logoRotation">
+<section class="bg-level-3" aria-labelledby="partenaires" x-data="logoRotation"
+         x-id="['partenaires-titre']" x-bind:aria-labelledby="$id('partenaires-titre')">
     <div class="container-c space-y-8 py-16 md:py-24">
-        <h2 id="accueil-partenaires" class="h2" data-reveal="maskUp" ty-text="titre">Ils nous ont fait confiance</h2>
+        <h2 id="partenaires" x-bind:id="$id('partenaires-titre')" class="h2" data-reveal="maskUp" ty-text="titre">{{$heading=Ils nous ont fait confiance}}</h2>
         <div class="partner-logos relative overflow-hidden text-level-9" x-ref="viewport"
-             role="group" aria-labelledby="accueil-partenaires" x-bind:tabindex="columns ? 0 : null">
-            <ul class="partner-logo-grid" x-ref="source" role="list" ty-list="logos">
-                <li ty-list-item="logo">
-                    <img class="h-10 w-auto max-w-full object-contain [&:not([src])]:hidden"
-                         ty-if="visuel != null && has(visuel.meta.uid) && visuel.meta.uid != ''"
-                         ty-src="visuel.resize(300, 120)" ty-alt="nom" />
-                    <span class="h4 font-extrabold tracking-tight"
-                          ty-if="visuel == null || !has(visuel.meta.uid) || visuel.meta.uid == ''" ty-text="nom">Vallon.</span>
+             role="group" aria-labelledby="partenaires" x-bind:aria-labelledby="$id('partenaires-titre')"
+             x-bind:tabindex="columns ? 0 : null"
+             ty-wy-edit="logos" ty-wy-ignore="children">
+            <ul class="partner-logo-grid" x-ref="source" role="list" ty-list="logos" ty-wy-list-item-ignore>
+                <li ty-list-item="image">
+                    <img class="h-10 w-auto max-w-full object-contain dark:invert"
+                         src="/images/madrid-82/partenaire-vallon.png" alt="Vallon." ty-src="this.resize(300, 120)" ty-alt="this.description" />
                 </li>
-                <li ty-ignore><span class="h5 uppercase tracking-widest">
-                    <include file="@comp/icon.html" $icon="lucide/layers.svg" $size="27" /> Alvéa
-                </span></li>
-                <li ty-ignore><span class="h4 partner-logo-serif">Casa Olmo</span></li>
-                <li ty-ignore><span class="h4 font-extrabold uppercase">P/LAN</span></li>
-                <li ty-ignore><span class="h5 flex-col uppercase tracking-widest">
-                    <include file="@comp/icon.html" $icon="lucide/waves.svg" $size="28" /> Rivage
-                </span></li>
-                <li ty-ignore><span class="h4 font-extralight tracking-wider">Lanterne</span></li>
-                <li ty-ignore><span class="h5 flex-col font-extrabold">
-                    <include file="@comp/icon.html" $icon="lucide/shapes.svg" $size="28" /> Nido
-                </span></li>
-                <li ty-ignore><span class="h4 partner-logo-serif">Meridiana</span></li>
-                <li ty-ignore><span class="h5 font-extrabold uppercase tracking-tight">Terrain 04</span></li>
-                <li ty-ignore><span class="h5 uppercase tracking-widest">
-                    <include file="@comp/icon.html" $icon="lucide/sparkle.svg" $size="24" /> Alisio
-                </span></li>
+                <li ty-ignore>
+                    <img class="h-10 w-auto max-w-full object-contain dark:invert"
+                         src="/images/madrid-82/partenaire-alvea.png" alt="Alvéa" />
+                </li>
+                <li ty-ignore>
+                    <img class="h-10 w-auto max-w-full object-contain dark:invert"
+                         src="/images/madrid-82/partenaire-casa-olmo.png" alt="Casa Olmo" />
+                </li>
+                <li ty-ignore>
+                    <img class="h-10 w-auto max-w-full object-contain dark:invert"
+                         src="/images/madrid-82/partenaire-plan.png" alt="P/LAN" />
+                </li>
+                <li ty-ignore>
+                    <img class="h-10 w-auto max-w-full object-contain dark:invert"
+                         src="/images/madrid-82/partenaire-rivage.png" alt="Rivage" />
+                </li>
+                <li ty-ignore>
+                    <img class="h-10 w-auto max-w-full object-contain dark:invert"
+                         src="/images/madrid-82/partenaire-lanterne.png" alt="Lanterne" />
+                </li>
+                <li ty-ignore>
+                    <img class="h-10 w-auto max-w-full object-contain dark:invert"
+                         src="/images/madrid-82/partenaire-nido.png" alt="Nido" />
+                </li>
+                <li ty-ignore>
+                    <img class="h-10 w-auto max-w-full object-contain dark:invert"
+                         src="/images/madrid-82/partenaire-meridiana.png" alt="Meridiana" />
+                </li>
+                <li ty-ignore>
+                    <img class="h-10 w-auto max-w-full object-contain dark:invert"
+                         src="/images/madrid-82/partenaire-terrain-04.png" alt="Terrain 04" />
+                </li>
+                <li ty-ignore>
+                    <img class="h-10 w-auto max-w-full object-contain dark:invert"
+                         src="/images/madrid-82/partenaire-alisio.png" alt="Alisio" />
+                </li>
             </ul>
-            <div class="partner-logo-grid" x-ref="tracks" aria-hidden="true" hidden></div>
+            <div class="partner-logo-grid pointer-events-none" x-ref="tracks" aria-hidden="true" hidden></div>
         </div>
     </div>
 </section>

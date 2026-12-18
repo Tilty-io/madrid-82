@@ -36,10 +36,10 @@ const WEB3FORM_ERRORS = {
 export class Web3Form {
     constructor() {
         /**
-         * Clé d'accès Web3Forms, lue depuis la variable d'environnement Vite.
+         * Clé d'accès utilisée si le formulaire n'en fournit pas.
          * @type {string}
          */
-        this.accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() ?? '';
+        this.accessKey = import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY?.trim() ?? '';
 
         /**
          * Indique si la clé d'accès Web3Forms est absente.
@@ -97,12 +97,15 @@ export class Web3Form {
      */
     init() {
         if (this.$el instanceof HTMLFormElement) {
+            this.accessKey = this.$el.dataset.web3formsAccessKey?.trim() || this.accessKey;
+            this.keyMissing = !this.accessKey;
+            this.keyErrorCode = this.keyMissing ? WEB3FORM_ERRORS.MISSING_KEY : '';
             this.syncRequiredFields(this.$el);
             this.syncFieldNames(this.$el);
         }
 
         if (this.keyMissing) {
-            console.warn('La clé Web3Forms est absente. Ajoutez `VITE_WEB3FORMS_ACCESS_KEY` dans un fichier .env.local.');
+            console.warn('Renseignez la clé d’accès Web3Forms dans Tilty ou dans `VITE_WEB3FORMS_ACCESS_KEY`.');
         }
     }
 
@@ -313,6 +316,7 @@ export class Web3Form {
 
         this.syncCurrentPageUrl(form);
         const formData = new FormData(form);
+        formData.set('access_key', this.accessKey);
         this.loading = true;
 
         try {

@@ -1,0 +1,7 @@
+<section class="container-c space-bottom-section scroll-mt-24" aria-label="Photographies du projet">
+    <include file="@org/grids/masonry-fluid.html" class="gap-y-8 md:gap-y-12" ty-list="{{$imageList=images}}">
+        <slot>
+            <include file="@mol/card/project-photo.html" ty-list-item="image" />
+        </slot>
+    </include>
+</section>

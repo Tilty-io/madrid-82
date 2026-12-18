@@ -1,0 +1,12 @@
+<div class="bg-level-3">
+    <div class="container-c">
+        <a href="{{$heroUrl}}" ty-href="{{$imageField=this}}.resize(2400, 2400)" ty-if="{{$imageField=this}} != null" class="lightbox block rounded-lg"
+           data-gallery="projet" data-alt="{{$heroAlt}}" ty-bind:data-alt="{{$imageField=this}}.description"
+           data-reveal="maskUp" data-reveal-delay="0.14">
+            <img src="{{$heroUrl}}" ty-src="{{$imageField=this}}.resize(1600, 1600)" alt="{{$heroAlt}}" ty-alt="{{$imageField=this}}.description"
+                 width="{{$width=1536}}" height="{{$height=1024}}"
+                 ty-width="{{$imageField=this}}.width" ty-height="{{$imageField=this}}.height"
+                 class="w-full rounded-lg" />
+        </a>
+    </div>
+</div>

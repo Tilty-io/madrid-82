@@ -12,7 +12,7 @@ Ces codes sont intentionnellement opaques pour l'utilisateur final. Seul l'auteu
 
 | Code | Module | Description |
 |------|--------|-------------|
-| [`ERR-xWF01`](#err-xwf01--clé-daccès-absente) | Web3Forms | Clé d'accès `VITE_WEB3FORMS_ACCESS_KEY` absente |
+| [`ERR-xWF01`](#err-xwf01--clé-daccès-absente) | Web3Forms | Clé d’accès non configurée |
 | [`ERR-xWF02`](#err-xwf02--échec-de-la-soumission) | Web3Forms | Échec de la requête `fetch` vers l'API |
 | [`ERR-xWF03`](#err-xwf03--noms-techniques-manquants) | Web3Forms | Champs sans nom technique après synchronisation |
 | [`ERR-xMAP01`](#err-xmap01--initialisation-de-la-carte-impossible) | Carte | Initialisation MapLibre impossible |
@@ -55,11 +55,13 @@ ERR-x[MODULE][NUMÉRO]
 | **Fichier source** | `src/components/web3-form/Web3Form.js` |
 | **Constante** | `WEB3FORM_ERRORS.MISSING_KEY` |
 
-**Cause** : La variable d'environnement `VITE_WEB3FORMS_ACCESS_KEY` est vide ou absente au moment du chargement du formulaire.
+**Cause**. Le formulaire ne trouve de clé Web3Forms ni dans Tilty ni dans `VITE_WEB3FORMS_ACCESS_KEY`.
 
 **Symptôme** : Une alerte rouge apparaît en haut du formulaire. La soumission est bloquée.
 
-**Résolution** :
+Dans Tilty, ouvrez Contact → Formulaire et collez l’Access Key de Web3Forms dans « Clé d’accès Web3Forms ».
+
+Pour un aperçu local ou statique, configurez l’environnement de build.
 1. Créer ou ouvrir le fichier `.env.development.local` à la racine du projet.
 2. Renseigner la valeur :
    ```dotenv

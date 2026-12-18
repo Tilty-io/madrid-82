@@ -85,6 +85,9 @@
 }
 
 .madrid-project-tile {
+  --tile-padding: clamp(1.25rem, 3vw, 2.5rem);
+  --tile-arrow-size: 3.375rem;
+
   isolation: isolate;
   display: flex;
   flex-direction: column;
@@ -93,7 +96,7 @@
   width: 100%;
   min-height: 18rem;
   aspect-ratio: 3 / 2;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
+  padding: var(--tile-padding);
   overflow: hidden;
   background-color: var(--color-neutral-900);
 
@@ -116,52 +119,39 @@
     background: linear-gradient(to top, var(--color-neutral-900) 2%, transparent 85%);
   }
 
+  &::after {
+    position: absolute;
+    inset: var(--tile-padding) var(--tile-padding) auto auto;
+    z-index: -1;
+    content: '';
+    width: var(--tile-arrow-size);
+    height: var(--tile-arrow-size);
+    border-radius: 50%;
+    background-color: var(--project-cover-color, var(--color-brand-yellow));
+    transform: scale(calc(1 + (var(--project-cover-scale, 1) - 1) * var(--project-reveal, 0)));
+    pointer-events: none;
+  }
+
+  &-arrow {
+    width: var(--tile-arrow-size);
+    height: var(--tile-arrow-size);
+    color: var(--color-neutral-900);
+  }
+
+  &.is-open &-arrow {
+    color: var(--color-brand-yellow);
+  }
+
   &-detail {
     margin-top: .5rem;
   }
-
-  &-cursor.badge { display: none; }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .madrid-project-tile {
-    &-detail {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-
-      > p { overflow: hidden; }
-    }
-
-    &:is(:hover, :focus-visible) &-detail {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    &:is(:hover, :focus-visible)::before {
-      background-color: color-mix(in srgb, var(--color-neutral-900) 48%, transparent);
-    }
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .madrid-project-tile::before { transition: background-color .35s ease; }
-  .madrid-project-tile-detail { transition: grid-template-rows .35s ease, opacity .25s ease; }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .madrid-project-tile.magnetic--active {
-    cursor: none;
-    overflow: visible;
-    z-index: 1;
-
-    .madrid-project-tile-cursor {
-      position: absolute;
-      inset: 50% auto auto 50%;
-      display: grid;
-      transform: translate3d(var(--magnetic-x), var(--magnetic-y), 0);
-      translate: -50% -50%;
-    }
+  .madrid-project-tile[data-project-reveal] .madrid-project-tile-detail {
+    height: calc(var(--project-reveal, 0) * var(--project-detail-height, 0px));
+    overflow: hidden;
+    opacity: var(--project-reveal, 0);
   }
 }
 

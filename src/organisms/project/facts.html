@@ -1,0 +1,20 @@
+<section class="bg-level-3">
+    <div class="container-b py-14 md:py-20">
+        <h2 class="h2 mb-7 scroll-mt-24 md:mb-10" ty-text="titre">Fiche technique</h2>
+        <table ty-bind:aria-label="titre" class="table madrid-project-facts rounded-none border-y border-level-4/60">
+            <tbody ty-list="lignes">
+                <tr ty-list-item="ligne">
+                    <th scope="row" class="h4" ty-text="libelle">Programme</th>
+                    <td class="p" ty-text="valeur">{{$program}}</td>
+                </tr>
+                <tr ty-ignore><th scope="row" class="h4">Lieu</th><td class="p">{{$place}}</td></tr>
+                <tr ty-ignore><th scope="row" class="h4">Maître d’ouvrage</th><td class="p">{{$client}}</td></tr>
+                <tr ty-ignore><th scope="row" class="h4">Équipe</th><td class="p">{{$team}}</td></tr>
+                <tr ty-ignore><th scope="row" class="h4">Mission</th><td class="p">{{$mission}}</td></tr>
+                <tr ty-ignore><th scope="row" class="h4">Surface</th><td class="p">{{$area}}</td></tr>
+                <tr ty-ignore><th scope="row" class="h4">Année</th><td class="p"><time datetime="{{$year}}">{{$year}}</time></td></tr>
+                <tr ty-ignore><th scope="row" class="h4">Statut</th><td class="p">{{$status}}</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>

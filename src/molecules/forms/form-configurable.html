@@ -1,6 +1,6 @@
 <!---
   form-configurable.html — Formulaire configurable par Tilty
-  Variables : formIdentifier, title, intro, successMessage, submitLabel, loadingLabel, requiredNotice, fields
+  Variables : web3formsAccessKey, formIdentifier, messages, submitLabel, requiredNotice, fields
   Props : $formIdentifier, $hiddenSource
 -->
 <section title="form-configurable" id="form-configurable" class="container-b">
@@ -9,6 +9,7 @@
 
         <div class="configurable-form-panel bg-base-100 lg:rounded-box lg:p-8 lg:shadow-sm">
             <form x-data="web3Forms"
+                  ty-bind:data-web3forms-access-key="web3formsAccessKey"
                   class="space-y-5"
                   novalidate
                   action="https://api.web3forms.com/submit"
@@ -21,24 +22,24 @@
 
                 <div role="alert" class="alert alert-error" x-show="keyMissing" x-cloak>
                     <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
-                    <span class="p-sm">Une erreur est survenue. <code x-text="keyErrorCode"></code></span>
+                    <span class="p-sm"><span ty-text="messages.cleManquante">Le formulaire de contact est temporairement indisponible.</span> <code x-text="keyErrorCode"></code></span>
                 </div>
 
                 <div role="alert" class="alert alert-success" x-show="success" x-cloak>
                     <include file="@comp/icon.html" $icon="lucide/circle-check-big.svg" $size="24" $color="currentColor" />
-                    <span class="p-sm" ty-text="successMessage">Votre message a bien été envoyé.</span>
+                    <span class="p-sm" ty-text="messages.succes">Votre message a bien été envoyé.</span>
                 </div>
 
                 <div role="alert" class="alert alert-error" x-show="submitError" x-cloak>
                     <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
-                    <span class="p-sm">Une erreur est survenue lors de l'envoi. <code x-text="submitError"></code></span>
+                    <span class="p-sm"><span ty-text="messages.erreurEnvoi">Le message n’a pas pu être envoyé. Vous pouvez réessayer.</span> <code x-text="submitError"></code></span>
                 </div>
 
                 <div role="alert" class="alert alert-error items-start" x-show="configurationErrorCode" x-cloak>
                     <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
                     <div class="space-y-2">
-                        <p class="p-sm font-medium">Configuration du formulaire incomplète. <code x-text="configurationErrorCode"></code></p>
-                        <p class="p-sm">Certains champs n'ont pas de nom technique et ne peuvent pas être envoyés. Renseignez un nom technique ou un libellé utilisable.</p>
+                        <p class="p-sm font-medium"><span ty-text="messages.configurationIncomplete">Configuration du formulaire incomplète.</span> <code x-text="configurationErrorCode"></code></p>
+                        <p class="p-sm" ty-text="messages.champsNonConfigures">Certains champs doivent être configurés avant que le formulaire puisse être envoyé.</p>
                         <ul class="p-sm list-disc space-y-1 pl-5" x-show="configurationErrorFields.length">
                             <template x-for="field in configurationErrorFields" x-bind:key="field">
                                 <li x-text="field"></li>
@@ -200,7 +201,7 @@
                              x-bind:style="{ '--magnetic-proximity': options.proximity + 'px' }"
                              x-on:pointermove="loading || success ? release() : attract($event)"
                              x-on:pointerleave="release()" x-on:pointercancel="release()">
-                            <button class="btn btn-primary relative min-w-32 gap-2" type="submit" x-bind:disabled="loading">
+                            <button class="btn btn-primary relative min-w-32 gap-2" type="submit" x-bind:disabled="loading || keyMissing">
                                 <span class="magnetic-cta-content inline-flex items-center gap-2" x-show="!loading" x-bind:style="magneticStyle">
                                     <span ty-text="submitLabel">Envoyer</span>
                                     <span class="magnetic-cta-arrow inline-flex" x-ref="arrow" aria-hidden="true">
@@ -208,7 +209,7 @@
                                     </span>
                                 </span>
                                 <span class="loading loading-spinner loading-sm" x-show="loading" x-cloak></span>
-                                <span x-show="loading" x-cloak ty-text="loadingLabel">Envoi en cours...</span>
+                                <span x-show="loading" x-cloak ty-text="messages.envoi">Envoi en cours…</span>
                             </button>
                         </div>
                     </div>

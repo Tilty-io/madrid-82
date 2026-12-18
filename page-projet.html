@@ -1,1 +1,12 @@
-<include file="@layout/project.html" $project="Projet" />
+<include file="@layout/project.html" $project="Projet">
+    <template slot="sections">
+        <div ty-list="blocs">
+            <include file="@org/project/cover.html" ty-list-item="couverture" />
+            <include file="@org/project/facts.html" ty-list-item="ficheTechnique" />
+            <include file="@org/project/story.html" ty-list-item="recit" />
+            <include file="@org/project/gallery.html" ty-list-item="galerie" />
+            <include file="@org/logos/partner-logo-rotation.html" ty-list-item="partenaires" />
+            <include file="@org/project/related.html" ty-list-item="projetsAssocies" />
+        </div>
+    </template>
+</include>

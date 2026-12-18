@@ -30,6 +30,7 @@ import { FooterReveal } from "@comp/footer-reveal/FooterReveal.js";
 import { LogoRotation } from "@comp/logo-rotation/LogoRotation.js";
 import { BackgroundVideo } from "@comp/background-video/BackgroundVideo.js";
 import { Magnetic } from "@anim/magnetic/Magnetic.js";
+import { ProjectTileReveal } from "@comp/project-tile/ProjectTileReveal.js";
 import $ from "cash-dom";
 
 window.$ = $;
@@ -65,6 +66,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('stickyKeysMedias', (options) => new StickyKeysMedias(options));
     Alpine.data('interactiveMap', () => new InteractiveMap());
     Alpine.data('magnetic', (options) => new Magnetic(options));
+    Alpine.data('projectTileReveal', () => new ProjectTileReveal());
 
     if (import.meta.env.VITE_SMOOTH_SCROLL === 'true') {
         const scrollManager = new ScrollManager();

@@ -1,0 +1,14 @@
+<div class="container-b space-y-section grid items-start gap-12 lg:has-[>img]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-20">
+    <img class="h-auto w-44 dark:invert lg:w-52" src="{{$projectLogo}}" alt=""
+         ty-if="has({{$logoField=logo}}.meta.uid) && {{$logoField=logo}}.meta.uid != ''" ty-src="{{$logoField=logo}}.resize(480, 160)"
+         width="600" height="170" loading="lazy" decoding="async" />
+    <div class="space-y-12 lg:space-y-20" ty-list="{{$chapterField=chapitres}}">
+        <slot>
+            <section class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08"
+                     ty-list-item="chapitre">
+                <h2 class="h2 text-balance" ty-text="titre"></h2>
+                <div class="rich-text" ty-html="texte"></div>
+            </section>
+        </slot>
+    </div>
+</div>

@@ -85,23 +85,13 @@
     width: 100%;
 }
 
-.partner-logo-grid :is(li, .swiper-slide) > span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.375rem;
-    height: 100%;
-    padding-inline: 0.75rem;
-    text-align: center;
+.partner-logo-grid :is(li, .swiper-slide) {
+    display: grid;
+    place-items: center;
 }
 
 .partner-logo-grid .swiper-wrapper {
     transition-timing-function: linear(0, -0.026 31%, 0 37.5%, 0.1 43%, 0.5 50%, 0.9 57%, 1 62.5%, 1.026 69%, 1 87.5%, 1);
-}
-
-.partner-logo-serif {
-    font-family: "Crimson Pro", serif;
-    font-style: italic;
 }
 
 @media (min-width: 40rem) {

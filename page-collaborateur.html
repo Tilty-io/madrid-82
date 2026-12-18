@@ -1,0 +1,29 @@
+<include file="@layout/common.html" $title="Collaborateur — Madrid 82" lang="fr">
+    <article class="container-c space-y-section grid items-start gap-8 lg:grid-cols-2 lg:gap-16"
+             id="membre-ines-valcarcel" aria-labelledby="collaborateur-nom"
+             ty-id="'membre-' + ancre" ty-bind:data-ordre="ordre > 0 ? ordre : 0">
+        <img src="/images/madrid-82/ines-valcarcel.webp" alt="" width="1122" height="1402"
+             class="max-h-[34rem] w-full rounded-box object-cover object-[center_28%]"
+             ty-if="has(portrait.meta.uid) && portrait.meta.uid != ''" ty-src="portrait.resize(1120, 1400)" />
+        <div class="space-y-6">
+            <header class="space-y-3">
+                <h1 id="collaborateur-nom" class="h1" ty-text="nom">Inés Valcárcel</h1>
+                <p class="p-lg text-level-6" ty-text="metier">Architecte associée et directrice d’atelier</p>
+            </header>
+            <dl class="p-sm grid gap-3 border-y border-level-4 py-4">
+                <div class="flex flex-wrap justify-between gap-2">
+                    <dt class="font-semibold" ty-text="globals.translations.equipe.departement">Département</dt>
+                    <dd ty-text="departement">Direction et réhabilitation</dd>
+                </div>
+                <div class="flex flex-wrap justify-between gap-2">
+                    <dt class="font-semibold">Playlist</dt>
+                    <dd ty-text="playlist">Portishead · Radiohead</dd>
+                </div>
+            </dl>
+            <div class="rich-text" ty-html="biographie">
+                <p>Inés accompagne les projets de réhabilitation, de la première visite jusqu’aux choix de matière.</p>
+            </div>
+            <include file="@mol/card/team-contact.html" $labelClass="p-sm" />
+        </div>
+    </article>
+</include>

@@ -9,11 +9,15 @@ export class LogoRotation {
     columns = 0;
 
     init() {
-        if (window.tyHtmlContext === 'cms') return;
-
-        this.logos = [...this.$refs.source.children];
         this.motion = window.matchMedia('(prefers-reduced-motion: reduce)');
         this.onMotionChange = () => this.configure();
+        this.onTiltyRefresh = ({ detail }) => {
+            const target = detail?.target;
+            if (target && (this.$root.contains(target) || target.contains(this.$root))) {
+                this.configure(true);
+            }
+        };
+        document.addEventListener('ty-wy:refresh', this.onTiltyRefresh);
         this.motion.addEventListener('change', this.onMotionChange);
         this.resize = new ResizeObserver(() => this.configure());
         this.resize.observe(this.$refs.viewport);
@@ -25,11 +29,12 @@ export class LogoRotation {
         this.configure();
     }
 
-    configure() {
+    configure(sourceChanged = false) {
         const { viewport, source, tracks } = this.$refs;
+        const logos = [...source.children];
         const gridColumns = Number(getComputedStyle(viewport).getPropertyValue('--logo-columns'));
-        const columns = !this.motion.matches && gridColumns < this.logos.length ? gridColumns : 0;
-        if (columns === this.columns) return;
+        const columns = !this.motion.matches && gridColumns < logos.length ? gridColumns : 0;
+        if (!sourceChanged && columns === this.columns) return;
 
         this.clearCarousels();
         this.columns = columns;
@@ -39,11 +44,11 @@ export class LogoRotation {
         if (columns) {
             const starts = new Set();
             let start = 0;
-            while (starts.size < this.logos.length) {
+            while (starts.size < logos.length) {
                 // Reprend par la prochaine entrée libre pour déplacer chaque logo d'une case à l'autre.
-                while (starts.has(start)) start = (start + 1) % this.logos.length;
+                while (starts.has(start)) start = (start + 1) % logos.length;
                 starts.add(start);
-                start = (start + columns) % this.logos.length;
+                start = (start + columns) % logos.length;
             }
 
             this.carousels = Array.from({ length: columns }, (_, column) => {
@@ -54,7 +59,8 @@ export class LogoRotation {
                 for (const index of starts) {
                     const slide = document.createElement('div');
                     slide.className = 'swiper-slide';
-                    slide.append(this.logos[(index + column) % this.logos.length].firstElementChild.cloneNode(true));
+                    const logo = logos[(index + column) % logos.length];
+                    slide.append(...Array.from(logo.children, (element) => element.cloneNode(true)));
                     track.append(slide);
                 }
                 cell.append(track);
@@ -102,6 +108,7 @@ export class LogoRotation {
         this.resize?.disconnect();
         this.intersection?.disconnect();
         this.motion?.removeEventListener('change', this.onMotionChange);
+        document.removeEventListener('ty-wy:refresh', this.onTiltyRefresh);
         this.clearCarousels();
     }
 }

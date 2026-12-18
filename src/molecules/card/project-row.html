@@ -8,7 +8,8 @@
         <div class="madrid-project-row-window">
             <div class="madrid-project-row-line">
                 <div class="space-y-2">
-                    <h3 class="h3" ty-text="meta.name">{{$name}}</h3>
+                    <h3 class="h3" ty-text="titre.intitule != null && titre.intitule != '' ? titre.intitule : meta.name"
+                        ty-wy-edit="titre.intitule">{{$name}}</h3>
                     <time class="caption block text-brand-ochre dark:text-brand-yellow" datetime="{{$date}}"
                           ty-bind:datetime="titre.annee" ty-text="titre.annee">{{$dateLabel}}</time>
                 </div>
@@ -16,7 +17,8 @@
             </div>
             <div class="madrid-project-row-line" aria-hidden="true">
                 <div class="space-y-2">
-                    <span class="h3 block" ty-text="meta.name">{{$name}}</span>
+                    <span class="h3 block" ty-text="titre.intitule != null && titre.intitule != '' ? titre.intitule : meta.name"
+                          ty-wy-edit="titre.intitule">{{$name}}</span>
                     <time class="caption block text-brand-ochre dark:text-brand-yellow" datetime="{{$date}}"
                           ty-bind:datetime="titre.annee" ty-text="titre.annee">{{$dateLabel}}</time>
                 </div>
@@ -24,6 +26,6 @@
             </div>
         </div>
         <img class="madrid-project-row-preview" x-bind:style="magneticStyle"
-             src="/images/madrid-82/{{$image}}.webp" ty-src="imagePrincipale.resize(640, 640)" alt="" loading="lazy" decoding="async" />
+             src="/images/madrid-82/{{$image}}.webp" ty-src="meta.thumbnail.resize(640, 640)" alt="" loading="lazy" decoding="async" />
     </a>
 </li>

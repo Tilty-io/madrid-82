@@ -1,0 +1,12 @@
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2" ty-scope="coordonnees">
+    <a class="link-underline inline-flex min-h-11 items-center gap-2" ty-href="telephone"
+       ty-if="has(telephone.href) && telephone.href != null && telephone.href != ''">
+        <include file="@comp/icon.html" $icon="lucide/phone.svg" $size="18" aria-hidden="true" />
+        <span class="{{$labelClass}}" ty-text="telephone.value">+33 1 99 00 01 00</span>
+    </a>
+    <a class="link-underline inline-flex min-h-11 items-center gap-2" ty-href="courriel"
+       ty-if="has(courriel.href) && courriel.href != null && courriel.href != ''">
+        <include file="@comp/icon.html" $icon="lucide/mail.svg" $size="18" aria-hidden="true" />
+        <span class="{{$labelClass}}" ty-text="courriel.value">ines.valcarcel@madrid82.test</span>
+    </a>
+</div>

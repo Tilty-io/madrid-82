@@ -1,14 +1,14 @@
 <!---
   project-photo.html — Photo légendée et agrandissable de la galerie d’un projet.
-  Variables : $image (nom du WebP), $caption.
+  Variables : $imageUrl, $caption.
 -->
 <figure class="space-y-2" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
-    <a href="{{$imageUrl}}" ty-href="image.resize(2400, 2400)"
-       class="lightbox group block overflow-hidden rounded-lg" data-gallery="projet" data-alt="{{$caption}}" ty-bind:data-alt="legende">
-        <img src="{{$imageUrl}}" ty-src="image.resize(1400, 1400)" alt="{{$caption}}" ty-alt="legende"
-             width="{{$width=1536}}" height="{{$height=1024}}" ty-width="image.width" ty-height="image.height"
+    <a href="{{$imageUrl}}" ty-href="this.resize(2400, 2400)"
+       class="lightbox group block overflow-hidden rounded-lg" data-gallery="projet" data-alt="{{$caption}}" ty-bind:data-alt="this.description">
+        <img src="{{$imageUrl}}" ty-src="this.resize(1400, 1400)" alt="{{$caption}}" ty-alt="this.description"
+             width="{{$width=1536}}" height="{{$height=1024}}" ty-width="this.width" ty-height="this.height"
              loading="lazy" decoding="async"
              class="h-auto w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
     </a>
-    <figcaption class="p-sm text-level-6" ty-text="legende">{{$caption}}</figcaption>
+    <figcaption class="p-sm text-level-6" ty-text="this.description">{{$caption}}</figcaption>
 </figure>

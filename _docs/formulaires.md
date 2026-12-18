@@ -132,12 +132,10 @@ Champs du formulaire :
 
 | Champ Tilty | Rôle |
 |---|---|
+| `web3formsAccessKey` | Dans Contact → Formulaire → Clé d’accès Web3Forms, coller l’Access Key affichée dans Web3Forms |
 | `formIdentifier` | Valeur envoyée dans le champ caché fixe `formulaire` pour identifier le formulaire |
-| `title` | Titre visible du bloc |
-| `intro` | Texte d'introduction |
-| `successMessage` | Message affiché après l'envoi |
+| `messages` | Textes localisés d’envoi, de confirmation et d’erreur |
 | `submitLabel` | Libellé du bouton d'envoi |
-| `loadingLabel` | Libellé pendant l'envoi |
 | `requiredNotice` | Mention affichée sous les champs |
 
 La liste `fields` accepte les modèles `textField`, `emailField`, `telField`, `textareaField`, `selectField`, `checkboxField` et `hiddenField`. Tous les champs sont affichés en pleine largeur. Les champs utilisent `name`, `label`, `placeholder`, `hint` (message en cas d'erreur), `required`, `checkedValue`, `hiddenValue` et, pour les listes déroulantes, `options` avec `optionValue`.
@@ -150,7 +148,7 @@ Le layout `sections.html` expose ce formulaire dans la liste de sections via `ty
 
 ### Variables d'environnement
 
-La clé est lue depuis `import.meta.env.VITE_WEB3FORMS_ACCESS_KEY`.
+Le formulaire prend en priorité la clé configurée dans Tilty. Sans valeur dans ce champ, il utilise `VITE_WEB3FORMS_ACCESS_KEY` si elle est renseignée dans l’environnement de build.
 
 | Fichier | Versionné | Priorité Vite |
 |---|---|---|

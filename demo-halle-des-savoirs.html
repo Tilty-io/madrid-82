@@ -1,35 +1,41 @@
 <include file="@layout/project.html" $project="La Halle des Savoirs" $place="Usera, Madrid"
+         $projectLogo="./images/madrid-82/halle-des-savoirs-logo.png"
          $year="2025" $leadName="Inés Valcárcel" $leadPhoto="ines-valcarcel" $leadImage="./images/madrid-82/ines-valcarcel.webp"
          $heroUrl="./images/madrid-82/halle-des-savoirs-exterieur.webp" $heroAlt="Les trois pignons en brique et la grande porte ouverte de l’ancien atelier"
          $program="Ateliers de quartier, salles de travail, nef polyvalente et cour."
          $client="Maison de quartier de Usera (fictive)" $team="Inés Valcárcel, Julien Mercier, Julia Costas"
          $mission="Diagnostic de l’existant, conception et suivi du réemploi." $area="1 420 m²" $status="Scénario de livraison, 2025">
-    <template slot="story">
-        <section class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
-            <h2 class="h2 text-balance">Une halle où l’on peut entrer depuis la rue</h2>
-            <p>Dans cet ancien atelier de serrurerie, les travées d’acier et la lumière de la verrière permettaient d’installer de nouveaux usages sous un même toit. Nous avons conservé la structure et placé les salles fermées le long des murs. Au centre, la nef reste libre pour les grandes tables, les expositions et les rencontres.</p>
-            <p>Depuis la rue, une ancienne porte de livraison donne accès à la halle. On la traverse pour rejoindre une cour où les ateliers peuvent se prolonger dehors. Les briques récupérées lors des percements ont servi à réparer les murs et à dessiner les bancs de la cour.</p>
-        </section>
-        <section class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
-            <h2 class="h2 text-balance">Travailler sous la verrière</h2>
-            <p>Les grandes tables gardent la lumière de la nef et peuvent être déplacées au fil des activités. Les pièces fermées se prêtent aux réunions et aux travaux qui demandent du calme. Leurs cloisons vitrées laissent voir la halle depuis les salles et aident à se repérer.</p>
-        </section>
-        <section class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
-            <h2 class="h2 text-balance">Garder la trace de l’atelier</h2>
-            <p>Le relevé des fermes métalliques a permis de distinguer les appuis à reprendre de ceux qui pouvaient rester en place. Les matériaux rapportés restent lisibles : des menuiseries fines devant la maçonnerie, des joints repris autour des anciens percements et un banc dont les briques avaient déjà servi dans le bâtiment.</p>
-        </section>
-    </template>
-    <template slot="photos">
-        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/halle-des-savoirs-seuil.webp" $caption="L’ancienne porte de livraison au seuil de la nef." />
-        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/halle-des-savoirs-interieur.webp" $caption="Les grandes tables sous les fermes métalliques." />
-        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/halle-des-savoirs-verriere.webp" $caption="La verrière au-dessus de la structure conservée." />
-        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/halle-des-savoirs-atelier.webp" $caption="Une salle de travail qui garde la nef en vue." />
-        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/halle-des-savoirs-cour.webp" $caption="La cour dans le prolongement de la halle." />
-        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/halle-des-savoirs-brique.webp" $caption="Le banc en briques de réemploi au pied d’une fenêtre." />
-    </template>
-    <template slot="related">
-        <include file="@mol/card/project-link.html" $href="./demo-tour-umbral.html" $imageUrl="./images/madrid-82/tour-umbral-exterieur.webp" $name="La Tour Umbral" />
-        <include file="@mol/card/project-link.html" $href="./demo-maisons-du-patio.html" $imageUrl="./images/madrid-82/maisons-du-patio-cour.webp" $name="Les Maisons du Patio" />
-        <include file="@mol/card/project-link.html" $href="./demo-pavillon-des-pins.html" $imageUrl="./images/madrid-82/pavillon-des-pins-sentier.webp" $name="Le Pavillon des Pins" />
+    <template slot="sections">
+        <include file="@org/project/cover.html" $imageField="imagePrincipale" />
+        <include file="@org/project/facts.html" ty-scope="ficheTechnique" />
+        <include file="@org/project/story.html" $logoField="logoProjet" $chapterField="recit">
+            <section class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
+                <h2 class="h2 text-balance">Une halle où l’on peut entrer depuis la rue</h2>
+                <p>Dans cet ancien atelier de serrurerie, les travées d’acier et la lumière de la verrière permettaient d’installer de nouveaux usages sous un même toit. Nous avons conservé la structure et placé les salles fermées le long des murs. Au centre, la nef reste libre pour les grandes tables, les expositions et les rencontres.</p>
+                <p>Depuis la rue, une ancienne porte de livraison donne accès à la halle. On la traverse pour rejoindre une cour où les ateliers peuvent se prolonger dehors. Les briques récupérées lors des percements ont servi à réparer les murs et à dessiner les bancs de la cour.</p>
+            </section>
+            <section class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
+                <h2 class="h2 text-balance">Travailler sous la verrière</h2>
+                <p>Les grandes tables gardent la lumière de la nef et peuvent être déplacées au fil des activités. Les pièces fermées se prêtent aux réunions et aux travaux qui demandent du calme. Leurs cloisons vitrées laissent voir la halle depuis les salles et aident à se repérer.</p>
+            </section>
+            <section class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
+                <h2 class="h2 text-balance">Garder la trace de l’atelier</h2>
+                <p>Le relevé des fermes métalliques a permis de distinguer les appuis à reprendre de ceux qui pouvaient rester en place. Les matériaux rapportés restent lisibles : des menuiseries fines devant la maçonnerie, des joints repris autour des anciens percements et un banc dont les briques avaient déjà servi dans le bâtiment.</p>
+            </section>
+        </include>
+        <include file="@org/project/gallery.html" $imageList="galerie">
+            <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/halle-des-savoirs-seuil.webp" $caption="L’ancienne porte de livraison au seuil de la nef." />
+            <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/halle-des-savoirs-interieur.webp" $caption="Les grandes tables sous les fermes métalliques." />
+            <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/halle-des-savoirs-verriere.webp" $caption="La verrière au-dessus de la structure conservée." />
+            <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/halle-des-savoirs-atelier.webp" $caption="Une salle de travail qui garde la nef en vue." />
+            <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/halle-des-savoirs-cour.webp" $caption="La cour dans le prolongement de la halle." />
+            <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/halle-des-savoirs-brique.webp" $caption="Le banc en briques de réemploi au pied d’une fenêtre." />
+        </include>
+        <include file="@org/logos/partner-logo-rotation.html" $heading="Partenaires" />
+        <include file="@org/project/related.html" $collectionLink="lienRealisations" $projectSelection="projetsLies">
+            <include file="@mol/card/project-link.html" $href="./demo-tour-umbral.html" $imageUrl="./images/madrid-82/tour-umbral-exterieur.webp" $name="La Tour Umbral" />
+            <include file="@mol/card/project-link.html" $href="./demo-maisons-du-patio.html" $imageUrl="./images/madrid-82/maisons-du-patio-cour.webp" $name="Les Maisons du Patio" />
+            <include file="@mol/card/project-link.html" $href="./demo-pavillon-des-pins.html" $imageUrl="./images/madrid-82/pavillon-des-pins-sentier.webp" $name="Le Pavillon des Pins" />
+        </include>
     </template>
 </include>
