@@ -3,11 +3,12 @@
   Variables : $image (nom du WebP), $caption.
 -->
 <figure class="space-y-2" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
-    <a href="/images/madrid-82/{{$image}}.webp"
-       class="lightbox group block overflow-hidden rounded-lg" data-gallery="projet" data-alt="{{$caption}}">
-        <img src="/images/madrid-82/{{$image}}.webp" alt="{{$caption}}" width="{{$width=1536}}" height="{{$height=1024}}"
+    <a href="{{$imageUrl}}" ty-href="image"
+       class="lightbox group block overflow-hidden rounded-lg" data-gallery="projet" data-alt="{{$caption}}" ty-bind:data-alt="legende">
+        <img src="{{$imageUrl}}" ty-src="image" alt="{{$caption}}" ty-alt="legende"
+             width="{{$width=1536}}" height="{{$height=1024}}" ty-width="image.width" ty-height="image.height"
              loading="lazy" decoding="async"
              class="h-auto w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
     </a>
-    <figcaption class="p-sm text-level-6">{{$caption}}</figcaption>
+    <figcaption class="p-sm text-level-6" ty-text="legende">{{$caption}}</figcaption>
 </figure>

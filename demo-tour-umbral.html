@@ -1,6 +1,6 @@
 <include file="@layout/project.html" $project="La Tour Umbral" $place="Castellana, Madrid"
-         $year="2026" $leadName="Leïla Haddad" $leadPhoto="leila-haddad"
-         $hero="tour-umbral-exterieur" $heroAlt="La tour de pierre et de verre cadrée depuis le parvis planté" $width="1672" $height="941"
+         $year="2026" $leadName="Leïla Haddad" $leadPhoto="leila-haddad" $leadImage="./images/madrid-82/leila-haddad.webp"
+         $heroUrl="./images/madrid-82/tour-umbral-exterieur.webp" $heroAlt="La tour de pierre et de verre cadrée depuis le parvis planté" $width="1672" $height="941"
          $program="Bureaux, hall ouvert sur le parvis et jardin commun en hauteur."
          $client="Société Umbral (fictive)" $team="Leïla Haddad, Noa Serrano, Mateo Ferrer"
          $mission="Étude de conception, espaces publics et coordination de la façade." $area="24 800 m² (estimation)" $status="Étude de conception, 2026">
@@ -21,16 +21,16 @@
         </section>
     </template>
     <template slot="photos">
-        <include file="@mol/card/project-photo.html" $image="tour-umbral-parvis" $caption="L’arrivée par le parvis, à l’ombre des arbres." />
-        <include file="@mol/card/project-photo.html" $image="tour-umbral-hall" $caption="Le hall vitré de plain-pied avec le parvis." />
-        <include file="@mol/card/project-photo.html" $image="tour-umbral-facade" $caption="L’interruption de la façade à la hauteur du jardin." $width="1122" $height="1402" />
-        <include file="@mol/card/project-photo.html" $image="tour-umbral-jardin" $caption="Le jardin en retrait entre les piliers clairs." />
-        <include file="@mol/card/project-photo.html" $image="tour-umbral-bureau" $caption="La trame des piliers vue depuis un espace de travail." />
-        <include file="@mol/card/project-photo.html" $image="tour-umbral-pierre" $caption="Jonction entre la pierre, le vitrage et les profils métalliques." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/tour-umbral-parvis.webp" $caption="L’arrivée par le parvis, à l’ombre des arbres." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/tour-umbral-hall.webp" $caption="Le hall vitré de plain-pied avec le parvis." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/tour-umbral-facade.webp" $caption="L’interruption de la façade à la hauteur du jardin." $width="1122" $height="1402" />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/tour-umbral-jardin.webp" $caption="Le jardin en retrait entre les piliers clairs." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/tour-umbral-bureau.webp" $caption="La trame des piliers vue depuis un espace de travail." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/tour-umbral-pierre.webp" $caption="Jonction entre la pierre, le vitrage et les profils métalliques." />
     </template>
     <template slot="related">
-        <include file="@mol/card/project-link.html" $href="/page-halle-des-savoirs.html" $image="halle-des-savoirs-exterieur" $name="La Halle des Savoirs" />
-        <include file="@mol/card/project-link.html" $href="/page-maisons-du-patio.html" $image="maisons-du-patio-cour" $name="Les Maisons du Patio" />
-        <include file="@mol/card/project-link.html" $href="/page-pavillon-des-pins.html" $image="pavillon-des-pins-sentier" $name="Le Pavillon des Pins" />
+        <include file="@mol/card/project-link.html" $href="./demo-halle-des-savoirs.html" $imageUrl="./images/madrid-82/halle-des-savoirs-exterieur.webp" $name="La Halle des Savoirs" />
+        <include file="@mol/card/project-link.html" $href="./demo-maisons-du-patio.html" $imageUrl="./images/madrid-82/maisons-du-patio-cour.webp" $name="Les Maisons du Patio" />
+        <include file="@mol/card/project-link.html" $href="./demo-pavillon-des-pins.html" $imageUrl="./images/madrid-82/pavillon-des-pins-sentier.webp" $name="Le Pavillon des Pins" />
     </template>
 </include>

@@ -1,6 +1,6 @@
 <include file="@layout/project.html" $project="Les Maisons du Patio" $place="Carabanchel, Madrid"
-         $year="2024" $leadName="Clara Moreau" $leadPhoto="clara-ibanez"
-         $hero="maisons-du-patio-cour" $heroAlt="Une cour plantée entourée de logements et de paliers ouverts"
+         $year="2024" $leadName="Clara Moreau" $leadPhoto="clara-ibanez" $leadImage="./images/madrid-82/clara-ibanez.webp"
+         $heroUrl="./images/madrid-82/maisons-du-patio-cour.webp" $heroAlt="Une cour plantée entourée de logements et de paliers ouverts"
          $program="Huit logements traversants, cour plantée, paliers ouverts et table commune."
          $client="Coopérative du Patio (fictive)" $team="Clara Moreau, Amara Diallo, Alex Rivière"
          $mission="Conception architecturale, aménagement de la cour et détails des façades." $area="960 m²" $status="Scénario de livraison, 2024">
@@ -20,16 +20,16 @@
         </section>
     </template>
     <template slot="photos">
-        <include file="@mol/card/project-photo.html" $image="maisons-du-patio-rue" $caption="L’accès depuis la rue et le premier aperçu de la cour." />
-        <include file="@mol/card/project-photo.html" $image="maisons-du-patio-escalier" $caption="Un escalier extérieur le long des plantations." />
-        <include file="@mol/card/project-photo.html" $image="maisons-du-patio-palier" $caption="Le palier ouvert et le seuil d’un logement." />
-        <include file="@mol/card/project-photo.html" $image="maisons-du-patio-sejour" $caption="Le séjour éclairé à travers les lames du volet." />
-        <include file="@mol/card/project-photo.html" $image="maisons-du-patio-volet" $caption="Le détail du volet à claire-voie." />
-        <include file="@mol/card/project-photo.html" $image="maisons-du-patio-treille" $caption="La table commune à l’ombre de la treille." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/maisons-du-patio-rue.webp" $caption="L’accès depuis la rue et le premier aperçu de la cour." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/maisons-du-patio-escalier.webp" $caption="Un escalier extérieur le long des plantations." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/maisons-du-patio-palier.webp" $caption="Le palier ouvert et le seuil d’un logement." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/maisons-du-patio-sejour.webp" $caption="Le séjour éclairé à travers les lames du volet." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/maisons-du-patio-volet.webp" $caption="Le détail du volet à claire-voie." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/maisons-du-patio-treille.webp" $caption="La table commune à l’ombre de la treille." />
     </template>
     <template slot="related">
-        <include file="@mol/card/project-link.html" $href="/page-tour-umbral.html" $image="tour-umbral-exterieur" $name="La Tour Umbral" />
-        <include file="@mol/card/project-link.html" $href="/page-halle-des-savoirs.html" $image="halle-des-savoirs-exterieur" $name="La Halle des Savoirs" />
-        <include file="@mol/card/project-link.html" $href="/page-pavillon-des-pins.html" $image="pavillon-des-pins-sentier" $name="Le Pavillon des Pins" />
+        <include file="@mol/card/project-link.html" $href="./demo-tour-umbral.html" $imageUrl="./images/madrid-82/tour-umbral-exterieur.webp" $name="La Tour Umbral" />
+        <include file="@mol/card/project-link.html" $href="./demo-halle-des-savoirs.html" $imageUrl="./images/madrid-82/halle-des-savoirs-exterieur.webp" $name="La Halle des Savoirs" />
+        <include file="@mol/card/project-link.html" $href="./demo-pavillon-des-pins.html" $imageUrl="./images/madrid-82/pavillon-des-pins-sentier.webp" $name="Le Pavillon des Pins" />
     </template>
 </include>

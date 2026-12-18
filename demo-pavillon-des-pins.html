@@ -1,6 +1,6 @@
 <include file="@layout/project.html" $project="Le Pavillon des Pins" $place="Cercedilla, Communauté de Madrid"
-         $year="2026" $leadName="Mateo Ferrer" $leadPhoto="mateo-ferrer"
-         $hero="pavillon-des-pins-sentier" $heroAlt="Le pavillon bas en bois, ouvert sur un sentier entre les pins"
+         $year="2026" $leadName="Mateo Ferrer" $leadPhoto="mateo-ferrer" $leadImage="./images/madrid-82/mateo-ferrer.webp"
+         $heroUrl="./images/madrid-82/pavillon-des-pins-sentier.webp" $heroAlt="Le pavillon bas en bois, ouvert sur un sentier entre les pins"
          $program="Abri ouvert, bancs, table commune et rangement de matériel pédagogique."
          $client="Syndicat des sentiers de la Sierra (fictif)" $team="Mateo Ferrer, Hugo Bernard, Amara Diallo"
          $mission="Conception, implantation et mise au point des portiques préfabriqués." $area="145 m²" $status="Étude et prototype, 2026">
@@ -20,16 +20,16 @@
         </section>
     </template>
     <template slot="photos">
-        <include file="@mol/card/project-photo.html" $image="pavillon-des-pins-approche" $caption="Le pavillon aperçu depuis le sentier en amont." />
-        <include file="@mol/card/project-photo.html" $image="pavillon-des-pins-sous-toit" $caption="Le banc et le rythme des portiques sous la toiture." />
-        <include file="@mol/card/project-photo.html" $image="pavillon-des-pins-table" $caption="La table de travail ouverte sur la forêt." />
-        <include file="@mol/card/project-photo.html" $image="pavillon-des-pins-assemblage" $caption="La platine entre le poteau et la poutre." $width="1122" $height="1402" />
-        <include file="@mol/card/project-photo.html" $image="pavillon-des-pins-appui" $caption="L’appui métallique qui sépare le bois du sol." />
-        <include file="@mol/card/project-photo.html" $image="pavillon-des-pins-pluie" $caption="La lisière du toit pendant une averse." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/pavillon-des-pins-approche.webp" $caption="Le pavillon aperçu depuis le sentier en amont." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/pavillon-des-pins-sous-toit.webp" $caption="Le banc et le rythme des portiques sous la toiture." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/pavillon-des-pins-table.webp" $caption="La table de travail ouverte sur la forêt." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/pavillon-des-pins-assemblage.webp" $caption="La platine entre le poteau et la poutre." $width="1122" $height="1402" />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/pavillon-des-pins-appui.webp" $caption="L’appui métallique qui sépare le bois du sol." />
+        <include file="@mol/card/project-photo.html" $imageUrl="./images/madrid-82/pavillon-des-pins-pluie.webp" $caption="La lisière du toit pendant une averse." />
     </template>
     <template slot="related">
-        <include file="@mol/card/project-link.html" $href="/page-tour-umbral.html" $image="tour-umbral-exterieur" $name="La Tour Umbral" />
-        <include file="@mol/card/project-link.html" $href="/page-halle-des-savoirs.html" $image="halle-des-savoirs-exterieur" $name="La Halle des Savoirs" />
-        <include file="@mol/card/project-link.html" $href="/page-maisons-du-patio.html" $image="maisons-du-patio-cour" $name="Les Maisons du Patio" />
+        <include file="@mol/card/project-link.html" $href="./demo-tour-umbral.html" $imageUrl="./images/madrid-82/tour-umbral-exterieur.webp" $name="La Tour Umbral" />
+        <include file="@mol/card/project-link.html" $href="./demo-halle-des-savoirs.html" $imageUrl="./images/madrid-82/halle-des-savoirs-exterieur.webp" $name="La Halle des Savoirs" />
+        <include file="@mol/card/project-link.html" $href="./demo-maisons-du-patio.html" $imageUrl="./images/madrid-82/maisons-du-patio-cour.webp" $name="Les Maisons du Patio" />
     </template>
 </include>
