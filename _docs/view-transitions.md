@@ -6,7 +6,7 @@ Animations visuelles lors de la navigation entre les pages du site (changement d
 
 ## 🟢 Mise en service rapide
 
-Les pages de Madrid 82 qui partagent le layout `common.html` affichent un rideau au clic sur un lien interne. La phrase apparaît un mot à la fois, puis le titre de la page d’arrivée s’affiche avant que le rideau s’ouvre. Le réglage de réduction des animations de l’appareil désactive le rideau.
+Les pages de Madrid 82 qui partagent le layout `common.html` affichent un rideau au clic sur un lien interne. La phrase défile par groupes de mots, puis le titre de la page d’arrivée s’affiche avant que le rideau s’ouvre. Le réglage de réduction des animations de l’appareil désactive le rideau.
 
 ### Choisir un preset pour les pages hors du layout commun
 
@@ -58,6 +58,8 @@ La règle `@view-transition { navigation: auto; }` est déclarée dans `src/layo
 ### Événement JS interne
 
 `PageCurtain` utilise le même événement avec `detail.transition` égal à `page-curtain`. Le composant anime le départ avant de lancer la navigation native. La page d’arrivée affiche son titre et ouvre le rideau grâce à un marqueur de session limité à l’URL attendue.
+
+Dans le texte du rideau, `|` marque une coupure entre deux groupes. Une phrase sans séparateur défile par groupes de cinq mots au maximum.
 
 `PageTransitionManager` émet un `CustomEvent` `page-transition:start` sur `window` lorsqu'une navigation interne valide démarre. L'émission se fait après les autres handlers du clic, pour respecter un éventuel `preventDefault`. Cet événement sert aux composants d'interface qui doivent nettoyer leur état avant que le navigateur quitte la page, par exemple fermer les sous-menus ouverts.
 

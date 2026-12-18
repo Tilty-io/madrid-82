@@ -15,8 +15,9 @@ class TestLink {
     hasAttribute = () => false;
 }
 
-test('fait défiler toute la phrase dans l’ordre et respecte les liens natifs', () => {
+test('laisse le temps de lire les groupes de mots et respecte les liens natifs', () => {
     let next;
+    let delay;
     const storage = new Map();
     let destination;
     let reducedMotion = false;
@@ -28,11 +29,14 @@ test('fait défiler toute la phrase dans l’ordre et respecte les liens natifs'
     globalThis.sessionStorage = { setItem: (key, value) => storage.set(key, value) };
     globalThis.window = {
         dispatchEvent: () => {},
-        setTimeout: (callback) => { next = callback; },
+        setTimeout: (callback, milliseconds) => {
+            next = callback;
+            delay = milliseconds;
+        },
     };
 
     const curtain = new PageCurtain();
-    curtain.$refs = { phrase: { textContent: 'Un  projet de projet' } };
+    curtain.$refs = { phrase: { textContent: 'Un template de projet fictif | que vous pouvez réutiliser et adapter | pour votre besoin' } };
     function click(href, options = {}) {
         let prevented = false;
         curtain.handleClick({ button: 0, target: new TestLink(href), ...options,
@@ -48,9 +52,10 @@ test('fait défiler toute la phrase dans l’ordre et respecte les liens natifs'
     reducedMotion = false;
 
     assert.equal(click('/contact#message'), true);
-    for (const word of ['Un', 'projet', 'de', 'projet']) {
+    for (const group of ['Un template de projet fictif', 'que vous pouvez réutiliser et adapter', 'pour votre besoin']) {
         next();
-        assert.equal(curtain.word, word);
+        assert.equal(curtain.text, group);
+        assert.equal(delay, 850);
     }
     assert.equal(destination, undefined);
     next();

@@ -1,16 +1,16 @@
 import { getInternalPageLink } from './PageTransitionManager.js';
 
 const STORAGE_KEY = 'madrid82-page-curtain';
-const FIRST_WORD_DELAY = 170;
-const WORD_INTERVAL = 60;
+const FIRST_GROUP_DELAY = 170;
+const GROUP_DURATION = 850;
 
-/** Fait défiler une phrase mot par mot sur le rideau entre deux documents. */
+/** Fait défiler une phrase par groupes de mots sur le rideau entre deux documents. */
 export class PageCurtain {
     /** @type {boolean} */
     departing = false;
 
     /** @type {string} */
-    word = 'Madrid 82';
+    text = 'Madrid 82';
 
     /** @type {number} */
     navigationTimer = 0;
@@ -18,7 +18,7 @@ export class PageCurtain {
     /** Affiche le titre localisé du document sur le rideau d’arrivée. */
     init() {
         if (document.documentElement.hasAttribute('data-page-curtain-arrival')) {
-            this.word = document.title.trim() || this.word;
+            this.text = document.title.trim() || this.text;
         }
     }
 
@@ -41,9 +41,9 @@ export class PageCurtain {
         event.preventDefault();
         if (this.departing) return;
 
-        const phrase = this.$refs.phrase?.textContent.trim();
-        const words = (phrase || 'Madrid 82').split(/\s+/u);
-        this.word = '';
+        const fragments = this.$refs.phrase?.textContent.split('|').map((fragment) => fragment.trim()).filter(Boolean) ?? [];
+        const groups = fragments.length > 1 ? fragments : fragments[0]?.match(/\S+(?:\s+\S+){0,4}/gu) ?? ['Madrid 82'];
+        this.text = '';
         this.departing = true;
 
         window.dispatchEvent(new CustomEvent('page-transition:start', {
@@ -60,13 +60,13 @@ export class PageCurtain {
             location.assign(destination.href);
         };
 
-        let wordIndex = 0;
-        const showWord = () => {
-            this.word = words[wordIndex];
-            wordIndex += 1;
-            this.navigationTimer = window.setTimeout(wordIndex < words.length ? showWord : navigate, WORD_INTERVAL);
+        let groupIndex = 0;
+        const showGroup = () => {
+            this.text = groups[groupIndex];
+            groupIndex += 1;
+            this.navigationTimer = window.setTimeout(groupIndex < groups.length ? showGroup : navigate, GROUP_DURATION);
         };
-        this.navigationTimer = window.setTimeout(showWord, FIRST_WORD_DELAY);
+        this.navigationTimer = window.setTimeout(showGroup, FIRST_GROUP_DELAY);
     }
 
     /** Rétablit la page après une navigation interrompue ou un retour depuis le cache. */
