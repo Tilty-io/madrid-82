@@ -1,10 +1,10 @@
 # Madrid 82 — Studio d’architecture
 
-> Brouillon éditorial. Le studio, son équipe et les projets présentés sont fictifs.
-
 ## Transformer des lieux pour ceux qui les habitent
 
-Madrid 82 est un studio d’architecture basé à Madrid. Nous réhabilitons des bâtiments, dessinons des logements et concevons des lieux publics. Chaque projet commence sur place. Nous observons les usages, les parcours, les heures où le soleil entre et celles où l’on cherche l’ombre.
+Madrid 82 est un studio d’architecture fictif basé à Madrid. Nous réhabilitons des bâtiments. Et surtout, nous n’existons pas.
+
+Nous dessinons aussi des logements et concevons des lieux publics. Dans chaque projet, nous imaginons les usages, les parcours, les heures où le soleil entre et celles où l’on cherche l’ombre.
 
 [Découvrir nos projets](projets/index.md)
 
@@ -22,9 +22,9 @@ Une charpente qui peut servir encore, un terrain qui draine naturellement l’ea
 
 ## Un lieu à transformer ?
 
-Parlez-nous du site, de ses usages et de ce que vous aimeriez y changer. Nous pouvons commencer la conversation dès les premières questions.
+Pour essayer le formulaire, imaginez un lieu à transformer. Que voudriez-vous y changer ?
 
-[Parlons de votre projet](vous-avez-un-projet.md)
+[Essayer le formulaire](vous-avez-un-projet.md)
 
 ## Médias à produire
 

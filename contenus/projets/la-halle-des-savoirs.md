@@ -1,6 +1,6 @@
 # La Halle des Savoirs
 
-Usera, Madrid · Réhabilitation · 1 420 m² · Livré en 2025
+Projet fictif · Usera, Madrid · Réhabilitation · 1 420 m² · 2025
 
 ## Une halle où l’on peut entrer depuis la rue
 

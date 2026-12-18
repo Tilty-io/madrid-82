@@ -2,7 +2,7 @@
 
 ## Regarder avant de dessiner
 
-Nous commençons par marcher. Nous regardons où l’on s’arrête, quels raccourcis se dessinent et à quels moments le lieu est désert ou animé. Ces observations complètent le relevé et les échanges avec les personnes qui utilisent le site.
+Notre studio est fictif. Sur le papier, chaque projet commence par une visite à pied. Nous regardons où l’on s’arrête, quels raccourcis se dessinent et à quels moments le lieu est désert ou animé. Ces observations complètent le relevé et les échanges avec les personnes qui utilisent le site.
 
 ## Construire avec ce qui est déjà là
 

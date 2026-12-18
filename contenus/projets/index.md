@@ -1,6 +1,6 @@
 # Projets
 
-À Madrid et dans la Sierra, nous travaillons sur des bâtiments à transformer, des logements et des équipements de proximité. Ces projets montrent comment un choix de plan, de matière ou d’implantation change la façon dont un lieu est utilisé.
+Nos projets fictifs se situent à Madrid et dans la Sierra. Dans chacun, un choix de plan, de matière ou d’implantation change la façon dont on pourrait utiliser le lieu.
 
 - [La Halle des Savoirs](la-halle-des-savoirs.md) — Réhabilitation d’un atelier en équipement de quartier à Usera.
 - [Les Maisons du Patio](les-maisons-du-patio.md) — Huit logements autour d’une cour à Carabanchel.

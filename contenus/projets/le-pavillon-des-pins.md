@@ -1,6 +1,6 @@
 # Le Pavillon des Pins
 
-Cercedilla, Communauté de Madrid · Équipement public · 145 m² · Livré en 2026
+Projet fictif · Cercedilla, Communauté de Madrid · Équipement public · 145 m² · 2026
 
 ## Un toit au bord du sentier
 

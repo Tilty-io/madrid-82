@@ -1,6 +1,6 @@
 # L’équipe
 
-À l’atelier, nous passons du relevé au dessin, de la maquette à l’échange avec les entreprises. À chaque étape, quelqu’un ramène les plans à la question la plus simple. Comment va-t-on se servir de ce lieu ?
+Notre équipe est fictive. On l’imagine autour d’une table d’atelier, à passer du relevé au dessin et de la maquette aux échanges avec les entreprises. À chaque étape, quelqu’un demande comment on va se servir du lieu.
 
 - [Inés Valcárcel](ines-valcarcel.md) — Architecte associée. Elle conduit les projets de transformation et les échanges avec les usagers.
 - [Mateo Ferrer](mateo-ferrer.md) — Architecte associé. Il travaille sur la structure, les assemblages et le suivi des chantiers.

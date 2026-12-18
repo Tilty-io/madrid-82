@@ -1,16 +1,16 @@
 # Vous avez un projet ?
 
-Vous souhaitez transformer un bâtiment, construire des logements ou ouvrir un lieu au public ? Racontez-nous ce que vous connaissez du site et ce que vous aimeriez y rendre possible.
-
-Une localisation, quelques lignes sur les usages envisagés et vos premières questions suffisent pour engager la conversation. Vous pouvez nous écrire dès que vous commencez à explorer le projet.
+Même un studio fictif peut avoir un formulaire. Pour essayer celui de Madrid 82, imaginez un bâtiment à transformer, des logements à construire ou un lieu à ouvrir au public. Une localisation inventée et quelques lignes sur ce que vous aimeriez y faire suffisent.
 
 ## Formulaire
+
+Pour cet essai, utilisez un nom et une adresse e-mail fictifs.
 
 - Nom
 - Adresse e-mail
 - Commune ou quartier (facultatif)
 - Votre projet — Décrivez le lieu, les usages envisagés et, si vous les connaissez déjà, votre calendrier et votre budget.
 
-**Bouton** — Envoyer mon message
+**Bouton** — Simuler l’envoi
 
-**Confirmation** — Merci pour votre message. L’équipe de Madrid 82 reviendra vers vous par e-mail.
+**Confirmation** — Merci d’avoir essayé le formulaire de Madrid 82.
