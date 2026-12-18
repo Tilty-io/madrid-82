@@ -3,7 +3,11 @@
        x-data="pageCurtain" x-bind:class="{ 'is-departing': departing }"
        x-on:animationend.self="if ($event.animationName === 'page-curtain-open') reset()"
        x-on:click.window="handleClick($event)" x-on:pageshow.window="if ($event.persisted) reset()">
-    <p class="headline" x-text="word">Madrid 82</p>
+    <p class="h5 uppercase wrap-anywhere" x-text="word">Madrid 82</p>
+    <span x-ref="phrase" hidden
+          ty-text="has(globals.translations) && has(globals.translations.pageTransitionPhrase) && globals.translations.pageTransitionPhrase != ''
+            ? globals.translations.pageTransitionPhrase
+            : 'Un template de projet fictif que vous pouvez réutiliser et adapter pour votre besoin'">Un template de projet fictif que vous pouvez réutiliser et adapter pour votre besoin</span>
   </div>
   <script>
     try {

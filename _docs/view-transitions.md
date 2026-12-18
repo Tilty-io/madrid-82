@@ -6,7 +6,7 @@ Animations visuelles lors de la navigation entre les pages du site (changement d
 
 ## 🟢 Mise en service rapide
 
-Les pages de Madrid 82 qui partagent le layout `common.html` affichent un rideau au clic sur un lien interne. Les libellés du menu défilent rapidement, puis le titre de la page d’arrivée apparaît avant que le rideau s’ouvre. Le réglage de réduction des animations de l’appareil désactive le rideau.
+Les pages de Madrid 82 qui partagent le layout `common.html` affichent un rideau au clic sur un lien interne. La phrase apparaît un mot à la fois, puis le titre de la page d’arrivée s’affiche avant que le rideau s’ouvre. Le réglage de réduction des animations de l’appareil désactive le rideau.
 
 ### Choisir un preset pour les pages hors du layout commun
 

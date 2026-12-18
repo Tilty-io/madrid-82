@@ -15,27 +15,24 @@ class TestLink {
     hasAttribute = () => false;
 }
 
-test('fait défiler les libellés avant la navigation et respecte les liens natifs', () => {
-    const callbacks = {};
+test('fait défiler toute la phrase dans l’ordre et respecte les liens natifs', () => {
+    let next;
     const storage = new Map();
     let destination;
     let reducedMotion = false;
     globalThis.Element = TestLink;
     globalThis.location = new URL(origin);
     globalThis.location.assign = (href) => { destination = href; };
-    globalThis.document = {
-        querySelector: () => null,
-        querySelectorAll: () => [{ textContent: 'Accueil' }, { textContent: 'Contact' }],
-    };
+    globalThis.document = { querySelector: () => null };
     globalThis.matchMedia = () => ({ matches: reducedMotion });
     globalThis.sessionStorage = { setItem: (key, value) => storage.set(key, value) };
     globalThis.window = {
         dispatchEvent: () => {},
-        setInterval: (callback) => { callbacks.word = callback; },
-        setTimeout: (callback) => { callbacks.navigate = callback; },
+        setTimeout: (callback) => { next = callback; },
     };
 
     const curtain = new PageCurtain();
+    curtain.$refs = { phrase: { textContent: 'Un  projet de projet' } };
     function click(href, options = {}) {
         let prevented = false;
         curtain.handleClick({ button: 0, target: new TestLink(href), ...options,
@@ -51,11 +48,12 @@ test('fait défiler les libellés avant la navigation et respecte les liens nati
     reducedMotion = false;
 
     assert.equal(click('/contact#message'), true);
-    assert.equal(curtain.word, 'Accueil');
-    callbacks.word();
-    assert.equal(curtain.word, 'Contact');
+    for (const word of ['Un', 'projet', 'de', 'projet']) {
+        next();
+        assert.equal(curtain.word, word);
+    }
     assert.equal(destination, undefined);
-    callbacks.navigate();
+    next();
     assert.equal(destination, `${origin}/contact#message`);
     assert.equal(storage.get('madrid82-page-curtain'), `${origin}/contact`);
 });

@@ -1,19 +1,16 @@
 import { getInternalPageLink } from './PageTransitionManager.js';
 
 const STORAGE_KEY = 'madrid82-page-curtain';
-const WORD_INTERVAL = 110;
-const NAVIGATION_DELAY = 650;
+const FIRST_WORD_DELAY = 170;
+const WORD_INTERVAL = 60;
 
-/** Fait défiler les libellés du menu sur le rideau entre deux documents. */
+/** Fait défiler une phrase mot par mot sur le rideau entre deux documents. */
 export class PageCurtain {
     /** @type {boolean} */
     departing = false;
 
     /** @type {string} */
     word = 'Madrid 82';
-
-    /** @type {number} */
-    wordTimer = 0;
 
     /** @type {number} */
     navigationTimer = 0;
@@ -44,23 +41,16 @@ export class PageCurtain {
         event.preventDefault();
         if (this.departing) return;
 
-        const labels = Array.from(document.querySelectorAll('.is-fixed-nav header nav a'),
-            (item) => item.textContent.trim()).filter(Boolean);
-        const words = [...new Set([...labels, 'Madrid 82'])];
-        this.word = words[0];
+        const phrase = this.$refs.phrase?.textContent.trim();
+        const words = (phrase || 'Madrid 82').split(/\s+/u);
+        this.word = '';
         this.departing = true;
-
-        let index = 0;
-        this.wordTimer = window.setInterval(() => {
-            index = (index + 1) % words.length;
-            this.word = words[index];
-        }, WORD_INTERVAL);
 
         window.dispatchEvent(new CustomEvent('page-transition:start', {
             detail: { transition: 'page-curtain', href: destination.href },
         }));
 
-        this.navigationTimer = window.setTimeout(() => {
+        const navigate = () => {
             try {
                 sessionStorage.setItem(STORAGE_KEY, destination.href.split('#')[0]);
             } catch {
@@ -68,12 +58,19 @@ export class PageCurtain {
             }
             this.navigationTimer = window.setTimeout(() => this.reset(), 8000);
             location.assign(destination.href);
-        }, NAVIGATION_DELAY);
+        };
+
+        let wordIndex = 0;
+        const showWord = () => {
+            this.word = words[wordIndex];
+            wordIndex += 1;
+            this.navigationTimer = window.setTimeout(wordIndex < words.length ? showWord : navigate, WORD_INTERVAL);
+        };
+        this.navigationTimer = window.setTimeout(showWord, FIRST_WORD_DELAY);
     }
 
     /** Rétablit la page après une navigation interrompue ou un retour depuis le cache. */
     reset() {
-        window.clearInterval(this.wordTimer);
         window.clearTimeout(this.navigationTimer);
         this.departing = false;
         document.documentElement.removeAttribute('data-page-curtain-arrival');
