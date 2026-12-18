@@ -24,12 +24,16 @@ Appelle `language_status` avant toute modification multilingue ou dès qu’une 
 
 Les métadonnées de page `seo.slug`, `seo.title` et `seo.description` sont des objets par locale. Une description de média peut être un objet par locale ou une chaîne accompagnée de `locale`.
 
+Avant de proposer des libellés traduits partagés, lis [leur modélisation par usage](../tilty-structured-content/references/shared-globals.md#regrouper-les-traductions-par-usage).
+
 ## Liens, sélections et redirections
 
 - Pour un lien de page, l’UID identifie la page ; le rendu choisit l’URL selon le contexte linguistique.
 - Pour une redirection vers une page, `targetLocale` est obligatoire et doit correspondre à la langue de la source ; ne te repose pas sur la locale par défaut.
 - Une migration de redirections se fait par lot monolingue `sourceLocale`.
 - Une sélection de pages stocke une configuration partagée et s’évalue dans le contexte de rendu ; n’invente pas un champ `locale` si son contrat dit de l’omettre ou d’utiliser `dv`.
+- Son critère facultatif `filter={path,operator,values}` suit la localisation du champ comparé : `values.dv` pour un champ commun, ou `values.fr`, `values.en`, etc. pour un champ traduit. Cela vaut aussi pour les nombres, booléens, dates, pages et médias. Le patch de la sélection reste non localisé.
+- Une langue sans valeur de comparaison rend le critère invalide pour ce rendu, sans repli sur une autre langue. `0` et `false` sont renseignés ; une référence compare l’identité du contenu choisi, indépendamment de son titre traduit.
 
 ## Décider
 

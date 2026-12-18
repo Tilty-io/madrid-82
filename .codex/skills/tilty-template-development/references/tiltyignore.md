@@ -8,6 +8,12 @@ Le fichier doit s’appeler exactement `.tiltyignore` et se trouver à cette rac
 
 Exemple : si Tilty synchronise `dist/`, les règles sont lues depuis `dist/.tiltyignore` et `demo.html` désigne `dist/demo.html`, pas un fichier à la racine du dépôt.
 
+## Préparation MCP
+
+Avant `sync_source_files(action=prepare)`, lis ce fichier dans la sortie construite et filtre le manifeste. Fournis son contenu UTF-8 exact dans `tiltyignore`, ou `null` s’il est absent. Les règles distantes existantes restent applicables en cas d’absence locale. Le serveur réutilise le même matcher que le navigateur et refuse le lot entier s’il contient des exclusions : `excludedPaths`, `includedCount` et `excludedCount` indiquent le périmètre à corriger, sans créer d’uploads pour ce lot. Garde les mêmes règles et le même manifeste filtré pour les lots et `complete`.
+
+Si les règles changent, prépare, envoie et applique `.tiltyignore` seul avant les autres fichiers. Il doit rester synchronisable ; si un motif l’exclut, ajoute une exception explicite. `upload` et `apply` exigent les références et chemins préparés sous le bail courant ; `complete` refuse de nouveau les chemins exclus et vérifie les règles réellement synchronisées. Les anciens fichiers distants exclus restent conservés. Une modification des règles en cours de bail exige sa libération puis un nouveau cycle.
+
 ## Quand le suggérer
 
 Propose d’examiner un `.tiltyignore` lorsque :

@@ -23,6 +23,8 @@ Les statuts de publication d’une page sont informatifs : `not-published`, `mod
 
 `thumbnailMediaUid` et `seo` sont optionnels. La création n’accepte pas un template inventé et ne crée pas le fichier source du template. Après création, décris les champs avec `describe_page_content` avant de les remplir.
 
+Si `editorialWarnings` indique des blocs manquants, la page est créée en brouillon. Présente les modèles proposés par le premier avertissement et attends le choix explicite de l’utilisateur avant tout ajout.
+
 ## Modifier les métadonnées
 
 `update_page` accepte une cible `uid` ou un contexte et un ou plusieurs champs :
@@ -38,6 +40,8 @@ Les statuts de publication d’une page sont informatifs : `not-published`, `mod
 Changer de template peut rendre des contenus existants invisibles ou incompatibles : inspecte l’ancien et le nouveau template, expose l’impact, puis relis la page.
 
 ## SEO et URL
+
+Le CMS gère le `<title>` et les balises meta SEO et sociales à partir des métadonnées de page et de sa miniature. Utilise les champs ci-dessous ; n’ajoute aucun attribut `ty-*` sur `<meta>` ou `<title>` dans les sources HTML, même `ty-content` ou `ty-bind:content`.
 
 Les valeurs `seo.slug`, `seo.title` et `seo.description` sont des objets par locale, par exemple :
 

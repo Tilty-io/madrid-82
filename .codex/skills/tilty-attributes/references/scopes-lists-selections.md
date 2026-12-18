@@ -82,8 +82,13 @@ Un champ Atomic `selection` de pages est une configuration fermée, pas une list
 - tri `meta` : `name` avec `valueType=text`, ou `publishdate`, `datecreated`, `datemodified` avec `valueType=date` ;
 - tri `data` : un chemin commun à tous les templates, hors listes, de type `text`, `numeric` ou `date`, avec le `valueType` correspondant ;
 - `limit` vaut `null` ou un entier supérieur ou égal à 1.
+- `filter`, facultatif, compare un champ commun `data.*` ou une métadonnée autorisée `meta.*` à une valeur explicite : `{path, operator, values}`.
 
 Les valeurs de tri absentes/invalides sont placées à la fin, puis l’identifiant de page stabilise les égalités. N’invente pas de mode, page UID manuelle, critère SQL, locale ou chemin arbitraire.
+
+Le critère de champ se combine avec les templates et tags avant le décompte, le tri et la limite ; la navigation conserve ce même critère. Il peut comparer une référence de page à l’UID d’une page résolue, ce qui permet une association sans tag supplémentaire. Le type et la localisation sont déduits du champ ; les valeurs du critère sont communes (`dv`) ou par langue pour tous les types traduits. Aucun concept de valeur dynamique « cette page » n’est disponible.
+
+Lis `tilty-structured-content/references/atomic-field-types.md` pour les champs, opérateurs et valeurs absentes, et `page-content-patches.md` du même module pour modifier la configuration complète via MCP. Le HTML `ty-selection` conserve une référence directe au champ sélection.
 
 ## Navigation relative dans une collection
 

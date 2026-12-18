@@ -8,7 +8,8 @@ L’architecture enregistrée décrit le modèle Atomic attendu par un template.
 
 - `name` : nom d’affichage non vide ;
 - `description` : description éditeur non vide ;
-- `hidden` : présence du template dans les choix proposés aux éditeurs.
+- `hidden` : présence du template dans les choix proposés aux éditeurs ;
+- `icon` : icône du modèle dans l’arborescence Architecture et le menu de choix du modèle. Choisis une clé exacte dans `uxHints.supportedAdminIcons.names`, renvoyé par `get_template_architecture`. La chaîne vide rétablit l’icône de fichier. `list_templates` renvoie le choix enregistré dans `templates[].icon`.
 
 Identifie le template par UID ou chemin issu de `list_templates`. Cet outil ne renomme jamais le fichier HTML, ne change pas son chemin et ne modifie pas `htmltemplate.opendata`/l’architecture. Il est idempotent et n’utilise pas le workflow de patch/fingerprint ci-dessous. Relis le template après l’appel.
 
@@ -20,7 +21,28 @@ Identifie le template par UID ou chemin issu de `list_templates`. Cet outil ne r
 
 Conserve `targetAid` et `structureFingerprint`. Si le fingerprint change, redémarre depuis la lecture/analyse.
 
+Pour des libellés traduits partagés repérés pendant l’analyse, lis [la référence des contenus partagés](../../tilty-structured-content/references/shared-globals.md#regrouper-les-traductions-par-usage). Leur structure se traite avec `update_global_structure`, séparément de celle du template.
+
 ## Opérations supportées
+
+Le stockage ne réduit pas les opérations proposées. Résous le propriétaire avec `fieldOrigins`/`architectureTarget`, puis utilise l’outil correspondant ; les montages et consommateurs sont traités côté serveur. Un champ monté conserve ses valeurs propres à chaque page. Les valeurs de `globals.*` sont, elles, communes au projet.
+
+| Intention | Structure locale | Structure montée | Structure globale |
+| --- | --- | --- | --- |
+| Lire champs et métadonnées d’édition | `get_template_architecture` | `get_shared_structure` | `update_global_structure` sans patch |
+| Créer un champ/modèle d’item | `add_field` / `add_list_item` | Identique | Identique |
+| Modifier les métadonnées d’édition | `update_field` | Identique | Identique |
+| Réordonner dans le parent | `move_field` | Identique | Identique |
+| Migrer nom/valeurs | `migrate_field` isolé | Identique | Identique |
+| Retirer champ/valeurs/défauts | `delete_field` isolé | Identique | Identique |
+
+Pour les valeurs, `update_page_content` et `update_var` partagent `set_field`, `append_list_item` avec position facultative, `move_list_item`, `swap_list_items` et `remove_list_item`. Types, langues, lecture préalable, gardes d’item, bornes et readonly restent contrôlés. Les confirmations portent sur l’impact réel : une valeur globale ou un schéma partagé peut toucher plusieurs pages.
+
+Les métadonnées natives d’enregistrement (`name`, miniature, SEO…) gardent leur schéma métier et leurs outils de record. Une clé système n’est pas un champ Atomic à créer ou supprimer. Leurs valeurs et miroirs fonctionnent aussi lorsque le champ de contenu est monté ; le stockage ne justifie aucun détour par le navigateur.
+
+### `set_default_value` et `reset_default_value`
+
+Lis [les valeurs par défaut utilisables](default-values.md) pour le contrat commun des templates, structures partagées et variables globales. Ces opérations règlent les prochaines insertions sans réécrire les contenus existants. Pour les enregistrer, répète le `planFingerprint` du dry-run en plus du fingerprint de lecture et de `confirmedByUser=true`.
 
 ### `add_field`
 
@@ -55,7 +77,11 @@ Un déplacement inter-parent n’est pas supporté par cette opération. Ne le s
 
 ### `delete_field`
 
-Supprime un nœud de structure, jamais la racine. Le dry-run est obligatoire. Après que l’architecte a confirmé le résultat exact et l’impact sur les contenus, persiste avec `allowDataLoss=true`. Les valeurs historiques peuvent rester stockées mais devenir invisibles jusqu’à une sauvegarde : signale-le.
+Supprime un nœud de structure, jamais la racine, avec ses valeurs et défauts dans toutes les pages consommatrices. Le moteur de plan et de transaction est commun aux structures locales et partagées. Lis toutes les pages de `inspection`, présente le résultat exact et la perte des contenus, puis, après accord explicite, ajoute `allowDataLoss=true`, refais le dry-run et persiste son nouveau `planFingerprint` avec `confirmedByUser=true`. Les références et montages incompatibles restent bloquants. Un échec annule toutes les écritures ; les valeurs voisines sont conservées et vérifiées.
+
+### `migrate_field`, `unwrap_single_field` et `group_fields`
+
+Ces opérations isolées utilisent le même contrat que [les structures partagées](shared-structures.md) : chemins relatifs à la racine locale, inspection paginée, valeurs/défauts avant-après et `planFingerprint` exact. `migrate_field` renomme sans recréer les valeurs ou convertit explicitement texte/nombre en nombre non localisé via `valueMappings` complets. Une valeur non mappée bloque le plan. `unwrap_single_field` et `group_fields` suivent leurs protections de données et de sources ; un regroupement exige le `sourceSync` du build compatible terminé. La persistance locale exige `confirmedByUser=true`, sans confirmation d’impact partagé supplémentaire.
 
 ### `update_mirrors`
 
@@ -71,7 +97,9 @@ Utilise `targetAid` quand disponible ou `dataPath` exact. `thumbnail` doit norma
 
 ## Métadonnées d’administration
 
-Les patchs de champ/item peuvent modifier `admin.label`, `description`, `component`, `readonly`, `displayValueAsLabel`, `displayValueAsLabelPath`, `icon`, `imageuid` et `items`.
+Les patchs de champ/item peuvent modifier `admin.label`, `description`, `component`, `readonly`, `displayValueAsLabel`, `displayValueAsLabelPath`, `wysiwygClick`, `icon`, `imageuid` et `items`.
+
+Pour **Clic WYSIWYG**, utilise le paramètre de patch au premier niveau `wysiwygClick: "default" | "ignore" | "parent"` sur le propriétaire réel du champ. Ce réglage est stocké dans `admin.wysiwygClick` et touche toutes ses occurrences ; l’attribut HTML `ty-wy-clic` permet une exception locale. Lis [les priorités, exemples et étapes de vérification](../../tilty-attributes/references/wysiwyg-ux.md#clic--règle-de-propriété-et-exception-html) avant de choisir entre métadonnée et HTML. Les confirmations et fingerprints du workflow d’architecture restent requis.
 
 - `admin.icon` doit être une clé exacte de `supportedAdminIcons.names` retournée par l’outil, ou vide pour l’effacer ; n’invente pas un nom d’icône.
 - `admin.imageuid` doit viser une vraie image de médiathèque prévue comme aperçu d’item.

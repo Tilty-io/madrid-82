@@ -7,7 +7,7 @@ Lis cette fiche lorsqu’un template initialise un slider, une carte, un lecteur
 - Rien à ajouter pour du HTML/CSS sans initialisation JavaScript.
 - Un gestionnaire d’événement délégué au `document` continue généralement de fonctionner sans réinitialisation.
 - Un composant initialisé seulement à `DOMContentLoaded` doit aussi être initialisé après un remplacement partiel.
-- Un composant qui ne supporte pas une réinitialisation locale peut justifier `ty-wy-refresh="page"`.
+- `ty-wy-refresh="page"` reste un dernier recours après vérification des possibilités de réinitialisation locale ; il n'est ni obsolète ni déprécié.
 
 ## Événement `ty-wy:refresh`
 
@@ -38,14 +38,45 @@ La fonction d’initialisation doit être idempotente : plusieurs appels sur la 
 
 L’événement accompagne le remplacement d’une racine HTML. Ne suppose pas qu’il sera émis pour une simple modification de texte ou d’attribut qui ne remplace aucun nœud.
 
+## Rendre éditable du HTML ajouté dynamiquement
+
+Lorsqu’un script du template injecte après le chargement un fragment HTML déjà rendu par Tilty, demande au mode Édition de rechercher les nouvelles zones éditables après leur insertion :
+
+```javascript
+async function appendRenderedFragment(url, target) {
+  const response = await fetch(url);
+  const html = await response.text();
+  target.insertAdjacentHTML('beforeend', html);
+
+  if (window.ty) {
+    window.ty.refreshWysiwyg();
+  }
+}
+```
+
+`window.ty.refreshWysiwyg()` rescane le document sans recréer les contrôles déjà présents. Appelle cette méthode après l’injection, uniquement pour du HTML rendu par Tilty. N’ajoute jamais `ty-aids` ou `ty-iid-*` dans le template source : Tilty produit ces repères dans le HTML rendu.
+
+Ne confonds pas les deux sens du rafraîchissement :
+
+- le script du template appelle `window.ty.refreshWysiwyg()` après avoir ajouté du HTML afin que Tilty le rende éditable ;
+- Tilty émet `ty-wy:refresh` après avoir remplacé une zone afin que les composants JavaScript du template se réinitialisent.
+
 ## Forcer un rechargement complet
 
-Utilise ce repli uniquement si le composant ne peut pas être réinitialisé proprement, modifie du DOM hors de sa zone ou dépend du cycle complet de la page.
+`ty-wy-refresh="page"` reste pris en charge et utile, **uniquement en dernier recours**. Il n'est ni obsolète ni déprécié. Le WYSIWYG a beaucoup progressé depuis son introduction : la présence d'un slider, d'une carte ou d'une bibliothèque JavaScript ne justifie pas à elle seule cet attribut.
+
+Avant de l'ajouter :
+
+1. reproduis le problème sans cet attribut, avec le rafraîchissement partiel normal ;
+2. vérifie si une mise à jour, une destruction ou une réinitialisation locale avec `ty-wy:refresh` remet le composant en état ;
+3. si le cycle complet de chargement reste indispensable, documente la limite observée et la raison du rechargement.
+
+Ne l'ajoute jamais par précaution ni pour masquer un défaut du WYSIWYG. Des transformations du DOM, même hors du composant, ne suffisent pas à conclure sans vérification. Réévalue un usage ancien dans le cas étudié, sans le supprimer systématiquement.
 
 ```html
 <section class="interactive-map" ty-wy-refresh="page">
-  <!-- Toute modification de cette zone force le rechargement du mode Édition. -->
+  <!-- Dernier recours confirmé : ce composant exige le cycle complet de chargement après édition. -->
 </section>
 ```
 
-Place l’attribut sur la plus petite zone concernée. `ty-wy-refresh="page"` sur `<body>` l’applique à toute la page et doit rester exceptionnel.
+Place l'attribut sur la plus petite zone concernée : une modification de cette zone recharge néanmoins toute la page affichée dans Tilty et peut réinitialiser menus et animations. `ty-wy-refresh="page"` sur `<body>` ne se justifie que si aucune zone plus restreinte ne suffit.

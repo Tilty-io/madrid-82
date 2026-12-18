@@ -43,9 +43,11 @@ Ne confonds pas :
 - `ty-wy-ignore` : conserve le rendu mais exclut tout ou partie des interactions du mode Édition ;
 - `ty-void` : reconnaît un type de donnée de liste sans lui fournir de template rendu.
 
-## Balise `<title>`
+## Balises `<title>` et `<meta>`
 
-Ne place pas de liaison Tilty sur `<title>`. Le titre de document est géré par le miroir/métadonnée `Meta.seo.title`. Les usages de `ty-text`, `ty-html`, `ty-if`, `ty-list`, `ty-selection`, `ty-scope` ou `ty-attr` sur `<title>` sont signalés comme interdits.
+Le CMS gère le titre du document et les balises meta SEO et sociales à partir des métadonnées de page et de la miniature. Modifie `seo.title`, `seo.description` ou `seo.noindex` avec `update_page`, après identification de la page et vérification des langues. Les miroirs SEO du template peuvent relier ces métadonnées aux champs éditoriaux sans liaison dans le `<head>`.
+
+N’ajoute aucun attribut `ty-*` sur `<title>` ou `<meta>`, notamment `ty-text`, `ty-content`, `ty-bind:content`, une condition ou un scope. Cette règle vaut aussi pour une expression comme `locale`. Ne crée pas de champs Atomic pour ces balises. Conserve les balises techniques ou personnalisées statiques, sans liaison Tilty.
 
 ## Vérification
 
@@ -55,5 +57,5 @@ Après synchronisation, contrôle :
 2. le `targetAid` et le nom de structure effectivement liés ;
 3. la compatibilité des types d’items et champs avec le schéma partagé ;
 4. le fait que `ty-ignore` ne supprime pas un contenu attendu ;
-5. les métadonnées SEO de page plutôt qu’un `<title>` dynamiquement lié.
+5. les métadonnées SEO de page et l’absence d’attributs `ty-*` sur `<title>` et `<meta>`.
 

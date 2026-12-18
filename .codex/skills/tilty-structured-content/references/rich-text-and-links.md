@@ -2,7 +2,7 @@
 
 ## Choisir le bon composant
 
-- `html-editor-simple` : mise en forme inline seulement.
+- `html-editor-simple` : mise en forme en ligne, liens compris.
 - `html-editor` : contenu éditorial en blocs avec liens.
 - `embed-code` : intégration brute explicitement demandée, pas du texte riche.
 - Pour une grille, carte, colonne, image, tableau de mise en page ou composant interactif, utilise le template, une liste ou un fragment conditionnel de sélection — jamais un champ HTML riche.
@@ -11,11 +11,11 @@
 
 `html-editor-simple` autorise exactement :
 
-`br`, `strong`, `b`, `em`, `i`, `u`, `s`, `strike`, `code`.
+`br`, `strong`, `b`, `em`, `i`, `u`, `s`, `strike`, `small`, `a`, `code`.
 
 `html-editor` autorise exactement :
 
-`p`, `br`, `strong`, `b`, `em`, `i`, `u`, `s`, `strike`, `a`, `ul`, `ol`, `li`, `blockquote`, `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `code`, `pre`.
+`p`, `br`, `strong`, `b`, `em`, `i`, `u`, `s`, `strike`, `small`, `a`, `ul`, `ol`, `li`, `blockquote`, `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `code`, `pre`.
 
 Seule la balise `a` accepte des attributs, exactement `href`, `target` et `rel`. Aucun autre attribut n’est autorisé.
 
@@ -27,12 +27,12 @@ Les balises de layout/média/formulaire interdites comprennent : `div`, `section
 
 La valeur envoyée est la chaîne HTML complète du champ et de la locale, pas un fragment de patch DOM.
 
-## Liens dans `html-editor`
+## Liens dans les deux éditeurs HTML
 
 Un lien géré reste une balise `<a>`, mais son `href` contient l’objet lien Tilty sérialisé en JSON :
 
 ```html
-<p><a href='{"linkType":"page","value":"htmlpage@12","suffix":"#section","target":""}'>Voir la page</a></p>
+<a href='{"linkType":"page","value":"htmlpage@12","suffix":"#section","target":""}'>Voir la page</a>
 ```
 
 L’objet contient toujours :
@@ -44,7 +44,7 @@ L’objet contient toujours :
 
 Utilise des apostrophes autour de `href` pour conserver les guillemets JSON.
 
-Exemples :
+Exemples avec des paragraphes dans `html-editor` :
 
 ```html
 <p><a href='{"linkType":"url","value":"https://example.com","suffix":"","target":"_blank"}'>Site</a></p>

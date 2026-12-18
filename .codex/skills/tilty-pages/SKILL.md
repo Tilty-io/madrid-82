@@ -26,3 +26,7 @@ Ne devine jamais l’UID, le chemin de template, la locale ou l’URL finale.
 
 Après écriture, relis avec `get_page`. La modification ne publie pas le site.
 
+
+## Activer ou retirer une formule
+
+Lis [le contrat des formules MCP](../tilty-structured-content/references/formulas.md) avant de remplacer une valeur par une formule, y compris sur le nom, la miniature, les textes SEO et les défauts de modèle ou de structure. Utilise une cellule explicite, conserve la valeur manuelle et vérifie les miroirs ; une chaîne reste littérale.

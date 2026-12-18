@@ -7,6 +7,8 @@ description: Auditer et moderniser les anciennes syntaxes d’expressions de tem
 
 Cette migration concerne les sources HTML d’un site Tilty existant vers le profil d’expressions actuel (CEL sous le capot), pas une migration d’URLs ou de redirections. Lis d’abord `tilty-cel/references/expression-language.md`.
 
+Pour une adaptation du balisage ou du modèle de contenu, applique [la préparation du HTML éditable](../tilty-template-development/references/editable-html.md). Une correction de syntaxe seule n’autorise pas une fusion de champs existants.
+
 1. Appelle `workflow_help` avec `goal=cel_template_migration`, puis `audit_cel_templates`.
 2. Traite une seule incompatibilité active à la fois, dans l’ordre des templates et des lignes.
 3. Montre la source HTML exacte et classe le cas : `source-rewrite`, `runtime-compatibility`, `architecture-review`, `comparison-state` ou `environment-parity`.

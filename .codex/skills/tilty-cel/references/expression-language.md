@@ -83,11 +83,13 @@ Les méthodes réceptrices autorisées et leur nombre d’arguments sont :
 - casse ASCII : `upperAscii(0)`, `lowerAscii(0)` ;
 - casse Unicode/localisée : `uppercase(0)`, `lowercase(0)` ;
 - première lettre : `upperFirst(0)`, `lowerFirst(0)` ;
-- texte : `truncate(1 ou 2)`, `wordCount(0)` ;
+- texte : `replace(2 ou 3)`, `truncate(1 ou 2)`, `wordCount(0)` ;
 - rendu : `format(1 à 3)`, `resize(2 à 7)` ;
 - navigation de sélection : `prev(0 ou 1)`, `current(0)`, `next(0 ou 1)`.
 
 `matches()` évalue une expression régulière dans les limites de sécurité du runtime. Utilise-le seulement si `startsWith`, `endsWith` ou `contains` ne suffit pas.
+
+`texte.replace(recherche, remplacement)` remplace toutes les occurrences littérales. Le troisième argument limite le nombre de remplacements à un entier positif. Zéro conserve le texte et une limite négative remplace toutes les occurrences.
 
 Lis `format-and-resize.md` avant tout appel `format()` ou `resize()` : leurs arguments sont positionnels et dépendent du type du récepteur.
 

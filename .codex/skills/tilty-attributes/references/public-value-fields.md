@@ -62,17 +62,32 @@ Une page expose ses champs de contenu directement (`page.title`) et sous `data` 
 `page.meta` expose seulement :
 
 - `uid`, `type`, `id`, `name`, `datecreated`, `datemodified` ;
-- `template`, `publishdate`, `href`, `draft` ;
+- `template`, `publishdate`, `href`, `draft`, `isIndex`, `isPrivate` ;
 - `thumbnail`, qui est un fichier/média ou `null` ;
 - `seo`, avec `priority`, `changefreq`, `noindex`, `href`, `title` et `description`.
 
 `page.tags` est une liste d’objets `{name, label}`.
 
+`meta.isPrivate` est un booléen qui indique si la page est protégée par l’accès privé du projet. Pour une référence non brouillon, `ty-if="relatedPage"` reste vrai et `ty-href="relatedPage"` produit son URL, même depuis une page publique. Utilise `ty-if="relatedPage != null && relatedPage.meta.isPrivate"` pour afficher un indicateur, ou `ty-if="relatedPage != null && !relatedPage.meta.isPrivate"` pour masquer volontairement ce lien. La page ouverte expose `meta.isPrivate` et `root.meta.isPrivate`. Ce statut ne dit pas si le visiteur est connecté ; le contenu privé reste inaccessible depuis un rendu public.
+
+`meta.isIndex` est un booléen : `true` pour la page d’accueil choisie dans Tilty, `false` pour les autres pages. À la racine du template, `meta.isIndex` et `root.meta.isIndex` désignent la page ouverte. Dans un scope de page ou un item de sélection, `meta.isIndex` désigne cette page ; `root.meta.isIndex` conserve le statut de la page racine. Le même statut est disponible en mode CMS, en aperçu et sur le site publié ; il ne détecte pas le mode CMS. Le nom est `isIndex`, sans alias `isHome` ni `isHomepage`.
+
+`meta.href` et `meta.seo.href` sont localisés. Sans suffixe, ils produisent une chaîne dans la langue courante.
+`meta.href.fr` et `meta.href.en` choisissent explicitement une langue configurée.
+Sur un champ Page, `relatedPage.meta.href.en` appartient à la page référencée, jamais à la page ouverte.
+Cette règle reste valable dans un scope de page et une sélection ; `root.meta.href.en` vise la page racine.
+Une URL est calculée pour chaque langue du projet ; le statut brouillon concerne la page entière.
+
 ```html
 <a ty-href="relatedPage" ty-text="relatedPage.meta.name">Page associée</a>
-<meta ty-bind:content="root.meta.seo.description">
+<a ty-href="relatedPage.meta.href.en">Page associée en anglais</a>
+<p ty-text="root.meta.seo.description">Description affichée dans le corps de la page</p>
 <img ty-if="relatedPage.meta.thumbnail" ty-src="relatedPage.meta.thumbnail">
+<p ty-if="meta.isIndex">Bienvenue sur la page d’accueil.</p>
+<span ty-if="relatedPage != null && relatedPage.meta.isIndex">Cette page liée est l’accueil.</span>
 ```
+
+L’accès à `root.meta.seo.description` peut servir à afficher cette valeur dans le `<body>`. Les balises `<meta>` et `<title>` sont gérées par le CMS : n’y ajoute aucun attribut `ty-*`.
 
 Un champ Page vide ou un brouillon masqué se comporte comme une valeur vide. Teste la page avant ses propriétés lorsque la cible est facultative : `relatedPage != null && relatedPage.meta.name != ''`.
 

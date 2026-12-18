@@ -9,6 +9,8 @@
 
 Si le fingerprint a changé, arrête et redécris : l’architecture n’est plus celle sur laquelle le patch a été préparé.
 
+Les listes peuvent définir `minItems` et `maxItems`. Chaque occurrence hors limites figure dans `editorialWarnings`. Pour les blocs manquants, présente les modèles de la première liste concernée et attends le choix de l’utilisateur. Une liste existante en écart peut être corrigée par étapes. L’avertissement reste informatif pour la publication.
+
 ## Définir un champ
 
 ```json
@@ -30,6 +32,7 @@ Un chemin dans une liste utilise l’index concret retourné, par exemple `block
 {
   "operation": "append_list_item",
   "path": "blocks",
+  "index": 1,
   "itemType": "feature",
   "fields": [
     {"path": "title", "locale": "fr", "value": "Titre"},
@@ -38,10 +41,27 @@ Un chemin dans une liste utilise l’index concret retourné, par exemple `block
 }
 ```
 
-- `path` vise le champ liste, pas un index d’item ;
-- `itemType` provient de `lists[].possibilities` ;
-- chaque entrée `fields` suit le type et la localisation de la possibilité ;
+- `path` désigne le champ liste.
+- `index` est facultatif. Il va de zéro à la longueur de la liste. Omettre cet argument ajoute le bloc en fin de liste.
+- `itemType` provient de `lists[].possibilities`.
+- Chaque entrée `fields` suit le type et la localisation de la possibilité.
 - n’ajoute pas un item vide ou un type supposé.
+
+## Déplacer ou intervertir des blocs
+
+```json
+{"operation":"move_list_item","path":"blocks","index":0,"itemAid":"aid-du-titre","toIndex":1}
+```
+
+`index` et `itemAid` identifient ensemble le bloc source. `toIndex` désigne sa position finale, de zéro au dernier index de la liste.
+
+```json
+{"operation":"swap_list_items","path":"blocks","itemAid":"aid-du-titre","otherItemAid":"aid-de-la-citation"}
+```
+
+Pour un échange, identifie chaque bloc par son index (`index`, `otherIndex`) ou par son AID (`itemAid`, `otherItemAid`). Si tu fournis les deux pour un bloc, ils doivent désigner le même élément. Les deux opérations conservent les identifiants, les valeurs et le modèle de chaque bloc.
+
+Les chemins désignent la liste. Pour une liste à la racine des données, passe `.`. Dans un appel contenant plusieurs patchs, chaque index s’applique à l’ordre obtenu après les patchs précédents.
 
 ## Supprimer un item de liste
 
@@ -63,6 +83,22 @@ Le chemin peut aussi se terminer par l’index selon le contrat renvoyé. Utilis
 - Page : passe un UID `htmlpage@…` résolu.
 - Lien : passe l’objet `linkType/value/suffix/target`.
 - Sélection : passe toute la configuration canonique ; ne modifie pas un sous-champ arbitraire en oubliant les autres règles.
+
+### Modifier le critère d’une sélection
+
+1. Décris la page avec `responseMode="standard"` et `includeValues=true` pour obtenir le contrat et la configuration actuelle du champ `selection`.
+2. Résous la page ou le média recherché, si le champ comparé est une référence ; inspecte les architectures des types de pages sélectionnés pour connaître le champ commun, son type et sa localisation.
+3. Préserve types, tags, exclusion, tri et limite, puis ajoute ou remplace uniquement `filter` dans cette configuration. Lis `atomic-field-types.md` pour les opérateurs et langues.
+4. Passe la configuration complète à `set_field`, sur le chemin du champ sélection retourné par la description, avec le même fingerprint. La sélection n’est pas localisée : omets `locale`.
+5. Valide en dry-run, enregistre le même patch si la modification est autorisée, puis relis la sélection pour confirmer la persistance du filtre.
+
+Exemple de partie `filter`, après avoir résolu la page France et un champ commun `countryPage` de type `page` :
+
+```json
+{"path":"data.countryPage","operator":"eq","values":{"dv":"htmlpage@631"}}
+```
+
+L’UID ci-dessus illustre une page identifiée ; utilise toujours celui retourné par les outils du projet courant. Cette partie seule ne constitue pas une configuration de sélection complète. Pour retirer le critère, envoie la configuration conservée sans `filter`.
 
 ## Dry-run, écriture et vérification
 

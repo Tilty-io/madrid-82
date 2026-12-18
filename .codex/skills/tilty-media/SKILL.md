@@ -21,10 +21,11 @@ Quand l’utilisateur demande si un fichier existe ou veut le voir, utilise `ass
 ## Téléverser
 
 - Image générée dans la conversation : `upload_generated_media` immédiatement, une fois par artifact, avec le paramètre fichier de premier niveau `file` fourni par le client.
-- Fichier fourni par l’utilisateur ou fichier local non généré : `upload_media(file=…)`.
+- Fichier disposant d’une véritable liaison fournie par le client : `upload_media(file=…)`.
+- Fichier autorisé sur le disque, sans pièce jointe liée par le client : appeler `create_media_upload_session`, envoyer le fichier depuis le shell à l’adresse privée retournée, puis appeler `finalize_media_upload`. Pour un petit fichier, `upload_local_media` reste disponible si le client sait composer le base64. Suivre [le parcours local](references/local-images.md).
 - `sourceUrl` est réservé à un fichier déjà public HTTP(S) ou à un client de test ; ce n’est jamais un substitut à un fichier local ou généré.
 
-Ne copie pas un identifiant interne ChatGPT, une miniature de conversation, un chemin local ou une URL Markdown dans `file`. Si le client ne lie pas l’artifact au paramètre fichier, demande de joindre le fichier ou de régénérer l’image pour un upload immédiat.
+Garde le lien signé privé et utilise-le depuis le shell. Si le client ne fournit ni liaison ni accès au fichier local exact, demande de joindre le fichier.
 
 `mediaScope=content` convient aux médias éditoriaux. `system` convient aux ressources techniques comme les aperçus d’items de liste ; pour ceux-ci, utilise `origin="list item thumbnail"`, un visuel schématique cohérent avec les voisins, ratio 13:6, sans texte embarqué.
 

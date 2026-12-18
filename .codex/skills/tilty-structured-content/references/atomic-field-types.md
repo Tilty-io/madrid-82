@@ -14,7 +14,7 @@ L’architecture d’un template définit les champs disponibles. `describe_page
 | `link` | objet lien géré | `linkType`, `value`, `suffix`, `target` |
 | `file` | UID de média | `mediaType`, `mimeType`, `accept`, tags et upload |
 | `page` | UID de page | templates éventuellement autorisés |
-| `selection` | configuration de pages | non localisée, templates/tags/tri/limite |
+| `selection` | configuration de pages | non localisée, templates/tags/critère de champ/tri/limite |
 | `object` | groupe de champs | enfants dans `fields` |
 | `list` | collection d’items | possibilités dans `possibilities`, items identifiés |
 
@@ -100,8 +100,34 @@ Une sélection n’est jamais localisée. Sa valeur canonique comporte :
 - `excludeCurrentPage` booléen ;
 - un objet `sort` valide ;
 - `limit`, `null` ou entier supérieur ou égal à 1.
+- `filter`, facultatif : un seul critère explicite `{path, operator, values}`.
 
 Le tri `meta` accepte `name` avec `valueType=text`, ou `publishdate`, `datecreated`, `datemodified` avec `valueType=date`. Un tri `data` vise un champ Atomic commun de type `text`, `numeric` ou `date`, hors listes. `direction` vaut `asc` ou `desc`. Les tags inclus/exclus doivent être des tags éditoriaux de pages et respecter `allowedTagUids`. Préserve la configuration retournée par la description et n’invente ni mode, page manuelle, chemin ni locale.
+
+### Critère sur un champ
+
+`filter.path` cible un champ `data.*` disponible et compatible dans tous les templates sélectionnés, hors listes ; les objets à champs fixes sont acceptés. Lis leurs architectures effectives avec `get_template_architecture` avant de choisir le chemin. Le type, `localized` et les contraintes viennent de la structure : ne les ajoute pas dans le filtre.
+
+Les métadonnées acceptées sont `meta.name`, `meta.draft`, `meta.publishdate`, `meta.datecreated`, `meta.datemodified`, `meta.thumbnail`, `meta.seo.title`, `meta.seo.description`, `meta.seo.noindex`, `meta.seo.changefreq` et `meta.seo.priority`. Les titre et description SEO sont traduits ; les autres valeurs sont communes. `changefreq` et `priority` utilisent leurs choix textuels.
+
+| Type du champ | `filter.operator` |
+|---|---|
+| Texte libre | `eq`, `neq`, `contains`, `startsWith`, `endsWith` |
+| Texte avec choix | `eq`, `neq` |
+| Nombre ou date | `eq`, `neq`, `gt`, `gte`, `lt`, `lte` |
+| Booléen, page ou média | `eq`, `neq` |
+
+`filter.values` contient `{"dv": valeur}` pour un champ commun ou un objet par langue, par exemple `{"fr": valeurFr, "en": valeurEn}`, pour un champ traduit. Cette règle concerne tous les types, y compris nombres, booléens, dates et références. La sélection elle-même reste non localisée ; il ne faut pas un patch de sélection par langue.
+
+- Écris un nombre JSON, un booléen JSON ou une date civile respectant `dateMode` ; `0` et `false` sont des valeurs renseignées.
+- Pour une page ou un média, résous un UID existant avec les outils correspondants. La comparaison porte sur son identité, indépendamment du titre traduit.
+- Les comparaisons de texte sont sensibles à la casse ; `%` et `_` sont littéraux.
+- Une valeur absente ne correspond jamais, même avec `neq`. Une valeur de comparaison absente dans la langue du rendu rend le critère invalide ; aucune autre langue ne sert de repli.
+- Un champ manquant peut utiliser son défaut structurel ; une valeur explicitement vide reste absente.
+- Le critère se combine avec les types et tags avant le décompte, le tri, la limite et la navigation. Omettre `filter` le retire.
+- Ne fournis ni expression, ni SQL, ni source dynamique « cette page ».
+
+Pour lire le contrat complet de la sélection et préserver sa valeur, utilise `describe_page_content` avec `responseMode="standard"` et `includeValues=true`, puis suis l’exemple de `page-content-patches.md`.
 
 ## Objet et liste
 
@@ -112,9 +138,10 @@ Un `object` porte des `fields`; il n’ajoute aucune mise en page. Une `list` po
 - Champ `localized=true` : chaque patch exige une locale réelle configurée ; `dv` est interdit.
 - Champ non localisé : omets `locale` ou utilise `dv` uniquement si le contrat l’exige.
 - Une sélection ne peut pas être localisée.
+- Seules les valeurs internes de son `filter` suivent la localisation du champ comparé ; ce n’est pas un objet multilingue de valeurs de sélection.
 
 N’écris jamais un objet multilingue complet comme valeur d’un seul `set_field`. Émets un patch par chemin et locale à partir de la description actuelle.
 
 ## Métadonnées d’administration
 
-`admin.label`, `description`, `component`, `readonly`, `displayValueAsLabel`, `displayValueAsLabelPath`, `icon`, `imageuid` et `items` pilotent l’administration. Elles ne sont pas le contenu public. Modifie-les avec le workflow d’architecture et conserve l’identité du champ.
+`admin.label`, `description`, `component`, `readonly`, `displayValueAsLabel`, `displayValueAsLabelPath`, `wysiwygClick`, `icon`, `imageuid` et `items` pilotent l’administration. Elles ne sont pas le contenu public. Modifie-les avec le workflow d’architecture et conserve l’identité du champ. `wysiwygClick` accepte `default`, `ignore`, `parent` pour toutes les occurrences ; `ty-wy-clic` surcharge une occurrence. Consulte [le contrat WYSIWYG](../../tilty-attributes/references/wysiwyg-ux.md) pour les priorités et le parent Atomic.

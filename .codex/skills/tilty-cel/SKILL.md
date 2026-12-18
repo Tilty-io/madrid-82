@@ -20,3 +20,7 @@ Lis [la référence complète du langage d’expressions](references/expression-
 - `var().chemin` est une forme historique acceptée en migration ; la forme canonique à produire est `globals.chemin`.
 - Utilise `this`, `parent`, `root`, `globals`, `locale` et `index` comme identifiants CEL, sans appels `value`, `locale()` ou `index()`.
 - Si le HTML contient `var()`, `value`, `$champ`, `locale()`, `index()`, `.includes()`, `ty-attr`, `db(uid)` ou une compréhension historique, annonce explicitement que la syntaxe Tilty est obsolète avant de proposer une correction.
+
+## Activer ou retirer une formule
+
+Lis [le contrat des formules MCP](../tilty-structured-content/references/formulas.md) avant de remplacer une valeur par une formule, y compris sur le nom, la miniature, les textes SEO et les défauts de modèle ou de structure. Utilise une cellule explicite, conserve la valeur manuelle et vérifie les miroirs ; une chaîne reste littérale.

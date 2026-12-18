@@ -1,11 +1,13 @@
 # Du HTML au modèle Atomic
 
+Détermine d’abord les unités éditoriales avec [la préparation du HTML éditable](../../tilty-template-development/references/editable-html.md) ; les fragments de présentation ne définissent pas les champs.
+
 ## Décision par besoin HTML
 
 | Besoin observé | Type Atomic conseillé | Composant ou contrainte | Liaison habituelle |
 |---|---|---|---|
 | texte court | `text` | `input` ou `textarea` | `ty-text` |
-| texte mis en forme | `text` | `simple-html` ou `full-html` | `ty-html` |
+| texte mis en forme | `text` | `html-editor-simple` ou `html-editor` | `ty-html` |
 | bloc de code embarqué explicitement demandé | `text` | `embed-code` | `ty-html` selon le contrat du template |
 | entier | `numeric` | `integer=true` et bornes éventuelles | cible texte/attribut avec formatage si nécessaire |
 | nombre décimal | `numeric` | `integer=false` et bornes éventuelles | idem |
