@@ -1,0 +1,31 @@
+.contact-page #form-configurable {
+    padding-inline: 0;
+}
+
+.contact-page .configurable-form-panel {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.contact-page .configurable-form-fields {
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.contact-page .form-control:not(:has(:required)) .required-marker {
+    display: none;
+}
+
+.contact-page :is(.input, .textarea, .select) {
+    min-block-size: 3rem;
+    padding-inline-start: 0;
+    border-block-start: 0;
+    border-inline: 0;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.contact-page :is(.input, .textarea, .select):not(:focus, :user-invalid, :user-valid) {
+    border-block-end-color: var(--color-level-5);
+}

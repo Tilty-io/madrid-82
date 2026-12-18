@@ -1,22 +1,17 @@
 <include file="@layout/common.html" $title="Contact — Madrid 82" lang="fr">
-    <header class="bg-level-3" ty-scope="hero">
-        <div class="container-c space-top-section pb-10">
-            <include file="@layout/page-title.html">
-                <template slot="meta">
-                    <p class="caption text-level-6" ty-text="kicker" ty-if="kicker">Contact</p>
-                </template>
-                <template slot="title">
-                    <h1 class="headline text-balance" ty-html="headlineH1">Vous avez un projet ?</h1>
-                </template>
-                <template slot="details">
-                    <p class="p-lg mx-auto max-w-prose text-level-6" ty-html="text">Même un studio fictif peut avoir un formulaire. Pour l’essayer, imaginez un bâtiment à transformer, des logements à construire ou un lieu à ouvrir au public.</p>
-                </template>
-            </include>
-        </div>
-    </header>
+    <link rel="stylesheet" href="/src/styles/contact.css" />
+    <div class="contact-page bg-level-1">
+        <div class="container-c space-y-section">
+            <header class="max-w-3xl space-y-6" ty-scope="hero">
+                <p class="caption text-level-6" ty-text="kicker" ty-if="kicker">Contact</p>
+                <h1 class="h1" ty-html="headlineH1">Vous avez un projet ?</h1>
+                <p class="p-lg max-w-prose text-level-6" ty-html="text">Même un studio fictif peut avoir un formulaire. Pour l’essayer, imaginez un bâtiment à transformer, des logements à construire ou un lieu à ouvrir au public.</p>
+            </header>
 
-    <div class="space-bottom-section pt-10 md:pt-14" ty-scope="formulaire">
-        <include file="@mol/forms/form-configurable.html" $formIdentifier="Page formulaire" $hiddenSource="page-formulaire" data-reveal="maskUp" />
+            <div class="mt-12 max-w-2xl md:mt-16" ty-scope="formulaire">
+                <include file="@mol/forms/form-configurable.html" $formIdentifier="Page formulaire" $hiddenSource="page-formulaire" />
+            </div>
+        </div>
     </div>
 
 </include>

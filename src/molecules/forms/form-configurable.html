@@ -7,7 +7,7 @@
     <div class="mx-auto ">
 
 
-        <div class="bg-base-100 lg:rounded-box lg:p-8 lg:shadow-sm">
+        <div class="configurable-form-panel bg-base-100 lg:rounded-box lg:p-8 lg:shadow-sm">
             <form x-data="web3Forms"
                   class="space-y-5"
                   novalidate
@@ -49,14 +49,15 @@
                 <fieldset class="space-y-5 transition-opacity"
                           x-bind:disabled="loading || success"
                           x-bind:class="{ 'opacity-60': loading || success }">
-                    <div class="grid" ty-list="fields">
-                        <div class="form-control w-full" ty-list-item="textField" ty-wy-ignore="children">
-                            <label class="label mb-2">
+                    <div class="configurable-form-fields grid" ty-list="fields">
+                        <div class="form-control w-full" ty-list-item="textField" ty-wy-ignore="children" x-id="['form-field']">
+                            <label class="label mb-2" x-bind:for="$id('form-field')">
                                 <span class="label-text p-sm">
-                                    <span ty-text="label">Nom complet</span><span ty-if="required" aria-hidden="true"> *</span>
+                                    <span ty-text="label">Nom complet</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
                                 </span>
                             </label>
                             <input class="input input-bordered w-full validator"
+                                   x-bind:id="$id('form-field')"
                                    type="text"
                                    name="nom"
                                    placeholder="Votre nom"
@@ -68,13 +69,14 @@
                             <p class="validator-hint" ty-if="hint" ty-text="hint">Ce champ est obligatoire.</p>
                         </div>
 
-                        <div class="form-control w-full" ty-list-item="emailField" ty-wy-ignore="children">
-                            <label class="label mb-2">
+                        <div class="form-control w-full" ty-list-item="emailField" ty-wy-ignore="children" x-id="['form-field']">
+                            <label class="label mb-2" x-bind:for="$id('form-field')">
                                 <span class="label-text p-sm">
-                                    <span ty-text="label">Adresse e-mail</span><span ty-if="required" aria-hidden="true"> *</span>
+                                    <span ty-text="label">Adresse e-mail</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
                                 </span>
                             </label>
                             <input class="input input-bordered w-full validator"
+                                   x-bind:id="$id('form-field')"
                                    type="email"
                                    name="email"
                                    placeholder="vous@exemple.com"
@@ -86,13 +88,14 @@
                             <p class="validator-hint" ty-if="hint" ty-text="hint">Saisissez une adresse e-mail valide.</p>
                         </div>
 
-                        <div class="form-control w-full" ty-list-item="telField" ty-wy-ignore="children">
-                            <label class="label mb-2">
+                        <div class="form-control w-full" ty-list-item="telField" ty-wy-ignore="children" x-id="['form-field']">
+                            <label class="label mb-2" x-bind:for="$id('form-field')">
                                 <span class="label-text p-sm">
-                                    <span ty-text="label">Téléphone</span><span ty-if="required" aria-hidden="true"> *</span>
+                                    <span ty-text="label">Téléphone</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
                                 </span>
                             </label>
                             <input class="input input-bordered w-full validator"
+                                   x-bind:id="$id('form-field')"
                                    type="tel"
                                    name="telephone"
                                    placeholder="06 12 34 56 78"
@@ -103,13 +106,14 @@
                             <p class="validator-hint" ty-if="hint" ty-text="hint">Indiquez un numéro de téléphone valide.</p>
                         </div>
 
-                        <div class="form-control w-full" ty-list-item="textareaField" ty-wy-ignore="children">
-                            <label class="label mb-2">
+                        <div class="form-control w-full" ty-list-item="textareaField" ty-wy-ignore="children" x-id="['form-field']">
+                            <label class="label mb-2" x-bind:for="$id('form-field')">
                                 <span class="label-text p-sm">
-                                    <span ty-text="label">Message</span><span ty-if="required" aria-hidden="true"> *</span>
+                                    <span ty-text="label">Message</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
                                 </span>
                             </label>
                             <textarea class="textarea textarea-bordered min-h-36 w-full rounded-3xl validator"
+                                      x-bind:id="$id('form-field')"
                                       name="message"
                                       placeholder="Décrivez votre besoin..."
                                       data-required="true"
@@ -120,13 +124,14 @@
                             <p class="validator-hint" ty-if="hint" ty-text="hint">Le message est obligatoire.</p>
                         </div>
 
-                        <div class="form-control w-full" ty-list-item="selectField" ty-wy-ignore="children">
-                            <label class="label mb-2">
+                        <div class="form-control w-full" ty-list-item="selectField" ty-wy-ignore="children" x-id="['form-field']">
+                            <label class="label mb-2" x-bind:for="$id('form-field')">
                                 <span class="label-text p-sm">
-                                    <span ty-text="label">Sujet</span><span ty-if="required" aria-hidden="true"> *</span>
+                                    <span ty-text="label">Sujet</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
                                 </span>
                             </label>
                             <select class="select select-bordered w-full validator"
+                                    x-bind:id="$id('form-field')"
                                     name="sujet"
                                     data-required="true"
                                     required
@@ -154,7 +159,7 @@
                                        ty-checked="defaultValue"
                                        ty-bind:data-required="required" />
                                 <span class="p-sm">
-                                    <span ty-text="label">J'accepte d'être recontacté dans le cadre de ma demande.</span><span ty-if="required" aria-hidden="true"> *</span>
+                                    <span ty-text="label">J'accepte d'être recontacté dans le cadre de ma demande.</span><span class="required-marker" ty-if="required" aria-hidden="true"> *</span>
                                 </span>
                                 <span class="validator-hint col-start-2" ty-if="hint" ty-text="hint">Vous devez accepter pour continuer.</span>
                             </label>
