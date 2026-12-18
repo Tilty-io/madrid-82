@@ -5,7 +5,7 @@
 
 .link-underline {
     background-image: linear-gradient(var(--color-primary), var(--color-primary));
-    background-position: left bottom;
+    background-position: right bottom;
     background-repeat: no-repeat;
     background-size: 0 0.125em;
     text-decoration: none;
@@ -13,6 +13,7 @@
 
 .link-underline:is(:hover, :focus-visible),
 :is(a, button):is(:hover, :focus-visible) .link-underline {
+    background-position: left bottom;
     background-size: 100% 0.125em;
 }
 
