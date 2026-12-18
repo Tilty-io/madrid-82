@@ -1,31 +1,34 @@
 <include file="@layout/common.html" $title="Nos réalisations — Madrid 82" lang="fr">
     <section class="bg-level-3" aria-labelledby="realisations-titre">
         <div class="container-c space-top-section space-bottom-section">
-            <header class="mb-8">
+            <header class="mb-8" ty-scope="titre">
                 <include file="@layout/page-title.html" $heading="Nos réalisations" $headingId="realisations-titre">
                     <template slot="meta">
-                        <p class="caption text-level-6">Madrid et la Sierra · Projets fictifs</p>
+                        <p class="caption text-level-6" ty-text="mention">Madrid et la Sierra · Projets fictifs</p>
+                    </template>
+                    <template slot="title">
+                        <h1 id="realisations-titre" class="headline text-balance" ty-text="intitule">Nos réalisations</h1>
                     </template>
                     <template slot="details">
-                        <p class="p-lg mx-auto max-w-prose text-level-6">Dans chaque projet, un choix de plan, de matière ou d’implantation change la façon dont on pourrait utiliser le lieu.</p>
+                        <p class="p-lg mx-auto max-w-prose text-level-6" ty-text="introduction">Dans chaque projet, un choix de plan, de matière ou d’implantation change la façon dont on pourrait utiliser le lieu.</p>
                     </template>
                 </include>
             </header>
 
-            <ul role="list" class="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <include file="@mol/card/project-tile.html" $href="./demo-tour-umbral.html"
+            <ul role="list" class="grid grid-cols-1 gap-6 md:grid-cols-2" ty-selection="projets">
+                <include file="@mol/card/project-tile.html" ty-selection-item $href="./demo-tour-umbral.html"
                          $image="tour-umbral-exterieur" $imageAlt="Une tour de pierre et de verre ouverte sur son parvis"
                          $name="La Tour Umbral" $place="Castellana, Madrid"
                          $description="Une tour de pierre et de verre, avec un hall ouvert sur le parvis et un jardin dans les étages." />
-                <include file="@mol/card/project-tile.html" $href="./demo-halle-des-savoirs.html"
+                <include file="@mol/card/project-tile.html" ty-ignore $href="./demo-halle-des-savoirs.html"
                          $image="halle-des-savoirs-exterieur" $imageAlt="Trois pignons en brique et une grande porte ouverte"
                          $name="La Halle des Savoirs" $place="Usera, Madrid"
                          $description="Un ancien atelier devient un lieu de travail et d’apprentissage ouvert sur le quartier de Usera." />
-                <include file="@mol/card/project-tile.html" $href="./demo-maisons-du-patio.html"
+                <include file="@mol/card/project-tile.html" ty-ignore $href="./demo-maisons-du-patio.html"
                          $image="maisons-du-patio-cour" $imageAlt="Une cour plantée entourée de logements et de paliers"
                          $name="Les Maisons du Patio" $place="Carabanchel, Madrid"
                          $description="Huit logements et une cour plantée sur une parcelle étroite de Carabanchel." />
-                <include file="@mol/card/project-tile.html" $href="./demo-pavillon-des-pins.html"
+                <include file="@mol/card/project-tile.html" ty-ignore $href="./demo-pavillon-des-pins.html"
                          $image="pavillon-des-pins-sentier" $imageAlt="Un petit pavillon de bois vu depuis un sentier entre les pins"
                          $name="Le Pavillon des Pins" $place="Cercedilla, Communauté de Madrid"
                          $description="Un abri en bois pour les marcheurs et les classes qui découvrent la forêt à Cercedilla." />

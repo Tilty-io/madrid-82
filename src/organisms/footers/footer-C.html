@@ -37,35 +37,29 @@
                ty-src="globals.nav.logo.image != null && has(globals.nav.logo.image.meta.uid) && globals.nav.logo.image.meta.uid != '' ? globals.nav.logo.image.resize(480, 120) : './images/madrid-82/logo.svg'"
                class="h-8 w-auto brightness-0 invert" />
         </a>
-        <p class="p-sm max-w-xs text-neutral-0/80" ty-if="globals.footer.header.description" ty-text="globals.footer.header.description">
-          Un projet de départ pour les sites vitrines et institutionnels.
-        </p>
       </div>
 
       <div class="contents" ty-list="globals.footer.columns">
         <nav class="flex flex-col items-start gap-2" ty-list-item="colonne">
           <h6 class="footer-title" ty-text="title">Découvrir</h6>
           <div class="contents" ty-list="items">
-            <a class="link-underline" href="/" ty-list-item="link" ty-href="url" ty-text="label">Accueil</a>
-            <a class="link-underline" href="/page-doc.html" ty-list-item="ignore">Documentation</a>
+            <a class="link-underline" href="./" ty-list-item="lien" ty-href="url" ty-text="label">Accueil</a>
+            <a class="link-underline" href="./page-doc.html" ty-ignore>Documentation</a>
           </div>
         </nav>
-        <nav class="flex flex-col items-start gap-2" ty-list-item="contact">
-          <h6 class="footer-title" ty-text="title">Contact</h6>
-          <div class="contents" ty-list="items">
-            <a class="link-underline" href="/page-formulaire.html" ty-list-item="mail" ty-href="url" ty-text="label">Écrivez-nous</a>
-            <a class="link-underline" ty-list-item="phone" ty-href="url" ty-text="label"></a>
-            <a class="link-underline" ty-list-item="localisation" ty-href="url" ty-text="label"></a>
-          </div>
+        <nav class="flex flex-col items-start gap-2" ty-ignore>
+          <h6 class="footer-title">Contact</h6>
+          <a class="link-underline" href="./page-formulaire.html">Écrivez-nous</a>
         </nav>
       </div>
 
       <nav>
-        <h6 class="footer-title">Légal</h6>
+        <h6 class="footer-title" ty-text="globals.translations.footer.legal">Légal</h6>
         <div class="contents" ty-list="globals.footer.bottomLinks">
-          <a class="link-underline" href="/page-conditions.html" ty-list-item="link" ty-href="url" ty-text="label">Mentions légales et conditions</a>
+          <a class="link-underline" href="./page-conditions.html" ty-list-item="lien" ty-href="url" ty-text="label">Mentions légales et conditions</a>
         </div>
-        <button class="link-underline cursor-pointer" type="button" data-cc="show-consentModal">Cookies</button>
+        <button class="link-underline cursor-pointer" type="button" data-cc="show-consentModal"
+                ty-text="globals.translations.footer.cookies">Cookies</button>
       </nav>
 
     </div>
@@ -75,6 +69,7 @@
   <div class="border-t border-neutral-0/15">
     <div class="container mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <p class="caption text-neutral-0/80">© Madrid 82</p>
+      <include file="@mol/nav/language-switch.html" />
       <div class="footer-social-links flex items-center gap-4">
         <div class="contents" ty-scope="globals.nav.footer">
           <a class="hover-icon text-neutral-0/80" aria-label="Instagram"

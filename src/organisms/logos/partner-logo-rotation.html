@@ -1,25 +1,31 @@
-<section class="bg-level-3" aria-labelledby="accueil-partenaires" x-data="logoRotation">
+<section class="bg-level-3" aria-labelledby="accueil-partenaires" ty-scope="partenaires" x-data="logoRotation">
     <div class="container-c space-y-8 py-16 md:py-24">
-        <h2 id="accueil-partenaires" class="h2" data-reveal="maskUp">Ils nous ont fait confiance</h2>
+        <h2 id="accueil-partenaires" class="h2" data-reveal="maskUp" ty-text="titre">Ils nous ont fait confiance</h2>
         <div class="partner-logos relative overflow-hidden text-level-9" x-ref="viewport"
              role="group" aria-labelledby="accueil-partenaires" x-bind:tabindex="columns ? 0 : null">
-            <ul class="partner-logo-grid" x-ref="source" role="list">
-                <li><span class="h4 font-extrabold tracking-tight">Vallon.</span></li>
-                <li><span class="h5 uppercase tracking-widest">
+            <ul class="partner-logo-grid" x-ref="source" role="list" ty-list="logos">
+                <li ty-list-item="logo">
+                    <img class="h-10 w-auto max-w-full object-contain [&:not([src])]:hidden"
+                         ty-if="visuel != null && has(visuel.meta.uid) && visuel.meta.uid != ''"
+                         ty-src="visuel.resize(300, 120)" ty-alt="nom" />
+                    <span class="h4 font-extrabold tracking-tight"
+                          ty-if="visuel == null || !has(visuel.meta.uid) || visuel.meta.uid == ''" ty-text="nom">Vallon.</span>
+                </li>
+                <li ty-ignore><span class="h5 uppercase tracking-widest">
                     <include file="@comp/icon.html" $icon="lucide/layers.svg" $size="27" /> Alvéa
                 </span></li>
-                <li><span class="h4 partner-logo-serif">Casa Olmo</span></li>
-                <li><span class="h4 font-extrabold uppercase">P/LAN</span></li>
-                <li><span class="h5 flex-col uppercase tracking-widest">
+                <li ty-ignore><span class="h4 partner-logo-serif">Casa Olmo</span></li>
+                <li ty-ignore><span class="h4 font-extrabold uppercase">P/LAN</span></li>
+                <li ty-ignore><span class="h5 flex-col uppercase tracking-widest">
                     <include file="@comp/icon.html" $icon="lucide/waves.svg" $size="28" /> Rivage
                 </span></li>
-                <li><span class="h4 font-extralight tracking-wider">Lanterne</span></li>
-                <li><span class="h5 flex-col font-extrabold">
+                <li ty-ignore><span class="h4 font-extralight tracking-wider">Lanterne</span></li>
+                <li ty-ignore><span class="h5 flex-col font-extrabold">
                     <include file="@comp/icon.html" $icon="lucide/shapes.svg" $size="28" /> Nido
                 </span></li>
-                <li><span class="h4 partner-logo-serif">Meridiana</span></li>
-                <li><span class="h5 font-extrabold uppercase tracking-tight">Terrain 04</span></li>
-                <li><span class="h5 uppercase tracking-widest">
+                <li ty-ignore><span class="h4 partner-logo-serif">Meridiana</span></li>
+                <li ty-ignore><span class="h5 font-extrabold uppercase tracking-tight">Terrain 04</span></li>
+                <li ty-ignore><span class="h5 uppercase tracking-widest">
                     <include file="@comp/icon.html" $icon="lucide/sparkle.svg" $size="24" /> Alisio
                 </span></li>
             </ul>

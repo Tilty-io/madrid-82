@@ -1,24 +1,61 @@
-<include file="@layout/common.html" $title="Exposition - Article" lang="fr">
+<include file="@layout/common.html" $title="Article — Madrid 82" lang="fr">
+    <article aria-labelledby="article-titre">
+        <header class="bg-level-3" ty-scope="titre">
+            <div class="container-c space-top-section space-y-8 pb-10">
+                <include file="@layout/page-title.html" $heading="Notre philosophie" $headingId="article-titre">
+                    <template slot="meta">
+                        <p class="caption text-level-6" ty-if="mention != null && mention != ''" ty-text="mention"></p>
+                    </template>
+                    <template slot="title">
+                        <h1 id="article-titre" class="headline text-balance" ty-text="intitule">Notre philosophie</h1>
+                    </template>
+                    <template slot="details">
+                        <p class="p-lg mx-auto max-w-prose text-level-6" ty-if="introduction != null && introduction != ''" ty-text="introduction"></p>
+                        <a class="label inline-flex items-center gap-2 rounded-field" href="./page-equipe.html"
+                           ty-scope="bouton" ty-if="lien != null && lien.href != ''" ty-href="lien">
+                            <span class="link-underline" ty-text="libelle">Le studio Madrid 82</span>
+                        </a>
+                    </template>
+                </include>
+                <img src="/images/madrid-82/halle-des-savoirs-brique.webp" alt="Banc en briques de réemploi à la Halle des Savoirs"
+                     ty-if="image != null && has(image.meta.uid) && image.meta.uid != ''"
+                     ty-src="image.resize(1600, 1600)" ty-alt="image.description" ty-width="image.width" ty-height="image.height"
+                     width="1536" height="1024" class="w-full rounded-lg" data-reveal="maskUp" data-reveal-delay="0.14" />
+            </div>
+        </header>
 
-<article>
+        <nav class="container-a pt-10" aria-label="Sommaire / Contents" ty-if="titre.sommaire == true" ty-wy-ignore>
+            <ul class="grid gap-x-6 gap-y-2 rounded-box bg-level-3 p-5 sm:grid-cols-2 md:p-7"
+                role="list" ty-list="blocs" ty-void="equipe,cookies">
+                <li ty-list-item="texte" ty-if="ancre != null && ancre != ''">
+                    <a class="link-underline p-sm" href="#article-contenu" ty-href="'#' + ancre" ty-text="titre">Regarder avant de dessiner</a>
+                </li>
+            </ul>
+        </nav>
 
-    <!-- Hero + titre -->
-    <include file="@org/heroes/hero-article.html" />
-    <div class="container-a" >
-        <div class="rich-text py-5 sm:py-10 md:py-15 max-w-a" ty-html="description" data-reveal="maskUp">
-            <p>Lorem ipsum dolor sit amet. Et sunt iusto non iusto molestiae qui itaque ratione
-                quo deleniti dolor aut iusto sapiente non voluptatem voluptatem et error maxime?
-                Qui voluptatem consectetur ut illum ipsam ea ullam corporis.
-                Est magnam error non iusto laboriosam est libero officia?</p>
+        <div class="space-y-section space-y-10" ty-list="blocs">
+            <section class="container-a space-y-3 scroll-mt-24" id="article-contenu" ty-list-item="texte" ty-id="ancre"
+                     data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
+                <h2 class="h3" ty-text="titre">Regarder avant de dessiner</h2>
+                <div class="rich-text" ty-html="texte">
+                    <p>Nous regardons où l’on s’arrête, quels raccourcis se dessinent et à quels moments le lieu est désert ou animé.</p>
+                </div>
+                <a class="link inline-block" ty-scope="bouton" ty-if="lien != null && lien.href != ''" ty-href="lien" ty-text="libelle"></a>
+            </section>
+            <section class="bg-level-3" ty-list-item="equipe">
+                <div class="container-c py-14 md:py-20">
+                    <ul role="list" class="grid gap-5 md:grid-cols-2 md:gap-6 xl:grid-cols-3" ty-list="membres">
+                        <include file="@mol/card/team-portrait.html" ty-list-item="membre"
+                                 $photo="ines-valcarcel" $name="Inés Valcárcel" $role="Architecte associée et directrice d’atelier"
+                                 $department="Direction et réhabilitation" $playlist="Portishead · Radiohead" />
+                    </ul>
+                </div>
+            </section>
+            <div class="container-a" ty-list-item="cookies">
+                <button type="button" class="btn btn-outline" data-cc="show-consentModal"
+                        ty-text="libelle">Gérer mes préférences de cookies</button>
+            </div>
         </div>
-
-
-    </div>
-    <!--- Contenu éditorial -->
-    <include file="@layout/items-article.html"/>
-
-</article>
-
+    </article>
 </include>
-
 

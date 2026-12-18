@@ -1,8 +1,10 @@
 <include file="@layout/common.html" $title="Madrid 82 — Studio d’architecture" lang="fr">
     <section class="relative isolate flex min-h-[min(44rem,80svh)] items-center overflow-hidden bg-dark text-neutral-0"
-             aria-labelledby="accueil-titre">
+             aria-labelledby="accueil-titre" ty-scope="hero">
         <video class="pointer-events-none absolute inset-0 h-full w-full object-cover"
                src="/videos/madrid-82-architecture.mp4#t=0,4.5" poster="/images/madrid-82/hero-architecture.webp"
+               ty-src="video != null && video.href != '' ? video.href : './videos/madrid-82-architecture.mp4#t=0,4.5'"
+               ty-bind:poster="image != null && has(image.meta.uid) && image.meta.uid != '' ? image.resize(1920, 1080) : './images/madrid-82/hero-architecture.webp'"
                muted playsinline preload="none" aria-hidden="true" x-data="backgroundVideo"
                x-on:pageshow.window="if ($event.persisted) init()"
                x-on:timeupdate="if ($el.currentTime >= 4.5) $el.pause()">
@@ -12,42 +14,44 @@
 
         <div class="container-c space-y-section relative w-full ps-16 lg:ps-20">
             <header class="max-w-prose space-y-6 lg:max-w-[min(44rem,55vw)]" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
-                <h1 id="accueil-titre" class="h1">Transformer des lieux pour ceux qui les habitent</h1>
-                <p class="p-lg max-w-prose">Madrid 82 est un studio d’architecture fictif basé à Madrid. Nous réhabilitons des bâtiments. Et surtout, nous n’existons pas.</p>
-                <a class="btn btn-primary" href="/page-realisations.html">Découvrir nos réalisations</a>
+                <h1 id="accueil-titre" class="h1" ty-text="titre">Transformer des lieux pour ceux qui les habitent</h1>
+                <p class="p-lg max-w-prose" ty-text="texte">Madrid 82 est un studio d’architecture fictif basé à Madrid. Nous réhabilitons des bâtiments. Et surtout, nous n’existons pas.</p>
+                <a class="btn btn-primary" href="./page-realisations.html" ty-scope="bouton" ty-href="lien" ty-text="libelle">Découvrir nos réalisations</a>
             </header>
         </div>
     </section>
 
-    <section class="bg-level-0" aria-labelledby="accueil-projets">
+    <section class="bg-level-0" aria-labelledby="accueil-projets" ty-scope="projets">
         <div class="container-b space-y-section">
-            <h2 id="accueil-projets" class="h2 mb-8 scroll-mt-24 lg:mb-14">Derniers projets</h2>
-            <ul role="list" class="divide-y divide-level-4/60 border-y border-level-4/60">
-                <include file="@mol/card/project-row.html" $href="./demo-tour-umbral.html"
+            <h2 id="accueil-projets" class="h2 mb-8 scroll-mt-24 lg:mb-14" ty-text="titre">Derniers projets</h2>
+            <ul role="list" class="divide-y divide-level-4/60 border-y border-level-4/60" ty-selection="selection">
+                <include file="@mol/card/project-row.html" ty-selection-item $href="./demo-tour-umbral.html"
                          $image="tour-umbral-exterieur" $name="La Tour Umbral" $date="2026-03" $dateLabel="mars 2026"
                          $description="Une tour de bureaux et un parvis planté sur la Castellana." />
-                <include file="@mol/card/project-row.html" $href="./demo-pavillon-des-pins.html"
+                <include file="@mol/card/project-row.html" ty-ignore $href="./demo-pavillon-des-pins.html"
                          $image="pavillon-des-pins-sentier" $name="Le Pavillon des Pins" $date="2026-02" $dateLabel="février 2026"
                          $description="Un abri pour les marcheurs et les classes en forêt à Cercedilla." />
-                <include file="@mol/card/project-row.html" $href="./demo-halle-des-savoirs.html"
+                <include file="@mol/card/project-row.html" ty-ignore $href="./demo-halle-des-savoirs.html"
                          $image="halle-des-savoirs-exterieur" $name="La Halle des Savoirs" $date="2025-11" $dateLabel="novembre 2025"
                          $description="Réhabilitation d’un atelier en équipement de quartier à Usera." />
-                <include file="@mol/card/project-row.html" $href="./demo-maisons-du-patio.html"
+                <include file="@mol/card/project-row.html" ty-ignore $href="./demo-maisons-du-patio.html"
                          $image="maisons-du-patio-cour" $name="Les Maisons du Patio" $date="2024-06" $dateLabel="juin 2024"
                          $description="Huit logements autour d’une cour à Carabanchel." />
             </ul>
         </div>
     </section>
 
-    <section class="container-c space-bottom-section grid items-center gap-8 lg:grid-cols-2 lg:gap-14" aria-labelledby="accueil-demarche">
+    <section class="container-c space-bottom-section grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
+             aria-labelledby="accueil-demarche" ty-scope="demarche">
         <img src="/images/madrid-82/halle-des-savoirs-interieur.webp" alt="Grandes tables sous la charpente conservée de la Halle des Savoirs"
+             ty-src="image.resize(1200, 1200)" ty-alt="image.description"
              width="1536" height="1024" loading="lazy" decoding="async" class="w-full rounded-lg" data-reveal="maskUp" />
         <div class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
-            <h2 id="accueil-demarche" class="h2">Une attention à ce qui est déjà là</h2>
-            <p class="p max-w-prose text-level-6">Une charpente qui peut servir encore, un terrain qui draine naturellement l’eau ou un arbre qui donne de l’ombre orientent nos décisions dès les premières esquisses.</p>
+            <h2 id="accueil-demarche" class="h2" ty-text="titre">Une attention à ce qui est déjà là</h2>
+            <p class="p max-w-prose text-level-6" ty-text="texte">Une charpente qui peut servir encore, un terrain qui draine naturellement l’eau ou un arbre qui donne de l’ombre orientent nos décisions dès les premières esquisses.</p>
             <div class="flex flex-wrap gap-3">
-                <a class="btn btn-outline" href="/page-philosophie.html">Notre vision</a>
-                <a class="btn btn-outline" href="/page-equipe.html">Rencontrer l’équipe</a>
+                <a class="btn btn-outline" href="./page-philosophie.html" ty-scope="boutonVision" ty-href="lien" ty-text="libelle">Notre vision</a>
+                <a class="btn btn-outline" href="./page-equipe.html" ty-scope="boutonEquipe" ty-href="lien" ty-text="libelle">Rencontrer l’équipe</a>
             </div>
         </div>
     </section>

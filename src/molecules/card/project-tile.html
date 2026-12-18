@@ -3,24 +3,28 @@
   Variables : $href, $image (nom du WebP), $imageAlt, $name, $place, $description.
 -->
 <li>
-    <a class="madrid-project-tile text-neutral-0" href="{{$href}}" aria-labelledby="titre-{{$image}}"
-       aria-describedby="lieu-{{$image}} detail-{{$image}}" x-data="magnetic({ strength: 1, maxDistance: Infinity })"
+    <a class="madrid-project-tile text-neutral-0" href="{{$href}}" ty-href="this" aria-labelledby="titre-{{$image}}"
+       ty-bind:aria-labelledby="'titre-projet-' + string(index)" aria-describedby="lieu-{{$image}} detail-{{$image}}"
+       ty-bind:aria-describedby="'lieu-projet-' + string(index) + ' detail-projet-' + string(index)"
+       x-data="magnetic({ strength: 1, maxDistance: Infinity })"
        x-on:pointerenter="attract($event)"
        x-on:pointermove="attract($event)" x-on:pointerleave="release()" x-on:pointercancel="release()"
        x-bind:class="{ 'magnetic--active': isActive }">
         <img class="madrid-project-tile-image" src="/images/madrid-82/{{$image}}.webp" alt="{{$imageAlt}}"
+             ty-src="imagePrincipale.resize(1200, 1000)" ty-alt="imagePrincipale.description"
              loading="lazy" decoding="async" />
         <div class="flex items-start justify-between gap-5">
-            <span id="lieu-{{$image}}" class="caption rounded-full bg-neutral-900/80 px-3 py-1">{{$place}}</span>
+            <span id="lieu-{{$image}}" ty-id="'lieu-projet-' + string(index)"
+                  class="caption rounded-full bg-neutral-900/80 px-3 py-1" ty-text="titre.lieu">{{$place}}</span>
             <span class="badge badge-primary pointer-events-none grid size-11 shrink-0 place-items-center rounded-full p-0"
                   data-theme="light" aria-hidden="true">
                 <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="20" />
             </span>
         </div>
         <div>
-            <h2 id="titre-{{$image}}" class="h3">{{$name}}</h2>
+            <h2 id="titre-{{$image}}" ty-id="'titre-projet-' + string(index)" class="h3" ty-text="meta.name">{{$name}}</h2>
             <div class="madrid-project-tile-detail">
-                <p id="detail-{{$image}}" class="p-sm max-w-sm">{{$description}}</p>
+                <p id="detail-{{$image}}" ty-id="'detail-projet-' + string(index)" class="p-sm max-w-sm" ty-text="meta.seo.description">{{$description}}</p>
             </div>
         </div>
         <span class="madrid-project-tile-cursor badge badge-primary pointer-events-none size-20 place-items-center rounded-full p-0"

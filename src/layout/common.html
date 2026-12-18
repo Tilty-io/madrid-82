@@ -32,9 +32,9 @@
   <div class="footer-reveal mt-auto" x-data="footerReveal" x-on:focusin="revealFocusedLink()">
     <include file="@org/footers/footer-C.html" x-ref="panel">
       <template slot="call-to-action">
-        <div class="flex-1 space-y-2 text-center md:text-left">
-          <h2 class="h4">Parlons de votre projet</h2>
-          <p class="p-sm max-w-md text-neutral-0/80">Un site à votre image, un CMS sur mesure.</p>
+        <div class="flex-1 space-y-2 text-center md:text-left" ty-scope="globals.nav.footer.bandeau">
+          <h2 class="h4" ty-text="titre">Parlons de votre projet</h2>
+          <p class="p-sm max-w-md text-neutral-0/80" ty-text="texte">Un site à votre image, un CMS sur mesure.</p>
         </div>
         <div class="magnetic-cta" x-data="magnetic({ strength: 0.28, maxDistance: 11 })"
              x-bind:class="{ 'magnetic--active': isActive }"
