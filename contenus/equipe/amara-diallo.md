@@ -1,6 +1,6 @@
 # Amara Diallo
 
-Paysagiste du studio fictif Madrid 82
+Ingénieure paysagiste du studio fictif Madrid 82
 
 ![Portrait d’Amara Diallo à l’atelier](../../public/images/madrid-82/amara-diallo.webp)
 

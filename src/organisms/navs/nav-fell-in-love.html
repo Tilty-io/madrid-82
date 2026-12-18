@@ -21,7 +21,7 @@
           <include file="@org/navs/megamenu/mega-menu-desktop.html"
                    class="lg:flex" $panelPlacement="right-0"
                    $itemClass="flex items-center gap-1 bg-transparent p-sm font-medium hover:bg-transparent hover:underline"
-                   $navLinkHref="/page-doc.html" $navLinkLabel="Documentation" />
+                   $navLinkHref="/page-realisations.html" $navLinkLabel="Nos réalisations" />
           <a href="/page-formulaire.html" ty-if="cta.link" ty-href="cta.link" ty-text="cta.label"
              class="hidden rounded-field px-3 py-2 p-sm font-medium hover:underline lg:inline-block">Contact</a>
           <button type="button" class="burger-button burger-button-arrow-right"
@@ -47,13 +47,19 @@
       </div>
 
       <include file="@org/navs/megamenu/mega-menu-mobile.html"
-               $menuVisibility="" $navLinkHref="/page-doc.html" $navLinkLabel="Documentation"
+               $menuVisibility="" $mainLabelClass="h1" $previewDropdownClass="hidden"
+               $navLinkHref="/" $navLinkLabel="Accueil"
                x-transition:enter="transition-[clip-path] duration-700 ease-in-out motion-reduce:transition-none"
                x-transition:enter-start="[clip-path:inset(0_0_0_100%)]"
                x-transition:enter-end="[clip-path:inset(0_0_0_0%)]">
+        <template slot="preview-links">
+          <li ty-ignore><a href="/page-realisations.html" class="h1 block px-4 py-4 hover:underline" x-on:click="closeMobileMenu()">Nos réalisations</a></li>
+          <li ty-ignore><a href="/page-equipe.html" class="h1 block px-4 py-4 hover:underline" x-on:click="closeMobileMenu()">L’équipe</a></li>
+          <li ty-ignore><a href="/page-philosophie.html" class="h1 block px-4 py-4 hover:underline" x-on:click="closeMobileMenu()">Notre philosophie</a></li>
+        </template>
         <template slot="actions">
           <a href="/page-formulaire.html" ty-if="cta.link" ty-href="cta.link" ty-text="cta.label"
-             class="btn btn-primary mt-6" x-on:click="closeMobileMenu()">Contact</a>
+             class="h1 mt-2 block px-4 py-4 hover:underline" x-on:click="closeMobileMenu()">Contact</a>
         </template>
       </include>
     </dialog>

@@ -1,6 +1,6 @@
 # Inés Valcárcel
 
-Architecte associée du studio fictif Madrid 82
+Architecte associée et directrice d’atelier du studio fictif Madrid 82
 
 ![Portrait d’Inés Valcárcel à l’atelier](../../public/images/madrid-82/ines-valcarcel.webp)
 

@@ -1,6 +1,6 @@
 # Hugo Benítez
 
-Maquettiste du studio fictif Madrid 82
+Maquettiste et prototypiste du studio fictif Madrid 82
 
 ![Portrait de Hugo Benítez à l’atelier](../../public/images/madrid-82/hugo-benitez.webp)
 

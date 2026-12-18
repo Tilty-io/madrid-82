@@ -1,6 +1,6 @@
 # Alex Ríos
 
-Photographe et spécialiste de la visualisation au studio fictif Madrid 82
+Photographe d’architecture au studio fictif Madrid 82
 
 ![Portrait d’Alex Ríos à l’atelier](../../public/images/madrid-82/alex-rios.webp)
 

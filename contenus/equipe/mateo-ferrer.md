@@ -1,6 +1,6 @@
 # Mateo Ferrer
 
-Architecte associé du studio fictif Madrid 82
+Architecte associé et maître d’œuvre d’exécution du studio fictif Madrid 82
 
 ![Portrait de Mateo Ferrer à l’atelier](../../public/images/madrid-82/mateo-ferrer.webp)
 

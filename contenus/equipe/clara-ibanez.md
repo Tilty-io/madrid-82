@@ -1,6 +1,6 @@
 # Clara Ibáñez
 
-Architecte du studio fictif Madrid 82
+Architecte chargée de concours du studio fictif Madrid 82
 
 ![Portrait de Clara Ibáñez à l’atelier](../../public/images/madrid-82/clara-ibanez.webp)
 

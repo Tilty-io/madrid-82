@@ -1,6 +1,6 @@
 # Julia Costas
 
-Responsable matériaux du studio fictif Madrid 82
+Chargée d’études matériaux du studio fictif Madrid 82
 
 ![Portrait de Julia Costas à l’atelier](../../public/images/madrid-82/julia-costas.webp)
 
