@@ -1,0 +1,11 @@
+<!---
+  project-link.html — Accès à une réalisation depuis une liste ou une fiche.
+  Variables : $href, $image (nom du WebP), $name.
+-->
+<li>
+    <a href="{{$href}}" class="group block rounded-field">
+        <img src="/images/madrid-82/{{$image}}.webp" alt="" width="1536" height="1024" loading="lazy"
+             decoding="async" class="aspect-3/2 w-full rounded-field object-cover" />
+        <h3 class="h5 mt-3 group-hover:underline">{{$name}}</h3>
+    </a>
+</li>

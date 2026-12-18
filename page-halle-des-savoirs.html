@@ -1,0 +1,35 @@
+<include file="@layout/project.html" $project="La Halle des Savoirs" $place="Usera, Madrid"
+         $year="2025" $leadName="Inés Valcárcel" $leadPhoto="ines-valcarcel"
+         $hero="halle-des-savoirs-exterieur" $heroAlt="Les trois pignons en brique et la grande porte ouverte de l’ancien atelier"
+         $program="Ateliers de quartier, salles de travail, nef polyvalente et cour."
+         $client="Maison de quartier de Usera (fictive)" $team="Inés Valcárcel, Julien Mercier, Julia Costas"
+         $mission="Diagnostic de l’existant, conception et suivi du réemploi." $area="1 420 m²" $status="Scénario de livraison, 2025">
+    <template slot="story">
+        <section class="space-y-3">
+            <h2 class="h3">Une halle où l’on peut entrer depuis la rue</h2>
+            <p>Dans cet ancien atelier de serrurerie, les travées d’acier et la lumière de la verrière permettaient d’installer de nouveaux usages sous un même toit. Nous avons conservé la structure et placé les salles fermées le long des murs. Au centre, la nef reste libre pour les grandes tables, les expositions et les rencontres.</p>
+            <p>Depuis la rue, une ancienne porte de livraison donne accès à la halle. On la traverse pour rejoindre une cour où les ateliers peuvent se prolonger dehors. Les briques récupérées lors des percements ont servi à réparer les murs et à dessiner les bancs de la cour.</p>
+        </section>
+        <section class="space-y-3">
+            <h2 class="h3">Travailler sous la verrière</h2>
+            <p>Les grandes tables gardent la lumière de la nef et peuvent être déplacées au fil des activités. Les pièces fermées se prêtent aux réunions et aux travaux qui demandent du calme. Leurs cloisons vitrées laissent voir la halle depuis les salles et aident à se repérer.</p>
+        </section>
+        <section class="space-y-3">
+            <h2 class="h3">Garder la trace de l’atelier</h2>
+            <p>Le relevé des fermes métalliques a permis de distinguer les appuis à reprendre de ceux qui pouvaient rester en place. Les matériaux rapportés restent lisibles : des menuiseries fines devant la maçonnerie, des joints repris autour des anciens percements et un banc dont les briques avaient déjà servi dans le bâtiment.</p>
+        </section>
+    </template>
+    <template slot="photos">
+        <include file="@mol/card/project-photo.html" $image="halle-des-savoirs-seuil" $caption="L’ancienne porte de livraison au seuil de la nef." />
+        <include file="@mol/card/project-photo.html" $image="halle-des-savoirs-interieur" $caption="Les grandes tables sous les fermes métalliques." />
+        <include file="@mol/card/project-photo.html" $image="halle-des-savoirs-verriere" $caption="La verrière au-dessus de la structure conservée." />
+        <include file="@mol/card/project-photo.html" $image="halle-des-savoirs-atelier" $caption="Une salle de travail qui garde la nef en vue." />
+        <include file="@mol/card/project-photo.html" $image="halle-des-savoirs-cour" $caption="La cour dans le prolongement de la halle." />
+        <include file="@mol/card/project-photo.html" $image="halle-des-savoirs-brique" $caption="Le banc en briques de réemploi au pied d’une fenêtre." />
+    </template>
+    <template slot="related">
+        <include file="@mol/card/project-link.html" $href="/page-tour-umbral.html" $image="tour-umbral-exterieur" $name="La Tour Umbral" />
+        <include file="@mol/card/project-link.html" $href="/page-maisons-du-patio.html" $image="maisons-du-patio-cour" $name="Les Maisons du Patio" />
+        <include file="@mol/card/project-link.html" $href="/page-pavillon-des-pins.html" $image="pavillon-des-pins-sentier" $name="Le Pavillon des Pins" />
+    </template>
+</include>

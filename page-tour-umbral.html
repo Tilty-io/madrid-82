@@ -1,34 +1,36 @@
-<include file="@layout/common.html" $title="La Tour Umbral — Madrid 82" lang="fr">
-    <article aria-labelledby="projet-titre">
-        <header class="bg-level-3">
-            <div class="container-c space-top-section space-y-8 pb-10">
-                <div class="space-y-4">
-                    <a class="link p-sm" href="/page-realisations.html">Nos réalisations</a>
-                    <h1 id="projet-titre" class="headline">La Tour Umbral</h1>
-                    <p class="p text-level-6">Projet fictif · Castellana, Madrid · Bureaux · Étude de conception, 2026</p>
-                </div>
-                <img src="/images/madrid-82/tour-umbral-exterieur.webp" alt="La tour de pierre et de verre cadrée depuis le parvis"
-                     width="1672" height="941" class="w-full rounded-lg object-cover" />
-            </div>
-        </header>
-
-        <section class="container-a space-y-section space-y-5">
-            <h2 class="h2">Une tour qui commence sur la place</h2>
+<include file="@layout/project.html" $project="La Tour Umbral" $place="Castellana, Madrid"
+         $year="2026" $leadName="Leïla Haddad" $leadPhoto="leila-haddad"
+         $hero="tour-umbral-exterieur" $heroAlt="La tour de pierre et de verre cadrée depuis le parvis planté" $width="1672" $height="941"
+         $program="Bureaux, hall ouvert sur le parvis et jardin commun en hauteur."
+         $client="Société Umbral (fictive)" $team="Leïla Haddad, Noa Serrano, Mateo Ferrer"
+         $mission="Étude de conception, espaces publics et coordination de la façade." $area="24 800 m² (estimation)" $status="Étude de conception, 2026">
+    <template slot="story">
+        <section class="space-y-3">
+            <h2 class="h3">Une tour qui commence sur la place</h2>
             <p>Au pied de la tour, le hall prolonge le parvis. Le sol de pierre se poursuit derrière le vitrage et les grands piliers dégagent la vue à hauteur de rue. Les visiteurs peuvent rejoindre l’accueil directement depuis la place, à l’ombre des arbres.</p>
-            <p>Plus haut, un jardin prend la place d’une travée de bureaux sur toute la largeur de la façade. Il sert de lieu de pause à plusieurs étages de travail. Depuis le parvis, son creux interrompt la trame verticale des piliers clairs et donne un repère dans la hauteur du bâtiment.</p>
+            <p>On peut longer la façade pour traverser le parvis ou s’arrêter à proximité des entrées. Les plantations sont disposées en retrait de ce passage pour que les cheminements restent lisibles depuis les différents côtés de la place.</p>
         </section>
-
-        <div class="container-c space-bottom-section grid items-start gap-8 md:grid-cols-2">
-            <figure class="space-y-3">
-                <img src="/images/madrid-82/tour-umbral-facade.webp" alt="" width="1122" height="1402"
-                     loading="lazy" decoding="async" class="w-full rounded-lg object-cover" />
-                <figcaption class="p-sm text-level-6">Le jardin en retrait entre les piliers clairs et la façade vitrée.</figcaption>
-            </figure>
-            <figure class="space-y-3 md:mt-16">
-                <img src="/images/madrid-82/tour-umbral-hall.webp" alt="" width="1536" height="1024"
-                     loading="lazy" decoding="async" class="w-full rounded-lg object-cover" />
-                <figcaption class="p-sm text-level-6">Le hall vitré de plain-pied avec le parvis.</figcaption>
-            </figure>
-        </div>
-    </article>
+        <section class="space-y-3">
+            <h2 class="h3">Un jardin à hauteur de bureaux</h2>
+            <p>Plus haut, un jardin prend la place d’une travée de bureaux sur toute la largeur de la façade. Il sert de lieu de pause à plusieurs étages de travail. Depuis le parvis, son creux interrompt la trame verticale des piliers clairs et donne un repère dans la hauteur du bâtiment.</p>
+            <p>La façade se retire sous la portée supérieure. Cette profondeur laisse une partie de la terrasse à l’abri du soleil direct et fait de la place pour les plantations. Un passage libre longe le jardin pour que l’on puisse le traverser même lorsque les assises sont occupées.</p>
+        </section>
+        <section class="space-y-3">
+            <h2 class="h3">La profondeur des piliers</h2>
+            <p>La façade alterne des pièces verticales en pierre et des bandes vitrées. Le vitrage est légèrement en retrait des piliers. Leur ombre change de largeur pendant la journée et rend visible l’épaisseur de la façade, depuis la rue comme depuis les bureaux.</p>
+        </section>
+    </template>
+    <template slot="photos">
+        <include file="@mol/card/project-photo.html" $image="tour-umbral-parvis" $caption="L’arrivée par le parvis, à l’ombre des arbres." />
+        <include file="@mol/card/project-photo.html" $image="tour-umbral-hall" $caption="Le hall vitré de plain-pied avec le parvis." />
+        <include file="@mol/card/project-photo.html" $image="tour-umbral-facade" $caption="L’interruption de la façade à la hauteur du jardin." $width="1122" $height="1402" />
+        <include file="@mol/card/project-photo.html" $image="tour-umbral-jardin" $caption="Le jardin en retrait entre les piliers clairs." />
+        <include file="@mol/card/project-photo.html" $image="tour-umbral-bureau" $caption="La trame des piliers vue depuis un espace de travail." />
+        <include file="@mol/card/project-photo.html" $image="tour-umbral-pierre" $caption="Jonction entre la pierre, le vitrage et les profils métalliques." />
+    </template>
+    <template slot="related">
+        <include file="@mol/card/project-link.html" $href="/page-halle-des-savoirs.html" $image="halle-des-savoirs-exterieur" $name="La Halle des Savoirs" />
+        <include file="@mol/card/project-link.html" $href="/page-maisons-du-patio.html" $image="maisons-du-patio-cour" $name="Les Maisons du Patio" />
+        <include file="@mol/card/project-link.html" $href="/page-pavillon-des-pins.html" $image="pavillon-des-pins-sentier" $name="Le Pavillon des Pins" />
+    </template>
 </include>

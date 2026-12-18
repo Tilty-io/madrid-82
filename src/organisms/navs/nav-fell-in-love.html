@@ -2,66 +2,50 @@
   nav-fell-in-love.html — Barre fixe et menu plein écran.
   Variables Tilty : globals.nav.logo, globals.nav.mainNav, globals.nav.cta.
 -->
-<div class="is-fixed-nav" ty-scope="globals.nav" x-data="navScrolled">
-  <div x-data="megaMenu()" x-effect="document.body.classList.toggle('overflow-hidden', mobileOpen === true)">
-    <header class="fixed inset-x-0 top-0 z-[9999] text-level-9 backdrop-blur-sm transition-colors duration-300"
-            x-bind:class="hasTopHero && !scrolled ? 'bg-level-0/60' : 'border-b border-level-3 bg-level-0'">
-      <div class="navbar container-c relative">
-        <div class="navbar-start" ty-scope="logo" ty-wy-ignore="children">
-          <a href="/" ty-href="link">
-            <picture>
-              <source media="(min-width: 64rem)" srcset="/images/madrid-82/logo.svg" width="160" height="32" />
-              <img src="/favicon.svg" alt="Madrid 82" width="40" height="40"
-                   class="size-10 brightness-0 dark:invert lg:h-8 lg:w-auto" />
-            </picture>
-          </a>
-        </div>
-
-        <div class="navbar-end ml-auto w-auto gap-1">
-          <include file="@org/navs/megamenu/mega-menu-desktop.html"
-                   class="lg:flex" $panelPlacement="right-0"
-                   $itemClass="flex items-center gap-1 bg-transparent p-sm font-medium hover:bg-transparent hover:underline"
-                   $navLinkHref="/page-realisations.html" $navLinkLabel="Nos réalisations" />
-          <a href="/page-formulaire.html" ty-if="cta.link" ty-href="cta.link" ty-text="cta.label"
-             class="hidden rounded-field px-3 py-2 p-sm font-medium hover:underline lg:inline-block">Contact</a>
-          <button type="button" class="burger-button burger-button-arrow-right"
-                  aria-label="Menu" aria-controls="fell-in-love-menu"
-                  x-bind:aria-expanded="mobileOpen === true" x-on:click="toggleMobileMenu()">
-            <span aria-hidden="true"></span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <dialog id="fell-in-love-menu" aria-label="Menu principal"
-            class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-level-0 text-level-9"
-            x-effect="if (mobileOpen && !$el.open) $el.showModal(); else if (!mobileOpen && $el.open) $el.close()"
-            x-on:keydown.escape.stop.prevent="handleEscape()" x-on:cancel.prevent="handleEscape()">
-      <div class="fixed inset-x-0 top-0 z-50 border-b border-level-3 bg-level-0">
-        <div class="navbar container-c justify-end">
-          <button type="button" class="burger-button burger-button-arrow-right is-opened"
-                  aria-label="Fermer le menu" autofocus x-on:click="closeMobileMenu()">
-            <span aria-hidden="true"></span>
-          </button>
-        </div>
+<div class="is-fixed-nav" ty-scope="globals.nav" x-data="navScrolled"
+     x-effect="document.body.classList.toggle('overflow-hidden', drawerOpen === true)">
+  <header class="fixed inset-x-0 top-0 z-[9999] text-level-9 backdrop-blur-sm transition-colors duration-300"
+          x-bind:class="hasTopHero && !scrolled ? 'bg-level-0/60' : 'border-b border-level-3 bg-level-0'">
+    <div class="navbar container-c relative">
+      <div class="navbar-start" ty-scope="logo" ty-wy-ignore="children">
+        <a href="/" ty-href="link">
+          <picture>
+            <source media="(min-width: 64rem)" srcset="/images/madrid-82/logo.svg" width="160" height="32" />
+            <img src="/favicon.svg" alt="Madrid 82" width="40" height="40"
+                 class="size-10 brightness-0 dark:invert lg:h-8 lg:w-auto" />
+          </picture>
+        </a>
       </div>
 
-      <include file="@org/navs/megamenu/mega-menu-mobile.html"
-               $menuVisibility="" $mainLabelClass="h1" $previewDropdownClass="hidden"
-               $navLinkHref="/" $navLinkLabel="Accueil"
-               x-transition:enter="transition-[clip-path] duration-700 ease-in-out motion-reduce:transition-none"
-               x-transition:enter-start="[clip-path:inset(0_0_0_100%)]"
-               x-transition:enter-end="[clip-path:inset(0_0_0_0%)]">
-        <template slot="preview-links">
-          <li ty-ignore><a href="/page-realisations.html" class="h1 block px-4 py-4 hover:underline" x-on:click="closeMobileMenu()">Nos réalisations</a></li>
-          <li ty-ignore><a href="/page-equipe.html" class="h1 block px-4 py-4 hover:underline" x-on:click="closeMobileMenu()">L’équipe</a></li>
-          <li ty-ignore><a href="/page-philosophie.html" class="h1 block px-4 py-4 hover:underline" x-on:click="closeMobileMenu()">Notre philosophie</a></li>
-        </template>
-        <template slot="actions">
-          <a href="/page-formulaire.html" ty-if="cta.link" ty-href="cta.link" ty-text="cta.label"
-             class="h1 mt-2 block px-4 py-4 hover:underline" x-on:click="closeMobileMenu()">Contact</a>
-        </template>
-      </include>
-    </dialog>
-  </div>
+      <div class="navbar-end ml-auto w-auto gap-3">
+        <include file="@org/navs/madrid-navigation-links.html" class="hidden items-center gap-5 lg:flex"
+                 $label="Navigation principale" $listClass="flex items-center gap-5"
+                 $linkClass="label block py-2 hover:underline" />
+        <button type="button" class="burger-button burger-button-arrow-right"
+                aria-label="Menu" aria-controls="fell-in-love-menu"
+                x-bind:aria-expanded="drawerOpen === true" x-on:click="toggleDrawer()">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="fell-in-love-menu" aria-label="Menu principal" data-lenis-prevent
+          class="fell-in-love-menu fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-level-0 text-level-9"
+          x-init="$el.querySelectorAll('nav a').forEach((link, index) => link.style.setProperty('--menu-entry-delay', (index * 75) + 'ms'))"
+          x-effect="if (drawerOpen && !$el.open) $el.showModal(); else if (!drawerOpen && $el.open) $el.close()"
+          x-on:close="drawerOpen = false">
+    <div class="sticky inset-x-0 top-0 z-10 border-b border-level-3 bg-level-0">
+      <div class="navbar container-c justify-end">
+        <button type="button" class="burger-button burger-button-arrow-right is-opened"
+                aria-label="Fermer le menu" autofocus x-on:click="toggleDrawer()">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <include file="@org/navs/madrid-navigation-links.html" class="mx-auto max-w-3xl space-y-3 px-5 pt-9 pb-14"
+             $label="Navigation plein écran" $listClass="space-y-3"
+             $linkClass="h1 block py-2 hover:underline" />
+  </dialog>
 </div>

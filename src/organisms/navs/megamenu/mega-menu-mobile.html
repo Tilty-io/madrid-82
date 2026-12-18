@@ -16,14 +16,13 @@
              x-effect="!mobileOpen && ($el.scrollTop = 0)">
             <!-- Niveau 1 mobile : mêmes entrées mainNav que le desktop. -->
             <ul class="flex flex-col gap-2" ty-list="mainNav">
-                <li class="{{$previewDropdownClass=}}" ty-class="''"
-                    ty-list-item="dropdown" x-id="['mega-menu-mobile-panel']">
+                <li ty-list-item="dropdown" x-id="['mega-menu-mobile-panel']">
                     <button type="button"
                             class="btn btn-ghost h-auto min-h-0 w-full justify-between rounded-btn px-4 py-4 text-left"
                             x-on:click="openMobilePanel($id('mega-menu-mobile-panel'))"
                             x-bind:aria-expanded="isMobilePanelOpen($id('mega-menu-mobile-panel'))"
                             x-bind:aria-controls="$id('mega-menu-mobile-panel')">
-                        <span ty-text="label" class="{{$mainLabelClass=p-lg font-bold}}">Services</span>
+                        <span ty-text="label" class="p-lg font-bold">Services</span>
                         <include file="@comp/icon.html" $icon="lucide/chevron-right.svg" $size="20" $color="currentColor" />
                     </button>
 
@@ -119,13 +118,11 @@
                        ty-href="link"
                        x-on:click="mobileOpen = false; mobilePanel = null"
                        class="btn btn-ghost h-auto min-h-0 w-full justify-start rounded-btn px-4 py-4 text-left">
-                        <span ty-text="label" class="{{$mainLabelClass=p-lg font-bold}}">{{$navLinkLabel=Réalisations}}</span>
+                        <span ty-text="label" class="p-lg font-bold">{{$navLinkLabel=Réalisations}}</span>
                     </a>
                 </li>
-                <slot name="preview-links">
-                    <li ty-ignore><a href="#" class="btn btn-ghost h-auto min-h-0 w-full justify-start rounded-btn px-4 py-4 text-left"><span class="p-lg font-bold">Méthode</span></a></li>
-                    <li ty-ignore><a href="#" class="btn btn-ghost h-auto min-h-0 w-full justify-start rounded-btn px-4 py-4 text-left"><span class="p-lg font-bold">Ressources</span></a></li>
-                </slot>
+                <li ty-ignore><a href="#" class="btn btn-ghost h-auto min-h-0 w-full justify-start rounded-btn px-4 py-4 text-left"><span class="p-lg font-bold">Méthode</span></a></li>
+                <li ty-ignore><a href="#" class="btn btn-ghost h-auto min-h-0 w-full justify-start rounded-btn px-4 py-4 text-left"><span class="p-lg font-bold">Ressources</span></a></li>
             </ul>
             <slot name="actions" />
         </div>

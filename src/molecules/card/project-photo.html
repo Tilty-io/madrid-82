@@ -1,0 +1,9 @@
+<!---
+  project-photo.html — Image légendée de la galerie d’un projet.
+  Variables : $image (nom du WebP), $caption.
+-->
+<figure class="space-y-2">
+    <img src="/images/madrid-82/{{$image}}.webp" alt="" width="{{$width=1536}}" height="{{$height=1024}}"
+         loading="lazy" decoding="async" class="aspect-3/2 w-full rounded-field object-cover" />
+    <figcaption class="p-sm text-level-6">{{$caption}}</figcaption>
+</figure>

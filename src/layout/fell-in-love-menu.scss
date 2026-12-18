@@ -1,0 +1,15 @@
+@media (prefers-reduced-motion: no-preference) {
+    .fell-in-love-menu[open] nav a > span > span {
+        animation: fell-in-love-entry 480ms cubic-bezier(.17, .55, .55, 1)
+            var(--menu-entry-delay, 0ms) both;
+    }
+
+    .fell-in-love-menu[open] nav a:focus-visible > span > span {
+        animation: none;
+    }
+}
+
+@keyframes fell-in-love-entry {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}

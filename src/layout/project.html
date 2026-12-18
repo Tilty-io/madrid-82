@@ -1,0 +1,63 @@
+<!---
+  project.html — Fiche projet Madrid 82.
+  Sections : récit du projet, fiche technique, galerie et projets liés.
+-->
+<include file="@layout/common.html" $title="{{$project}} — Madrid 82" lang="fr">
+    <article aria-labelledby="projet-titre">
+        <header class="bg-level-3">
+            <div class="container-c space-top-section space-y-8 pb-10">
+                <div class="space-y-5 pb-3 text-center md:pb-6">
+                    <p class="caption text-level-6"><time datetime="{{$year}}">{{$year}}</time> · {{$place}} · Projet fictif</p>
+                    <h1 id="projet-titre" class="headline text-balance">{{$project}}</h1>
+                    <a class="link link-hover label inline-flex items-center gap-2 rounded-field"
+                       href="/page-equipe.html#membre-{{$leadPhoto}}" aria-label="Voir {{$leadName}} dans l’équipe">
+                        <img src="/images/madrid-82/{{$leadPhoto}}.webp" alt="" width="40" height="40"
+                             class="size-10 rounded-full object-cover object-[center_28%]" />
+                        {{$leadName}}
+                    </a>
+                </div>
+                <img src="/images/madrid-82/{{$hero}}.webp" alt="{{$heroAlt}}" width="{{$width=1536}}" height="{{$height=1024}}"
+                     class="w-full rounded-lg" />
+            </div>
+        </header>
+
+        <div class="container-c grid items-start gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+            <div class="space-y-8">
+                <slot name="story" />
+            </div>
+
+            <section aria-labelledby="projet-fiche" class="overflow-hidden rounded-box border border-level-4/45 bg-level-0">
+                <h2 id="projet-fiche" class="h4 bg-level-3 px-5 py-4">Fiche technique</h2>
+                <table class="table p-sm [&_td]:text-level-6 [&_th]:align-top">
+                    <tbody>
+                        <tr><th scope="row">Programme</th><td>{{$program}}</td></tr>
+                        <tr><th scope="row">Maître d’ouvrage</th><td>{{$client}}</td></tr>
+                        <tr><th scope="row">Équipe</th><td>{{$team}}</td></tr>
+                        <tr><th scope="row">Mission</th><td>{{$mission}}</td></tr>
+                        <tr><th scope="row">Surface</th><td>{{$area}}</td></tr>
+                        <tr><th scope="row">Statut</th><td>{{$status}}</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <section class="container-c space-bottom-section" aria-labelledby="projet-galerie">
+            <h2 id="projet-galerie" class="h2 mb-7">Photographies du projet</h2>
+            <div class="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+                <slot name="photos" />
+            </div>
+        </section>
+
+        <section class="bg-level-3" aria-labelledby="projets-lies">
+            <div class="container-c py-14 md:py-20">
+                <div class="mb-7 flex flex-wrap items-baseline justify-between gap-4">
+                    <h2 id="projets-lies" class="h2">Découvrir d’autres projets</h2>
+                    <a class="link p-sm" href="/page-realisations.html">Toutes les réalisations</a>
+                </div>
+                <ul role="list" class="grid gap-6 sm:grid-cols-3">
+                    <slot name="related" />
+                </ul>
+            </div>
+        </section>
+    </article>
+</include>
