@@ -12,11 +12,9 @@
              loading="lazy" decoding="async" />
         <div class="flex items-start justify-between gap-5">
             <span id="lieu-{{$image}}" class="caption rounded-full bg-neutral-900/80 px-3 py-1">{{$place}}</span>
-            <span class="madrid-project-tile-arrow badge badge-primary pointer-events-none grid size-11 shrink-0 place-items-center rounded-full p-0"
-                  data-theme="light" aria-hidden="true" x-bind:style="magneticStyle">
-                <span class="madrid-project-tile-arrow-icon inline-flex" x-ref="arrow">
-                    <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="20" />
-                </span>
+            <span class="badge badge-primary pointer-events-none grid size-11 shrink-0 place-items-center rounded-full p-0"
+                  data-theme="light" aria-hidden="true">
+                <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="20" />
             </span>
         </div>
         <div>
@@ -25,5 +23,9 @@
                 <p id="detail-{{$image}}" class="p-sm max-w-sm">{{$description}}</p>
             </div>
         </div>
+        <span class="madrid-project-tile-cursor badge badge-primary pointer-events-none size-20 place-items-center rounded-full p-0"
+              data-theme="light" aria-hidden="true" x-bind:style="magneticStyle">
+            <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="40" />
+        </span>
     </a>
 </li>
