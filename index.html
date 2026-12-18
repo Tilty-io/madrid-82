@@ -3,8 +3,8 @@
              aria-labelledby="accueil-titre">
         <video class="pointer-events-none absolute inset-0 h-full w-full object-cover"
                src="/videos/madrid-82-architecture.mp4#t=0,4.5" poster="/images/madrid-82/hero-architecture.webp"
-               muted playsinline preload="none" aria-hidden="true" x-data
-               x-init="if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $el.play().catch(() => {})"
+               muted playsinline preload="none" aria-hidden="true" x-data="backgroundVideo"
+               x-on:pageshow.window="if ($event.persisted) init()"
                x-on:timeupdate="if ($el.currentTime >= 4.5) $el.pause()">
         </video>
         <div aria-hidden="true"

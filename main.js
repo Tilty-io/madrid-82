@@ -28,6 +28,7 @@ import { HeadlineTypewriter } from "@comp/headline-typewriter/HeadlineTypewriter
 import { HeadlineMcp } from "@comp/headline-mcp/HeadlineMcp.js";
 import { FooterReveal } from "@comp/footer-reveal/FooterReveal.js";
 import { LogoRotation } from "@comp/logo-rotation/LogoRotation.js";
+import { BackgroundVideo } from "@comp/background-video/BackgroundVideo.js";
 import { Magnetic } from "@anim/magnetic/Magnetic.js";
 import $ from "cash-dom";
 
@@ -44,6 +45,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('headlineMcp', () => new HeadlineMcp());
     Alpine.data('footerReveal', () => new FooterReveal());
     Alpine.data('logoRotation', () => new LogoRotation());
+    Alpine.data('backgroundVideo', () => new BackgroundVideo());
     Alpine.data('pageCurtain', () => new PageCurtain());
     Alpine.data('share', () => new Share());
     Alpine.data('swiper', (args) => new SwiperCarousel(args));
