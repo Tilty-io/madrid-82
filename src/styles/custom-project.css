@@ -7,20 +7,61 @@
     background-image: linear-gradient(var(--color-primary), var(--color-primary));
     background-position: right bottom;
     background-repeat: no-repeat;
-    background-size: 0 0.125em;
+    background-size: 0 0.075em;
     text-decoration: none;
 }
 
 .link-underline:is(:hover, :focus-visible),
-:is(a, button):is(:hover, :focus-visible) .link-underline {
+:is(a, button):is(:hover, :focus-visible) .link-underline,
+.team-portrait:is(:hover, :has(:focus-visible)) .link-underline {
     background-position: left bottom;
-    background-size: 100% 0.125em;
+    background-size: 100% 0.075em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .link-underline {
-        transition: background-size 260ms ease;
+        transition: background-size 420ms ease;
     }
+}
+
+.hover-icon > svg {
+    pointer-events: none;
+}
+
+.hover-icon:is(:hover, :focus-visible) {
+    color: var(--icon-hover-color, var(--color-primary-600));
+}
+
+.hover-icon:has([data-icon="brands/linkedin.svg"], [data-icon="brands/facebook.svg"]) {
+    --icon-hover-color: var(--color-social-linkedin);
+}
+
+.hover-icon:has([data-icon="brands/instagram.svg"]) {
+    --icon-hover-color: var(--color-social-instagram);
+}
+
+.hover-icon:has([data-icon="brands/x.svg"]) {
+    --icon-hover-color: var(--icon-contrast, var(--color-level-9));
+}
+
+.footer-social-links {
+    --icon-contrast: var(--color-neutral-0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hover-icon {
+        transition: color 420ms ease;
+    }
+
+    .hover-icon:is(:hover, :focus-visible) > svg {
+        animation: icon-bounce 520ms ease both;
+    }
+}
+
+@keyframes icon-bounce {
+    0%, 62%, 100% { translate: 0 0; }
+    34% { translate: 0 -0.24em; }
+    80% { translate: 0 -0.09em; }
 }
 
 .partner-logos {

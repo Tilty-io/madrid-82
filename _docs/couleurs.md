@@ -74,6 +74,8 @@ Les alias Figma `primary` et `neutral` entreraient en collision avec DaisyUI. Ut
 
 Les alias fixes `dark` et `light` correspondent respectivement à `neutral-900` et `neutral-15`. Le token fixe `white` vaut toujours `#FFFFFF` et ne référence aucune nuance `neutral-*`.
 
+Les tokens `social-linkedin` et `social-instagram` sont réservés au survol et au focus clavier des icônes sociales.
+
 ### Modes clair et sombre
 
 Le thème commun aux tokens Figma et aux composants DaisyUI est porté par `data-theme` :

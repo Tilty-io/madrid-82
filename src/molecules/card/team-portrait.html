@@ -2,18 +2,24 @@
   team-portrait.html — Portrait, informations et biographie d’un membre fictif.
   Variables : $photo (nom du WebP), $name, $role, $department, $playlist.
 -->
-<li id="membre-{{$photo}}" class="card h-full scroll-mt-24 overflow-hidden rounded-box bg-level-0" x-data
+<li id="membre-{{$photo}}" class="team-portrait card group/portrait h-full scroll-mt-24 overflow-hidden rounded-box bg-level-0" x-data
     data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-selector="> :not(dialog)" data-reveal-stagger="0.07">
-    <figure>
+    <figure class="overflow-hidden">
         <img src="/images/madrid-82/{{$photo}}.webp" alt="" width="1122" height="1402"
-             loading="lazy" decoding="async" class="aspect-square w-full object-cover object-[center_28%]" />
+             loading="lazy" decoding="async"
+             class="aspect-square w-full object-cover object-[center_28%] saturate-35
+                    group-hover/portrait:saturate-100 group-has-[:focus-visible]/portrait:saturate-100
+                    motion-safe:transition motion-safe:duration-700
+                    motion-safe:group-hover/portrait:scale-105 motion-safe:group-has-[:focus-visible]/portrait:scale-105" />
     </figure>
 
     <div class="flex items-center gap-3 px-5 py-4">
         <div class="avatar">
             <div class="w-9 rounded-full">
                 <img src="/images/madrid-82/{{$photo}}.webp" alt="" width="36" height="36"
-                     loading="lazy" class="object-[center_28%]" />
+                     loading="lazy"
+                     class="object-[center_28%] saturate-35 group-hover/portrait:saturate-100
+                            group-has-[:focus-visible]/portrait:saturate-100 motion-safe:transition-[filter] motion-safe:duration-700" />
             </div>
         </div>
         <h2 class="h5">
@@ -39,12 +45,12 @@
 
     <div class="mt-auto flex items-center justify-between gap-2 px-4 py-2">
         <span class="flex items-center gap-4 pl-1 text-level-6" aria-hidden="true">
-            <include file="@comp/icon.html" $icon="lucide/phone.svg" $size="18" />
-            <include file="@comp/icon.html" $icon="lucide/mail.svg" $size="18" />
-            <include file="@comp/icon.html" $icon="brands/linkedin.svg" $size="18" />
+            <span class="hover-icon"><include file="@comp/icon.html" $icon="lucide/phone.svg" $size="18" /></span>
+            <span class="hover-icon"><include file="@comp/icon.html" $icon="lucide/mail.svg" $size="18" /></span>
+            <span class="hover-icon"><include file="@comp/icon.html" $icon="brands/linkedin.svg" $size="18" /></span>
             <slot name="social" />
         </span>
-        <button type="button" class="btn btn-ghost btn-circle" aria-haspopup="dialog"
+        <button type="button" class="btn btn-ghost btn-circle hover-icon" aria-haspopup="dialog"
                 aria-label="Ouvrir la fiche de {{$name}}" x-on:click="$refs.profile.showModal()">
             <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="22" aria-hidden="true" />
         </button>
