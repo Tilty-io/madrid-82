@@ -6,11 +6,13 @@ Animations visuelles lors de la navigation entre les pages du site (changement d
 
 ## 🟢 Mise en service rapide
 
-### Choisir une transition
+Les pages de Madrid 82 qui partagent le layout `common.html` affichent un rideau au clic sur un lien interne. Les libellés du menu défilent rapidement, puis le titre de la page d’arrivée apparaît avant que le rideau s’ouvre. Le réglage de réduction des animations de l’appareil désactive le rideau.
+
+### Choisir un preset pour les pages hors du layout commun
 
 1. Ouvrir `src/styles/view-transitions.scss`
-2. Décommenter **une seule** ligne `@use` correspondant au preset voulu
-3. Commenter toutes les autres
+2. Décommenter **une seule** ligne `@use` correspondant au preset View Transitions voulu
+3. Commenter les autres presets View Transitions
 4. Ouvrir `main.js` et reporter le même nom dans `new PageTransitionManager('nom-du-preset')`
 5. La transition est active immédiatement (hot-reload en dev)
 
@@ -26,7 +28,7 @@ new PageTransitionManager('star-wars-w2e').init();
 
 Le nom doit être strictement identique dans les deux fichiers. Sinon, le manager demande une transition dont les animations CSS ne sont pas compilées, et la navigation paraît ne pas changer.
 
-Pour désactiver toutes les transitions : commenter toutes les lignes `@use` et retirer l’initialisation de `PageTransitionManager` dans `main.js`.
+Pour désactiver ces presets, commenter leurs lignes `@use` et retirer l’initialisation de `PageTransitionManager` dans `main.js`.
 
 ### Prévisualiser les presets
 
@@ -34,7 +36,7 @@ La page `demos/demo-view-transitions.html` permet de voir tous les presets côte
 
 ### Checklist
 
-- [ ] Une seule ligne `@use` active dans `view-transitions.scss`
+- [ ] Un seul preset View Transitions actif dans `view-transitions.scss`
 - [ ] Les autres lignes commentées
 - [ ] Le même nom de preset est renseigné dans `main.js`
 - [ ] Vérifier le rendu dans `demos/demo-view-transitions.html` avant de choisir
@@ -55,6 +57,8 @@ La règle `@view-transition { navigation: auto; }` est déclarée dans `src/layo
 
 ### Événement JS interne
 
+`PageCurtain` utilise le même événement avec `detail.transition` égal à `page-curtain`. Le composant anime le départ avant de lancer la navigation native. La page d’arrivée affiche son titre et ouvre le rideau grâce à un marqueur de session limité à l’URL attendue.
+
 `PageTransitionManager` émet un `CustomEvent` `page-transition:start` sur `window` lorsqu'une navigation interne valide démarre. L'émission se fait après les autres handlers du clic, pour respecter un éventuel `preventDefault`. Cet événement sert aux composants d'interface qui doivent nettoyer leur état avant que le navigateur quitte la page, par exemple fermer les sous-menus ouverts.
 
 ```js
@@ -70,7 +74,7 @@ Payload :
 | `transition` | `string` | Nom du preset résolu, depuis `data-transition` ou la transition par défaut |
 | `href` | `string` | URL de destination du lien cliqué |
 
-L'événement conserve la navigation MPA native : il ne fait pas de `preventDefault`, ne charge rien en AJAX et ne passe par aucun routeur. Il n'est pas émis pour les liens ignorés par le manager : ancres pures, liens externes, `target="_blank"`, `download`, `mailto:`, `tel:`, clics avec modificateur, ou navigation déjà annulée par un autre handler.
+Avec les presets View Transitions, le navigateur commence la navigation au clic. Le gestionnaire ignore les ancres pures, les liens externes, les autres cibles d’onglet, les téléchargements, les protocoles `mailto:` et `tel:`, les clics avec modificateur et les clics dont un autre gestionnaire a annulé l’action.
 
 ### Architecture des fichiers
 

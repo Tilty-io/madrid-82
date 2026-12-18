@@ -22,6 +22,7 @@ import { ParallaxManager } from "@comp/scroll/ParallaxManager.js";
 import { RevealManager } from "@comp/scroll/RevealManager.js";
 import { InteractiveMap } from "@comp/map/InteractiveMap.js";
 import { PageTransitionManager } from "@comp/page-transition/PageTransitionManager.js";
+import { PageCurtain } from "@comp/page-transition/PageCurtain.js";
 import { ColorTheme } from "@comp/color-theme/ColorTheme.js";
 import { HeadlineTypewriter } from "@comp/headline-typewriter/HeadlineTypewriter.js";
 import { HeadlineMcp } from "@comp/headline-mcp/HeadlineMcp.js";
@@ -43,6 +44,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('headlineMcp', () => new HeadlineMcp());
     Alpine.data('footerReveal', () => new FooterReveal());
     Alpine.data('logoRotation', () => new LogoRotation());
+    Alpine.data('pageCurtain', () => new PageCurtain());
     Alpine.data('share', () => new Share());
     Alpine.data('swiper', (args) => new SwiperCarousel(args));
     Alpine.data('ticker', (args) => new Ticker(args));
@@ -166,7 +168,9 @@ function handleTiltyRefresh(event) {
 
 document.addEventListener('ty-wy:refresh', handleTiltyRefresh);
 
-new PageTransitionManager('star-wars-w2e').init();
+if (!document.querySelector('[data-page-curtain]')) {
+    new PageTransitionManager('star-wars-w2e').init();
+}
 
 const isTiltyCms = window.tyHtmlContext === 'cms';
 

@@ -30,6 +30,8 @@
 // @use './view-transition-presets/over-layer-s2n';
 // @use './view-transition-presets/over-layer-complex';
 
+@use './view-transition-presets/page-curtain';
+
 /* ── Variables communes ───────────────────────────────────────────────────── */
 :root {
   --vt-duration:         0.4s;

@@ -8,6 +8,32 @@
  */
 
 /**
+ * Retrouve le lien d'une navigation dans l'onglet courant.
+ * @param {MouseEvent} event
+ * @returns {HTMLAnchorElement|null}
+ */
+export function getInternalPageLink(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey
+        || event.shiftKey || event.altKey || !(event.target instanceof Element)) return null;
+
+    const link = event.target.closest('a[href]');
+    const href = link?.getAttribute('href')?.trim();
+    if (!href || href.startsWith('#') || link.hasAttribute('download')) return null;
+
+    const target = link.target || document.querySelector('base[target]')?.target;
+    if (target && target.toLowerCase() !== '_self') return null;
+
+    try {
+        const url = new URL(link.href);
+        if (!['http:', 'https:'].includes(url.protocol) || url.origin !== location.origin) return null;
+        if (url.pathname === location.pathname && url.search === location.search && url.hash) return null;
+        return link;
+    } catch {
+        return null;
+    }
+}
+
+/**
  * Gère les transitions visuelles entre pages via l'API native View Transitions MPA.
  *
  * Fonctionnement :
@@ -129,36 +155,8 @@ export class PageTransitionManager {
      * @returns {void}
      */
     #handleClick(event) {
-        if (event.defaultPrevented) return;
-
-        const link = /** @type {HTMLAnchorElement|null} */ (
-            event.target instanceof Element ? event.target.closest('a[href]') : null
-        );
+        const link = getInternalPageLink(event);
         if (!link) return;
-
-        // Ignorer : nouvel onglet, téléchargement, touches modificatrices
-        if (link.target === '_blank') return;
-        if (link.hasAttribute('download')) return;
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-
-        // Ignorer : ancres pures, mailto, tel
-        const href = link.getAttribute('href') ?? '';
-        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
-
-        // Ignorer les liens vers d'autres origines et les ancres de la page courante
-        try {
-            const url = new URL(href, location.href);
-            if (url.origin !== location.origin) return;
-
-            const currentUrl = new URL(location.href);
-            const isSameDocumentAnchor = url.pathname === currentUrl.pathname
-                && url.search === currentUrl.search
-                && Boolean(url.hash);
-
-            if (isSameDocumentAnchor) return;
-        } catch {
-            return;
-        }
 
         const transition = link.dataset.transition ?? this.#defaultTransition;
         if (!transition) return;

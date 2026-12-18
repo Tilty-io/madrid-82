@@ -9,7 +9,7 @@
     <!--- raw-layout.html — Layout de base commun à toutes les pages -->
     <!-- Opt-in aux View Transitions MPA — doit être en CSS statique,
          le navigateur vérifie cette règle avant l'exécution des scripts -->
-    <style>@view-transition { navigation: auto; }</style>
+    <style>@view-transition { navigation: {{$viewTransition=auto}}; }</style>
     <script>
       (() => {
         const storageKey = 'starter-zero-color-theme';
