@@ -1,9 +1,14 @@
 # L’équipe
 
-Notre équipe est fictive. On l’imagine autour d’une table d’atelier, à passer du relevé au dessin et de la maquette aux échanges avec les entreprises. À chaque étape, quelqu’un demande comment on va se servir du lieu.
+Notre équipe est fictive. On l’imagine autour d’une table d’atelier, où les plans passent entre les mains de celles et ceux qui dessinent les bâtiments, calculent les structures, choisissent les matériaux ou fabriquent les maquettes. À chaque étape, quelqu’un demande comment on va se servir du lieu.
 
 - [Inés Valcárcel](ines-valcarcel.md) — Architecte associée. Elle conduit les projets de transformation et les échanges avec les usagers.
 - [Mateo Ferrer](mateo-ferrer.md) — Architecte associé. Il travaille sur la structure, les assemblages et le suivi des chantiers.
 - [Clara Ibáñez](clara-ibanez.md) — Architecte. Elle développe les plans de logement et étudie la lumière, les circulations et les usages au quotidien.
-
-**Photo à produire** — L’équipe autour d’une table de travail à l’atelier, avec une coupe du Pavillon des Pins et un prototype d’assemblage en bois.
+- [Leïla Haddad](leila-haddad.md) — Directrice de projets. Elle coordonne les équipes de conception et de chantier.
+- [Javier Montero](javier-montero.md) — Ingénieur structure. Il étudie ce que les bâtiments existants peuvent porter et ce qu’il faut renforcer.
+- [Amara Diallo](amara-diallo.md) — Paysagiste. Elle dessine les sols, l’ombre et les plantations.
+- [Julia Costas](julia-costas.md) — Responsable matériaux. Elle suit les essais et la mise en œuvre du réemploi.
+- [Noa Serrano](noa-serrano.md) — Architecte en charge des usages. Noa travaille sur les seuils, l’accueil et les parcours.
+- [Hugo Benítez](hugo-benitez.md) — Maquettiste. Il fabrique les maquettes et les prototypes de l’atelier.
+- [Alex Ríos](alex-rios.md) — Photographe et spécialiste de la visualisation. Alex documente les bâtiments et leurs usages.

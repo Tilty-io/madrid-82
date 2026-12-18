@@ -8,8 +8,12 @@ Projet fictif · Cercedilla, Communauté de Madrid · Équipement public · 145 
 
 Les portiques en bois ont été préfabriqués pour raccourcir le montage sur place. Leurs appuis suivent la pente au milieu des pins. Du côté du sentier, le débord de toiture abrite le banc où les groupes s’attendent avant de repartir.
 
-## Photos et vidéo à produire
+## Photographies du projet
 
-- **Photo** — Vue depuis le sentier, entre deux troncs, qui situe le pavillon dans la pente.
-- **Photo** — Vue sous le toit vers la forêt, avec la table et un banc au premier plan.
-- **Vidéo** — Plan fixe depuis l’abri pendant une averse, avec l’eau qui tombe du toit et le son de la pluie sur les aiguilles.
+![Le pavillon en bois vu du sentier entre les pins](../../public/images/madrid-82/pavillon-des-pins-sentier.webp)
+
+![Le banc et les portiques en bois sous le toit du pavillon](../../public/images/madrid-82/pavillon-des-pins-sous-toit.webp)
+
+![Détail de la platine métallique qui relie le poteau et la poutre](../../public/images/madrid-82/pavillon-des-pins-assemblage.webp)
+
+**Vidéo à produire** — Plan fixe depuis l’abri pendant une averse, avec l’eau qui tombe du toit et le son de la pluie sur les aiguilles.

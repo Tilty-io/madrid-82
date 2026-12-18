@@ -8,7 +8,10 @@ Sur cette parcelle profonde, la distribution devait apporter de la lumière aux 
 
 Chaque logement s’ouvre sur deux côtés pour laisser circuler l’air. En été, les volets protègent les baies exposées l’après-midi. Dans la cour, une treille abrite la table commune, à côté du passage emprunté chaque jour pour rentrer chez soi.
 
-## Photos à produire
+## Photographies du projet
 
-- **Photo** — Depuis un palier, cadrer les deux volumes, la cour et les seuils des logements.
-- **Photo** — Depuis un séjour, montrer le volet entrouvert et la lumière qu’il laisse entrer.
+![Depuis un palier, vue sur les logements et la cour plantée](../../public/images/madrid-82/maisons-du-patio-cour.webp)
+
+![Le volet à claire-voie filtre la lumière dans un séjour](../../public/images/madrid-82/maisons-du-patio-sejour.webp)
+
+![La table commune à l’ombre de la treille](../../public/images/madrid-82/maisons-du-patio-treille.webp)

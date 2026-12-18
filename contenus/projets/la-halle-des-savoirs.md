@@ -8,8 +8,12 @@ Dans cet ancien atelier de serrurerie, les travées d’acier et la lumière de 
 
 Depuis la rue, une ancienne porte de livraison donne accès à la halle. On la traverse pour rejoindre une cour où les ateliers peuvent se prolonger dehors. Les briques récupérées lors des percements ont servi à réparer les murs et à dessiner les bancs de la cour.
 
-## Photos et vidéo à produire
+## Photographies du projet
 
-- **Photo** — Vue dans l’axe de la nef, de la rue à la cour, pour montrer le parcours et la structure d’origine.
-- **Photo** — Détail du raccord entre la brique existante et le banc en briques de réemploi.
-- **Vidéo** — Traversée de la halle depuis le trottoir, à hauteur de regard, jusqu’à une table occupée dans la cour.
+![Les trois pignons en brique de la halle et sa grande porte ouverte](../../public/images/madrid-82/halle-des-savoirs-exterieur.webp)
+
+![Les grandes tables sous les fermes métalliques de la nef](../../public/images/madrid-82/halle-des-savoirs-interieur.webp)
+
+![Le banc en briques de réemploi au pied d’une fenêtre de la halle](../../public/images/madrid-82/halle-des-savoirs-brique.webp)
+
+**Vidéo à produire** — Traversée de la halle depuis le trottoir, à hauteur de regard, jusqu’à une table occupée dans la cour.
