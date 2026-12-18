@@ -1,0 +1,21 @@
+<include file="@layout/common.html" $title="Home">
+    <div class="relative" ty-scope="hero">
+        <div ty-scope="headline">
+            <include file="@org/headline/headline-typewriter.html" class="text-center space-top-section relative z-15"/>
+        </div>
+        <div class="z-10 relative" ty-scope="interface">
+            <include file="@org/heroes/hero-interface.html"/>
+        </div>
+        <img
+                src="https://picsum.photos/seed/hero-interface-background/1920/1080.webp"
+                ty-src="backgroundImage.resize(1920,1080)"
+                ty-alt="backgroundImage.description"
+                ty-if="backgroundImage"
+                alt="Fond abstrait sombre"
+                class="absolute left-1/2 top-[-400px] z-1 h-[calc(100%+400px)] -translate-x-1/2 object-contain"
+                loading="lazy"
+                decoding="async"  />
+    </div>
+
+    <include file="@layout/sections.html"/>
+</include>

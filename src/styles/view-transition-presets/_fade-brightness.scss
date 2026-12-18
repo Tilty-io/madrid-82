@@ -1,0 +1,21 @@
+/* ── Preset : fade-brightness — fondu avec surexposition ───────────────────── */
+/* L'ancienne page disparaît en s'éclaircissant (flash blanc).                 */
+/* La nouvelle page entre depuis un état surexposé.                            */
+
+@keyframes vt-fade-brightness-out {
+  to { opacity: 0; filter: brightness(4) saturate(0); }
+}
+
+@keyframes vt-fade-brightness-in {
+  from { opacity: 0; filter: brightness(4) saturate(0); }
+}
+
+::view-transition-old(root) {
+  animation: vt-fade-brightness-out var(--vt-duration) var(--vt-easing) forwards;
+}
+
+::view-transition-new(root) {
+  animation: vt-fade-brightness-in var(--vt-duration) var(--vt-easing) both;
+  animation-delay: calc(var(--vt-duration) * 0.3);
+}
+

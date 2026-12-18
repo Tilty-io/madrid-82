@@ -1,0 +1,18 @@
+<include file="@layout/raw-layout.html" $title="{{$title}}">
+  <!-- la nav
+  <include file="@org/navs/nav-transparent.html" />
+  <include file="@org/navs/nav-fell-in-love.html" />
+  <include file="@org/navs/nav-dead-leaves.html" />
+  -->
+
+    <include file="@org/navs/megamenu/mega-menu-pill.html" />
+  <main>
+    <slot />
+  </main>
+
+  <include file="@layout/drawer-organisms-catalog.html" />
+  <include file="@layout/drawer-pages-catalog.html" />
+
+    <include file="@org/footers/footer-project.html" class="mt-auto"/>
+
+</include>

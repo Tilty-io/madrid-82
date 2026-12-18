@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{$title}}</title>
+    <!--- raw-layout.html — Layout de base commun à toutes les pages -->
+    <!-- Opt-in aux View Transitions MPA — doit être en CSS statique,
+         le navigateur vérifie cette règle avant l'exécution des scripts -->
+    <style>@view-transition { navigation: auto; }</style>
+    <script>
+      (() => {
+        const storageKey = 'starter-zero-color-theme';
+        let activeTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+
+        try {
+          const savedTheme = window.localStorage.getItem(storageKey);
+
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            activeTheme = savedTheme;
+          }
+        } catch {
+          // Le thème sombre par défaut reste utilisé si le stockage est indisponible.
+        }
+
+        document.documentElement.dataset.theme = activeTheme;
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/tailwind.css" />
+    <link rel="stylesheet" href="/src/styles/main.scss" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
+    <slot name="header" />
+  </head>
+  <body class="min-h-svh flex flex-col bg-level-0 text-level-9">
+
+    <slot />
+
+    <slot name="after-body" />
+    <include file="@layout/drawer-organisms-catalog.html" />
+    <include file="@layout/drawer-pages-catalog.html" />
+    <script type="module" src="/main.js"></script>
+    <include file="analytics-rgpd.html"></include>
+  </body>
+</html>

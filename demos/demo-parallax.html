@@ -1,0 +1,307 @@
+<include file="@layout/common.html" $title="Demo — Parallaxe data-speed">
+
+  <!-- ─── Hero parallax plein écran ──────────────────────────────────── -->
+  <header class="relative flex h-[90vh] items-center overflow-hidden text-center is-top-hero">
+    <img
+      data-speed="0.4"
+      src="https://picsum.photos/id/1053/1920/1080.webp"
+      alt="Forêt — hero parallaxe"
+      class="absolute inset-0 w-full h-[130%] -top-[15%] object-cover"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-neutral/80 to-transparent"></div>
+    <div class="relative z-10 mx-auto max-w-3xl px-6 py-20 text-neutral-content md:py-28">
+      <p class="label mb-4 text-neutral-content/60">animations</p>
+      <h1 class="headline mb-6">Parallaxe<br>data-speed</h1>
+      <p class="lead mx-auto mb-10 max-w-xl">Scrollez pour voir l'image se déplacer à une vitesse différente du contenu. Actif si <code class="code-inline bg-neutral-content/10 text-neutral-content border-neutral-content/20">VITE_PARALLAX=true</code>.</p>
+    </div>
+  </header>
+
+  <div class="container mx-auto max-w-5xl px-4 py-16 space-y-28">
+
+    <!-- ─── Comparaison de vitesses ───────────────────────────────────── -->
+    <section class="space-y-8 overflow-hidden">
+      <div data-reveal="stagger" data-reveal-preset="maskLeft" data-reveal-stagger="0.08">
+        <h2 class="h2">Comparaison de vitesses</h2>
+        <p class="caption text-base-content/60">Sans masque — les images se déplacent librement hors de leur cadre. La ligne rouge marque la position centrale de référence. Scrollez pour comparer.</p>
+      </div>
+
+      <!--
+        py-[300px] crée le même espace au-dessus et en-dessous de la grille,
+        ce qui aligne automatiquement top-1/2 du wrapper sur le centre exact des images.
+      -->
+      <div class="relative py-[300px]">
+
+        <!-- Ligne de référence unique, centrée sur la grille -->
+        <div class="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-error z-30 pointer-events-none"></div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="-2" src="https://picsum.photos/id/10/600/800.webp" alt="speed -2"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">-2</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="-1" src="https://picsum.photos/id/20/600/800.webp" alt="speed -1"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">-1</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="-0.5" src="https://picsum.photos/id/30/600/800.webp" alt="speed -0.5"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">-0.5</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="0.5" src="https://picsum.photos/id/50/600/800.webp" alt="speed 0.5"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">0.5</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="1" src="https://picsum.photos/id/70/600/800.webp" alt="speed 1"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">1</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="2" src="https://picsum.photos/id/80/600/800.webp" alt="speed 2"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">2</code>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Zoom sur les valeurs fines -0.5 → +0.5 -->
+      <p class="caption text-base-content/60">Zoom sur les valeurs subtiles :</p>
+
+      <div class="relative py-[80px]">
+
+        <!-- Ligne de référence pour la seconde ligne -->
+        <div class="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-error z-30 pointer-events-none"></div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="-0.5" src="https://picsum.photos/id/11/600/800.webp" alt="speed -0.5"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">-0.5</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="-0.3" src="https://picsum.photos/id/22/600/800.webp" alt="speed -0.3"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">-0.3</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="-0.15" src="https://picsum.photos/id/33/600/800.webp" alt="speed -0.15"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">-0.15</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="0.15" src="https://picsum.photos/id/44/600/800.webp" alt="speed 0.15"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">0.15</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="0.3" src="https://picsum.photos/id/55/600/800.webp" alt="speed 0.3"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">0.3</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="0.5" src="https://picsum.photos/id/66/600/800.webp" alt="speed 0.5"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">0.5</code>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Vitesses aléatoires dans la plage -0.5 → +0.5 -->
+      <p class="caption text-base-content/60">Vitesses aléatoires dans la même plage :</p>
+
+      <div class="relative py-[80px]">
+
+        <!-- Ligne de référence pour la troisième ligne -->
+        <div class="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-error z-30 pointer-events-none"></div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="rand(-0.5,0.5)" src="https://picsum.photos/id/77/600/800.webp" alt="rand -0.5 0.5"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">rand(-0.5,0.5)</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="rand(-0.5,0.5)" src="https://picsum.photos/id/88/600/800.webp" alt="rand -0.5 0.5"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">rand(-0.5,0.5)</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="rand(-0.5,0.5)" src="https://picsum.photos/id/99/600/800.webp" alt="rand -0.5 0.5"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">rand(-0.5,0.5)</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="rand(-0.5,0.5)" src="https://picsum.photos/id/100/600/800.webp" alt="rand -0.5 0.5"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">rand(-0.5,0.5)</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="rand(-0.5,0.5)" src="https://picsum.photos/id/111/600/800.webp" alt="rand -0.5 0.5"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">rand(-0.5,0.5)</code>
+            </div>
+          </div>
+
+          <div class="relative aspect-[3/4] rounded-2xl bg-base-200">
+            <img data-speed="rand(-0.5,0.5)" src="https://picsum.photos/id/122/600/800.webp" alt="rand -0.5 0.5"
+              class="absolute inset-0 w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            <div class="absolute bottom-2 inset-x-2 flex justify-center">
+              <code class="code-inline bg-base-100/90 backdrop-blur-sm">rand(-0.5,0.5)</code>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Vitesse aléatoire rand() ────────────────────────────────── -->
+    <section class="space-y-8">
+      <div data-reveal="stagger" data-reveal-preset="maskLeft" data-reveal-stagger="0.08">
+        <h2 class="h2">Vitesse aléatoire <code class="code-inline">rand()</code></h2>
+        <p class="caption text-base-content/60">Chaque image reçoit une vitesse tirée aléatoirement entre les bornes à l'initialisation — aucune deux images ne scrollent à la même vitesse.</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" data-reveal="stagger" data-reveal-preset="fadeUp" data-reveal-stagger="0.08">
+
+        <figure class="space-y-2">
+          <div class="relative overflow-hidden rounded-2xl aspect-[3/4]">
+            <img data-speed="rand(0.15,0.9)" src="https://picsum.photos/id/11/600/800.webp" alt="rand 1"
+              class="absolute inset-0 w-full h-[150%] -top-[25%] object-cover" loading="lazy" decoding="async" />
+          </div>
+          <figcaption><code class="code-inline">rand(0.15,0.9)</code></figcaption>
+        </figure>
+
+        <figure class="space-y-2">
+          <div class="relative overflow-hidden rounded-2xl aspect-[3/4]">
+            <img data-speed="rand(0.15,0.9)" src="https://picsum.photos/id/22/600/800.webp" alt="rand 2"
+              class="absolute inset-0 w-full h-[150%] -top-[25%] object-cover" loading="lazy" decoding="async" />
+          </div>
+          <figcaption><code class="code-inline">rand(0.15,0.9)</code></figcaption>
+        </figure>
+
+        <figure class="space-y-2">
+          <div class="relative overflow-hidden rounded-2xl aspect-[3/4]">
+            <img data-speed="rand(0.15,0.9)" src="https://picsum.photos/id/33/600/800.webp" alt="rand 3"
+              class="absolute inset-0 w-full h-[150%] -top-[25%] object-cover" loading="lazy" decoding="async" />
+          </div>
+          <figcaption><code class="code-inline">rand(0.15,0.9)</code></figcaption>
+        </figure>
+
+        <figure class="space-y-2">
+          <div class="relative overflow-hidden rounded-2xl aspect-[3/4]">
+            <img data-speed="rand(0.15,0.9)" src="https://picsum.photos/id/44/600/800.webp" alt="rand 4"
+              class="absolute inset-0 w-full h-[150%] -top-[25%] object-cover" loading="lazy" decoding="async" />
+          </div>
+          <figcaption><code class="code-inline">rand(0.15,0.9)</code></figcaption>
+        </figure>
+
+      </div>
+
+      <div role="alert" class="alert" data-reveal="fadeUp">
+        <include file="@comp/icon.html" $icon="lucide/info.svg" $size="18" />
+        <div class="space-y-1">
+          <p class="p-sm font-medium">Vitesse recalculée à chaque chargement</p>
+          <p class="caption text-base-content/70">La valeur est tirée aléatoirement une seule fois au démarrage. Avec une borne max élevée (ex. <code class="code-inline">0.9</code>), augmenter le débordement à <code class="code-inline">h-[150%] -top-[25%]</code> pour éviter les bords vides.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Duo opposé (parallax-2-imgs) ─────────────────────────────── -->
+    <section class="space-y-8">
+      <div data-reveal="stagger" data-reveal-preset="maskLeft" data-reveal-stagger="0.08">
+        <h2 class="h2">Duo en parallaxe opposé</h2>
+        <p class="caption text-base-content/60">Deux images avec vitesses symétriques <code class="code-inline">+0.5</code> / <code class="code-inline">-0.5</code> — l'écart se creuse au scroll.</p>
+      </div>
+      <include file="@org/grids/parallax-2-imgs.html" />
+    </section>
+
+    <!-- ─── Attribut ──────────────────────────────────────────────────── -->
+    <section class="space-y-6">
+      <div data-reveal="stagger" data-reveal-preset="maskLeft" data-reveal-stagger="0.08">
+        <h2 class="h2">Référence</h2>
+        <p class="caption text-base-content/60">Un seul attribut à poser, directement sur l'image.</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-base-300" data-reveal="fadeUp">
+        <table class="table table-zebra w-full">
+          <thead>
+            <tr><th>Attribut</th><th>Valeur</th><th>Effet</th><th>Déplacement</th></tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="6"><code class="code-inline">data-speed</code></td><td><code class="code-inline">0.1</code> – <code class="code-inline">0.3</code></td><td>Subtil</td><td>±15 – ±45px</td></tr>
+            <tr><td><code class="code-inline">0.4</code> – <code class="code-inline">0.6</code></td><td>Visible</td><td>±60 – ±90px</td></tr>
+            <tr><td><code class="code-inline">0.7</code> – <code class="code-inline">1.0</code></td><td>Prononcé</td><td>±105 – ±150px</td></tr>
+            <tr><td><code class="code-inline">-0.1</code> – <code class="code-inline">-1.0</code></td><td>Sens inverse</td><td>Idem en négatif</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div role="alert" class="alert" data-reveal="fadeUp">
+        <include file="@comp/icon.html" $icon="lucide/info.svg" $size="18" />
+        <div class="space-y-1">
+          <p class="p-sm font-medium">L'image doit déborder de son conteneur</p>
+          <p class="caption text-base-content/70">Le conteneur a <code class="code-inline">overflow-hidden</code>. L'image utilise <code class="code-inline">h-[130%] -top-[15%]</code> pour absorber le déplacement sans montrer de bord vide. Adapter le pourcentage si <code class="code-inline">data-speed > 0.6</code>.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</include>

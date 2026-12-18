@@ -1,0 +1,367 @@
+<!---
+  demo-containers.html — Démonstration des conteneurs de mise en page
+-->
+<include file="@layout/common.html" $title="Démo — Conteneurs">
+
+  <div class="py-16 space-y-16">
+
+    <!--- En-tête -->
+    <header class="mx-auto max-w-3xl px-6 py-20 text-center md:py-28">
+      <p class="label text-primary mb-4">mise en page</p>
+      <h1 class="headline mb-6">Conteneurs</h1>
+      <p class="lead text-level-7 mb-10">
+        Quatre classes utilitaires pour cadrer le contenu horizontalement.
+        Toutes sont centrées (<code class="code-inline">mx-auto</code>). Chaque classe gère
+        son propre padding latéral — sauf <code class="code-inline">container-d</code> qui est pleine largeur sans marge.
+      </p>
+    </header>
+
+    <div class="container-b grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+
+        <div class="bg-neutral text-neutral-content p-5 space-y-2">
+          <p class="label opacity-60">container-a</p>
+          <p class="h5">Texte long</p>
+          <p class="p-sm opacity-80">Max <strong>672px</strong> — empêche les lignes trop larges. Usage : articles, pages éditoriales, texte de contenu.</p>
+          <code class="code-inline bg-neutral-content/10 text-neutral-content">class="container-a"</code>
+        </div>
+
+        <div class="bg-primary text-primary-content p-5 space-y-2">
+          <p class="label opacity-60">container-b</p>
+          <p class="h5">Page standard</p>
+          <p class="p-sm opacity-80">Max <strong>1152px</strong> — conteneur large pour les pages générales. Usage : grilles de cards, sections mixtes.</p>
+          <code class="code-inline bg-primary-content/10 text-primary-content">class="container-b"</code>
+        </div>
+
+        <div class="bg-accent text-accent-content p-5 space-y-2">
+          <p class="label opacity-60">container-c</p>
+          <p class="h5">Responsive Tailwind</p>
+          <p class="p-sm opacity-80">Max <strong>1536px</strong> (2xl) — padding latéral responsive. Usage : layouts larges à grande résolution.</p>
+          <code class="code-inline bg-accent-content/10 text-accent-content">class="container-c"</code>
+        </div>
+
+        <div class="bg-secondary text-secondary-content p-5 space-y-2">
+          <p class="label opacity-60">container-d</p>
+          <p class="h5">Layout pleine largeur</p>
+          <p class="p-sm opacity-80">Pas de max-width — s'étend sur toute la largeur disponible, sans padding latéral. Usage : dashboards, galeries.</p>
+          <code class="code-inline bg-secondary-content/10 text-secondary-content">class="container-d"</code>
+        </div>
+
+    </div>
+
+    <!-- ─── Légende ───────────────────────────────────────────────────── -->
+    <div class="container-b">
+      <div class="bg-base-200 rounded-box p-5 flex flex-wrap gap-x-6 gap-y-2 items-center">
+        <p class="label shrink-0">max-width des classes</p>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-3 h-3 rounded-sm bg-neutral/60"></span>
+          <span class="caption">.container-a — 672px</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-3 h-3 rounded-sm bg-primary/60"></span>
+          <span class="caption">.container-b — 1152px</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-3 h-3 rounded-sm bg-accent/60"></span>
+          <span class="caption">.container-c — 1536px (2xl)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-3 h-3 rounded-sm bg-secondary/60"></span>
+          <span class="caption">.container-d — pleine largeur</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── @ 375px — iPhone ─────────────────────────────────────────── -->
+    <section class="space-y-3">
+      <div class="container-b flex items-baseline gap-3 flex-wrap">
+        <p class="label">375px</p>
+        <span class="caption text-base-content/40">iPhone — tous les conteneurs sont en pleine largeur</span>
+      </div>
+      <div class="overflow-x-auto">
+        <div class="w-[375px] bg-base-200 p-3 space-y-2 mx-auto">
+
+          <div class="container-a">
+              <div class="bg-neutral text-neutral-content py-5 px-4 space-y-2">
+                  <p class="label opacity-60">container-a · pleine largeur</p>
+                  <p class="h6">Article, texte long</p>
+                  <div class="space-y-1.5 opacity-40">
+                      <div class="h-2 bg-neutral-content rounded-full w-full"></div>
+                      <div class="h-2 bg-neutral-content rounded-full w-4/5"></div>
+                      <div class="h-2 bg-neutral-content rounded-full w-full"></div>
+                  </div>
+              </div>
+
+          </div>
+
+          <div class="container-b">
+              <div class="bg-primary text-primary-content py-5 px-4 space-y-2">
+                  <p class="label opacity-60">container-b · pleine largeur</p>
+                  <p class="h6">Page, grille</p>
+                  <div class="grid grid-cols-2 gap-1.5 opacity-40">
+                      <div class="h-8 bg-primary-content rounded"></div>
+                      <div class="h-8 bg-primary-content rounded"></div>
+                  </div>
+              </div>
+
+          </div>
+
+          <div class="container-c ">
+              <div class="bg-accent text-accent-content py-5 px-4 space-y-2">
+            <p class="label opacity-60">container-c · pleine largeur</p>
+            <p class="h6">Responsive Tailwind</p>
+            <div class="grid grid-cols-2 gap-1.5 opacity-40">
+              <div class="h-8 bg-accent-content rounded"></div>
+              <div class="h-8 bg-accent-content rounded"></div>
+            </div>
+            </div>
+          </div>
+
+          <div class="container-d">
+              <div class="bg-secondary text-secondary-content py-5 space-y-2 px-4">
+                  <p class="label opacity-60">container-d · pleine largeur</p>
+                  <p class="h6">Dashboard, galerie</p>
+                  <div class="grid grid-cols-2 gap-1.5 opacity-40">
+                      <div class="h-8 bg-secondary-content rounded"></div>
+                      <div class="h-8 bg-secondary-content rounded"></div>
+                  </div>
+              </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-level-1 h-px container-b"></div>
+
+    <!-- ─── @ 768px — iPad portrait ───────────────────────────────────── -->
+    <section class="space-y-3">
+      <div class="container-b flex items-baseline gap-3 flex-wrap">
+        <p class="label">768px</p>
+        <span class="caption text-base-content/40">iPad portrait — container-a atteint sa limite à 672px et se centre</span>
+      </div>
+      <div class="overflow-x-auto">
+        <div class="w-[768px] bg-base-200 p-3 space-y-2 mx-auto">
+
+          <div class="container-a">
+            <div class="bg-neutral text-neutral-content py-5 px-4 space-y-2">
+              <p class="label opacity-60">container-a · limité à 672px, centré</p>
+              <p class="h6">Article, texte long</p>
+              <div class="space-y-1.5 opacity-40">
+                <div class="h-2 bg-neutral-content rounded-full w-full"></div>
+                <div class="h-2 bg-neutral-content rounded-full w-4/5"></div>
+                <div class="h-2 bg-neutral-content rounded-full w-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="container-b">
+            <div class="bg-primary text-primary-content py-5 px-4 space-y-2">
+              <p class="label opacity-60">container-b · pleine largeur</p>
+              <p class="h6">Page, grille</p>
+              <div class="grid grid-cols-3 gap-1.5 opacity-40">
+                <div class="h-8 bg-primary-content rounded"></div>
+                <div class="h-8 bg-primary-content rounded"></div>
+                <div class="h-8 bg-primary-content rounded"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="container-c">
+            <div class="bg-accent text-accent-content py-5 px-4 space-y-2">
+              <p class="label opacity-60">container-c · pleine largeur (&lt; 1536px)</p>
+              <p class="h6">Responsive Tailwind</p>
+              <div class="grid grid-cols-3 gap-1.5 opacity-40">
+                <div class="h-8 bg-accent-content rounded"></div>
+                <div class="h-8 bg-accent-content rounded"></div>
+                <div class="h-8 bg-accent-content rounded"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="container-d">
+            <div class="bg-secondary text-secondary-content py-5 px-4 space-y-2">
+              <p class="label opacity-60">container-d · pleine largeur</p>
+              <p class="h6">Dashboard, galerie</p>
+              <div class="grid grid-cols-3 gap-1.5 opacity-40">
+                <div class="h-8 bg-secondary-content rounded"></div>
+                <div class="h-8 bg-secondary-content rounded col-span-2"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-level-1 h-px container-b"></div>
+
+    <!-- ─── @ 1280px — Laptop ──────────────────────────────────────────── -->
+    <section class="space-y-3">
+      <div class="container-b flex items-baseline gap-3 flex-wrap">
+        <p class="label">1280px</p>
+        <span class="caption text-base-content/40">Laptop — container-b atteint sa limite à 1152px et se centre, container-c suit le breakpoint xl (1280px)</span>
+      </div>
+      <div class="overflow-x-auto">
+        <div class="w-[1280px] bg-base-200 p-3 space-y-2 mx-auto">
+
+          <div class="container-a">
+            <div class="bg-neutral text-neutral-content py-5 px-4 space-y-2">
+              <p class="label opacity-60">container-a · limité à 672px, centré</p>
+              <p class="h6">Article, texte long</p>
+              <div class="space-y-1.5 opacity-40">
+                <div class="h-2 bg-neutral-content rounded-full w-full"></div>
+                <div class="h-2 bg-neutral-content rounded-full w-4/5"></div>
+                <div class="h-2 bg-neutral-content rounded-full w-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="container-b">
+            <div class="bg-primary text-primary-content py-5 px-4 space-y-2">
+              <p class="label opacity-60">container-b · limité à 1152px, centré</p>
+              <p class="h6">Page, grille</p>
+              <div class="grid grid-cols-4 gap-1.5 opacity-40">
+                <div class="h-8 bg-primary-content rounded"></div>
+                <div class="h-8 bg-primary-content rounded"></div>
+                <div class="h-8 bg-primary-content rounded"></div>
+                <div class="h-8 bg-primary-content rounded"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="container-c">
+            <div class="bg-accent text-accent-content py-5 px-4 space-y-2">
+              <p class="label opacity-60">container-c · pleine largeur (&lt; 1536px)</p>
+              <p class="h6">Responsive Tailwind</p>
+              <div class="grid grid-cols-4 gap-1.5 opacity-40">
+                <div class="h-8 bg-accent-content rounded"></div>
+                <div class="h-8 bg-accent-content rounded col-span-2"></div>
+                <div class="h-8 bg-accent-content rounded"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="container-d">
+            <div class="bg-secondary text-secondary-content py-5 px-4 space-y-2">
+              <p class="label opacity-60">container-d · pleine largeur</p>
+              <p class="h6">Dashboard, galerie</p>
+              <div class="grid grid-cols-5 gap-1.5 opacity-40">
+                <div class="h-8 bg-secondary-content rounded"></div>
+                <div class="h-8 bg-secondary-content rounded col-span-3"></div>
+                <div class="h-8 bg-secondary-content rounded"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-level-1 h-px container-b"></div>
+
+    <!-- ─── @ 1920px — Full HD ─────────────────────────────────────────── -->
+    <section class="space-y-3">
+      <div class="container-b flex items-baseline gap-3 flex-wrap">
+        <p class="label">1920px</p>
+        <span class="caption text-base-content/40">Full HD — container-b atteint sa limite à 1152px et se centre, container-c limité à 1536px (2xl) et se centre, container-d toujours pleine largeur</span>
+      </div>
+      <div class="overflow-x-auto">
+        <div class="w-[1920px] bg-base-200 p-3 space-y-2 mx-auto">
+
+          <div class="container-a">
+            <div class="bg-neutral text-neutral-content py-5 px-4 space-y-2">
+              <p class="label opacity-60">container-a · limité à 672px, centré</p>
+              <p class="h6">Article, texte long</p>
+              <div class="space-y-1.5 opacity-40">
+                <div class="h-2 bg-neutral-content rounded-full w-full"></div>
+                <div class="h-2 bg-neutral-content rounded-full w-4/5"></div>
+                <div class="h-2 bg-neutral-content rounded-full w-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="container-b">
+            <div class="bg-primary text-primary-content py-5 px-4 space-y-2">
+              <p class="label opacity-60">container-b · limité à 1152px, centré</p>
+              <p class="h6">Page, grille</p>
+              <div class="grid grid-cols-4 gap-1.5 opacity-40">
+                <div class="h-8 bg-primary-content rounded"></div>
+                <div class="h-8 bg-primary-content rounded"></div>
+                <div class="h-8 bg-primary-content rounded"></div>
+                <div class="h-8 bg-primary-content rounded"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="container-c">
+            <div class="bg-accent text-accent-content py-5 px-4 space-y-2">
+              <p class="label opacity-60">container-c · limité à 1536px, centré</p>
+              <p class="h6">Responsive Tailwind</p>
+              <div class="grid grid-cols-5 gap-1.5 opacity-40">
+                <div class="h-8 bg-accent-content rounded"></div>
+                <div class="h-8 bg-accent-content rounded col-span-3"></div>
+                <div class="h-8 bg-accent-content rounded"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="container-d">
+            <div class="bg-secondary text-secondary-content py-5 px-4 space-y-2">
+              <p class="label opacity-60">container-d · toujours pleine largeur</p>
+              <p class="h6">Dashboard, galerie</p>
+              <div class="grid grid-cols-6 gap-1.5 opacity-40">
+                <div class="h-8 bg-secondary-content rounded"></div>
+                <div class="h-8 bg-secondary-content rounded col-span-4"></div>
+                <div class="h-8 bg-secondary-content rounded"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Récapitulatif ─────────────────────────────────────────────── -->
+    <section class="container-b pb-10">
+      <h2 class="h3 mb-6">Récapitulatif</h2>
+      <div class="overflow-x-auto">
+        <table class="table table-zebra w-full">
+          <thead>
+            <tr>
+              <th>Classe</th>
+              <th>Max-width</th>
+              <th>Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="code-inline">.container-a</code></td>
+              <td>672 px</td>
+              <td>Articles, texte long, contenu éditorial</td>
+            </tr>
+            <tr>
+              <td><code class="code-inline">.container-b</code></td>
+              <td>1152 px</td>
+              <td>Pages générales, grilles de cards, sections mixtes</td>
+            </tr>
+            <tr>
+              <td><code class="code-inline">.container-c</code></td>
+              <td>1536 px (max-w-screen-2xl)</td>
+              <td>Layouts larges, padding latéral responsive, centré au-delà de 1536 px</td>
+            </tr>
+            <tr>
+              <td><code class="code-inline">.container-d</code></td>
+              <td>aucune</td>
+              <td>Dashboards, galeries, layouts pleine largeur sans padding</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption text-base-content/50 mt-4">
+        Toutes les classes incluent <code class="code-inline">mx-auto</code>. Le padding latéral varie : <code class="code-inline">px-8 sm:px-12</code> pour <em>a</em>, <code class="code-inline">px-4 sm:px-8</code> pour <em>b</em>, <code class="code-inline">px-0 sm:px-4 md:px-8</code> pour <em>c</em>, aucun pour <em>d</em>.
+      </p>
+    </section>
+
+  </div>
+
+</include>

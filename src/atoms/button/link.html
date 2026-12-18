@@ -1,0 +1,9 @@
+<!---
+  link.html — Lien textuel
+  Variables : url, label, target
+-->
+
+<a href="#" class="btn btn-link inline-flex w-fit no-underline text-white px-0 gap-2 [&_.icon]:shrink-0 xl:btn-lg xl:h-auto" rel="noopener noreferrer" ty-if="url" ty-href="url">
+    <span class="min-w-0 truncate" ty-text="label">En savoir plus</span>
+    <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="16"/>
+</a>

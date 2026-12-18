@@ -1,0 +1,62 @@
+<!---
+  sections.html — Blocs disponibles dans la liste polymorphe des sections
+  Usage : <include file="@layout/sections.html" />
+-->
+<div ty-structure="sections" ty-list="sections"
+     class="lg:[&>.section-text-image-item:nth-child(even_of_.section-text-image-item)_.text-image]:flex-row-reverse">
+
+
+    <section ty-list-item="features">
+        <include file="@org/features/features.html"/>
+    </section>
+
+    <section ty-list-item="planning">
+        <include file="@org/contents/planning.html"/>
+    </section>
+
+    <section ty-list-item="quote">
+        <include file="@org/contents/quote.html"/>
+    </section>
+
+
+    <section ty-list-item="contentTextImage" class="section-text-image-item">
+        <include file="@org/contents/text-image.html"/>
+    </section>
+
+    <section ty-list-item="cardTextImage">
+        <include file="@org/cards/text-image.html"/>
+    </section>
+
+    <section ty-list-item="heading">
+        <include file="@org/contents/heading.html"/>
+    </section>
+
+    <section ty-list-item="headingSlider">
+        <include file="@org/headline/headline-slider.html"/>
+    </section>
+
+    <section ty-list-item="headingMcp">
+        <include file="@org/headline/headline-mcp.html"/>
+    </section>
+
+    <section ty-list-item="headingFloating">
+        <include file="@org/headline/headline-floating.html"/>
+    </section>
+
+    <section ty-list-item="stickyStats">
+        <include file="@org/stickies/sticky-stats.html"/>
+    </section>
+
+    <section ty-list-item="stickyKeysMedias">
+        <include file="@org/stickies/sticky-keys-medias.html"/>
+    </section>
+
+    <section ty-list-item="interface">
+        <include file="@org/heroes/hero-interface.html"/>
+    </section>
+
+    <section ty-list-item="pricings">
+        <include file="@org/pricings/pricing.html"/>
+    </section>
+
+</div>

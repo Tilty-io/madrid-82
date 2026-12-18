@@ -1,0 +1,20 @@
+/* ── Preset : star-wars — wipe gauche → droite ─────────────────────────────── */
+@use './shared';
+@use './star-wars-pre-transition' as pre;
+
+@keyframes vt-starwars-wipe {
+  from { clip-path: inset(0 100% 0 0); } /* masqué — marge droite = 100% */
+  to   { clip-path: inset(0 0% 0 0);   } /* révélé — marge droite = 0   */
+}
+
+@include pre.curtain('star-wars', 'vt-pre-sw-w2e');
+
+/* L'ancienne page s'assombrit et se désature pendant le wipe. */
+::view-transition-old(root) {
+  animation: vt-darken var(--vt-duration) linear forwards;
+}
+
+/* La nouvelle page est révélée par le wipe gauche -> droite. */
+::view-transition-new(root) {
+  animation: vt-starwars-wipe var(--vt-duration) linear;
+}

@@ -1,0 +1,9 @@
+/* ── Keyframes partagés entre tous les presets de view-transition ───────────── */
+
+/* Assombrit la page sortante pendant la transition */
+@keyframes vt-darken {
+  from { filter: brightness(1)   saturate(1); }
+  to   { filter: brightness(0.8) saturate(0); }
+}
+
+

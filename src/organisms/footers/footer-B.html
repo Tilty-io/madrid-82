@@ -1,0 +1,58 @@
+<!---
+  footer-B.html — Footer minimaliste centré : logo, liens horizontaux, réseaux sociaux, copyright
+  ─────────────────────────────────────────────────────────────────────────────────────────────────
+  Usage : remplacer le logo, les liens et les icônes réseaux sociaux selon votre projet.
+-->
+<footer title="footer-B" class="bg-base-200 text-base-content">
+
+  <div class="container mx-auto px-6 py-12 flex flex-col items-center gap-8">
+
+    <!-- Logo -->
+    <a href="/" ty-href="globals.nav.logo.link" class="flex items-center gap-2" data-reveal="fadeDown" data-reveal-duration="0.6">
+      <img src="https://media-gone-wild.tilty.io/logo"
+           ty-src="globals.nav.logo.image.resize(600,300)"
+           alt="Logo" class="h-8 w-auto" />
+    </a>
+
+    <!-- Liens de navigation horizontaux -->
+    <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2"
+      data-reveal="stagger" data-reveal-preset="fadeUp" data-reveal-stagger="0.07" data-reveal-delay="0.1" data-reveal-selector="a">
+      <a class="caption hover:text-primary transition-colors" href="#">Accueil</a>
+      <a class="caption hover:text-primary transition-colors" href="#">Services</a>
+      <a class="caption hover:text-primary transition-colors" href="#">À propos</a>
+      <a class="caption hover:text-primary transition-colors" href="#">Blog</a>
+      <a class="caption hover:text-primary transition-colors" href="#">Contact</a>
+    </nav>
+
+    <!-- Séparateur -->
+    <div class="w-full max-w-xs h-px bg-base-content/15" data-reveal="maskRight" data-reveal-delay="0.25" data-reveal-duration="0.8"></div>
+
+    <!-- Réseaux sociaux -->
+    <div class="flex items-center gap-4"
+      data-reveal="stagger" data-reveal-preset="fade" data-reveal-stagger="0.08" data-reveal-delay="0.3" data-reveal-selector="a">
+      <a href="#" class="text-base-content/50 hover:text-primary transition-colors" aria-label="Favoris">
+        <include file="@comp/icon.html" $icon="lucide/heart.svg" $size="18" $color="currentColor" />
+      </a>
+      <a href="#" class="text-base-content/50 hover:text-primary transition-colors" aria-label="Instagram">
+        <include file="@comp/icon.html" $icon="brands/instagram.svg" $size="18" $color="currentColor" />
+      </a>
+      <a href="#" class="text-base-content/50 hover:text-primary transition-colors" aria-label="Newsletter">
+        <include file="@comp/icon.html" $icon="lucide/mail.svg" $size="18" $color="currentColor" />
+      </a>
+    </div>
+
+    <!-- Copyright + légal -->
+    <p class="caption text-base-content/40 text-center" data-reveal="fade" data-reveal-delay="0.4" data-reveal-duration="0.8">
+      © 2026 footer-B · <a class="hover:text-base-content transition-colors" href="#">Mentions légales</a> · <button class="hover:text-base-content transition-colors" type="button" data-cc="show-consentModal">Cookies</button>
+    </p>
+
+  </div>
+
+</footer>
+
+
+
+
+
+
+

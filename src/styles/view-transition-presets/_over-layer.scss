@@ -1,0 +1,43 @@
+/* ── Preset : over-layer — volet coloré deux phases ───────────────────────────
+ * Technique : clip-path sur les snapshots root — la page reste statique.
+ *   Le volet coloré (background-color de ::view-transition) se révèle et
+ *   se couvre progressivement via le recadrage du snapshot.
+ *
+ * Phase 1 : l'ancienne page se masque depuis la gauche  → volet apparent depuis la gauche
+ * Phase 2 : la nouvelle page se révèle depuis la gauche → volet repart vers la droite
+ *
+ * Pas de DOM supplémentaire requis.
+ * ──────────────────────────────────────────────────────────────────────────── */
+@use './shared';
+
+/* Le volet = fond coloré, exposé quand les snapshots root sont clippés */
+::view-transition {
+  background-color: var(--color-neutral-0);
+}
+
+/* Phase 1 : ancienne page masquée depuis la gauche (inset gauche 0 → 100%) */
+@keyframes vt-over-old-cover {
+  from { clip-path: inset(0 0 0   0%); }
+  to   { clip-path: inset(0 0 0 100%); }
+}
+
+/* Phase 2 : nouvelle page révélée depuis la gauche (inset droite 100% → 0) */
+@keyframes vt-over-new-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0   0% 0 0); }
+}
+
+::view-transition-old(root) {
+  animation: vt-over-old-cover var(--vt-duration) ease-in forwards,
+             vt-darken         var(--vt-duration) ease-in forwards;
+}
+
+/* délai = durée phase 1 + pause volet fermé */
+::view-transition-new(root) {
+  animation: vt-over-new-reveal var(--vt-duration) ease-out both;
+  animation-delay: calc(var(--vt-duration) + var(--vt-pause-duration));
+}
+
+
+
+

@@ -1,0 +1,23 @@
+<!---
+  card-minimal.html — Carte minimale : image portrait, titre et lien de découverte
+  Variables : image, title, linkLabel, href
+-->
+<article class="group relative px-2">
+  <div class="overflow-hidden rounded-2xl">
+    <img
+      src="https://picsum.photos/id/118/1200/1200.webp"
+      ty-src="image.resize(1200,1200)"
+      ty-alt="title"
+      alt="Planche à découper en bois"
+      class="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105"
+      loading="lazy"
+      decoding="async" />
+  </div>
+  <div class="mt-6 flex items-baseline justify-between gap-4">
+    <div>
+      <p class="h3 font-medium" ty-text="title">Atelier bois</p>
+      <span class="p-lg link link-hover mt-0.5 block" ty-text="linkLabel">Découvrir</span>
+    </div>
+  </div>
+  <a href="#" ty-if="link" ty-href="link" class="absolute inset-0 z-10 rounded-2xl" aria-label="Découvrir la carte"></a>
+</article>

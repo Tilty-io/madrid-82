@@ -1,0 +1,90 @@
+/*
+ * Tokens de couleurs synchronisés avec Figma.
+ *
+ * Les palettes primary et neutral sont fixes. Les alias level-* et primary-1/2
+ * suivent le thème clair ou sombre porté par data-theme.
+ */
+
+@theme {
+    /* Désactive les palettes natives Tailwind : seuls les tokens du projet sont générés. */
+    --color-*: initial;
+    --color-inherit: inherit;
+    --color-current: currentColor;
+    --color-transparent: transparent;
+    --color-white: #FFFFFF;
+
+    --color-primary-10: #F2FCF9;
+    --color-primary-25: #E9FAF6;
+    --color-primary-50: #D9F6F2;
+    --color-primary-100: #BFEFEA;
+    --color-primary-200: #80E0D4;
+    --color-primary-300: #40D0BF;
+    --color-primary-400: #00C0A9;
+    --color-primary-500: #06AC99;
+    --color-primary-600: #0D9789;
+    --color-primary-700: #138378;
+    --color-primary-800: #1A6E68;
+    --color-primary-900: #36585C;
+
+    --color-neutral-0: #FFFFFF;
+    --color-neutral-15: #FDFDFE;
+    --color-neutral-25: #FBFCFD;
+    --color-neutral-50: #F7F8FA;
+    --color-neutral-100: #EDEFF1;
+    --color-neutral-200: #D2D5D8;
+    --color-neutral-300: #B1B4B8;
+    --color-neutral-400: #8D9196;
+    --color-neutral-500: #6A6E73;
+    --color-neutral-600: #494E53;
+    --color-neutral-700: #2F3338;
+    --color-neutral-800: #1B1F25;
+    --color-neutral-900: #101419;
+
+    --color-dark: var(--color-neutral-900);
+    --color-light: var(--color-neutral-15);
+    --color-level-0: var(--color-neutral-900);
+    --color-level-1: var(--color-neutral-800);
+    --color-level-2: var(--color-neutral-700);
+    --color-level-3: var(--color-neutral-600);
+    --color-level-4: var(--color-neutral-500);
+    --color-level-5: var(--color-neutral-300);
+    --color-level-6: var(--color-neutral-50);
+    --color-level-7: var(--color-neutral-25);
+    --color-level-8: var(--color-neutral-15);
+    --color-level-9: var(--color-neutral-0);
+    --color-primary-1: var(--color-primary-700);
+    --color-primary-2: var(--color-primary-900);
+}
+
+:root,
+[data-theme="dark"] {
+    --color-level-0: var(--color-neutral-900);
+    --color-level-1: var(--color-neutral-800);
+    --color-level-2: var(--color-neutral-700);
+    --color-level-3: var(--color-neutral-600);
+    --color-level-4: var(--color-neutral-500);
+    --color-level-5: var(--color-neutral-300);
+    --color-level-6: var(--color-neutral-50);
+    --color-level-7: var(--color-neutral-25);
+    --color-level-8: var(--color-neutral-15);
+    --color-level-9: var(--color-neutral-0);
+    --color-primary-1: var(--color-primary-700);
+    --color-primary-2: var(--color-primary-900);
+}
+
+[data-theme="light"] {
+    --color-level-0: var(--color-neutral-0);
+    --color-level-1: var(--color-neutral-15);
+    --color-level-2: var(--color-neutral-25);
+    --color-level-3: var(--color-neutral-50);
+    --color-level-4: var(--color-neutral-300);
+    --color-level-5: var(--color-neutral-500);
+    --color-level-6: var(--color-neutral-600);
+    --color-level-7: var(--color-neutral-700);
+    --color-level-8: var(--color-neutral-800);
+    --color-level-9: var(--color-neutral-900);
+    --color-primary-1: var(--color-primary-50);
+    --color-primary-2: var(--color-primary-10);
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

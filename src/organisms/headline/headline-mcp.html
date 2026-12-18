@@ -1,0 +1,100 @@
+<!---
+  headline-mcp.html — Headline avec requêtes IA écrites en boucle
+  Variables : kicker, text1, text2, headlineMcpSlides[] (word, prompt), buttons[]
+  Usage : <include file="@org/headline/headline-mcp.html" />
+-->
+<section
+  x-data="headlineMcp"
+  class="headline-mcp container-c flex flex-col items-center overflow-hidden space-y-section"
+>
+  <div class="flex w-full flex-col items-center space-y-text">
+    <include file="@at/text/kicker.html" data-reveal="fadeBlur" />
+
+    <h1
+      class="h1 w-full text-center"
+      data-reveal="words"
+      data-reveal-selector="[data-headline-mcp-reveal-word]"
+      data-reveal-duration="0.9"
+      data-reveal-stagger="0.06"
+      data-reveal-delay="0.1"
+    >
+      <span class="sr-only">
+        <span ty-text="text1">Intégration</span>
+        <span x-text="activeTitle">du contenu</span>
+        <span ty-text="text2">avec IA</span>
+      </span>
+
+      <span aria-hidden="true">
+        <span class="block" data-headline-mcp-reveal-word>
+          <span
+            class="headline-mcp__words"
+            x-bind:class="{
+              'headline-mcp__words--animating': isTitleAnimating,
+              'headline-mcp__words--resetting': isTitleResetting
+            }"
+            x-on:animationend="completeTitleTransition($event, 'headline-mcp-word-in')"
+            x-cloak
+          >
+            <span class="headline-mcp__word headline-mcp__word--incoming" x-text="activeTitle">du contenu</span>
+            <span class="headline-mcp__word headline-mcp__word--outgoing" x-text="previousTitle">du contenu</span>
+          </span>
+        </span>
+
+        <div class="flex flex-wrap items-center justify-center">
+          <span class="inline-block whitespace-nowrap" data-headline-mcp-reveal-word ty-text="text1">Intégration</span>
+          <span class="floating mx-6 mt-4" aria-hidden="true">
+            <include file="@at/image/icon-tile.html" />
+          </span>
+          <span class="inline-block whitespace-nowrap" data-headline-mcp-reveal-word ty-text="text2">avec IA</span>
+        </div>
+      </span>
+    </h1>
+
+    <div class="sr-only" aria-label="Requêtes IA configurées" ty-list="headlineMcpSlides">
+      <span
+        data-headline-mcp-slide
+        data-word="du contenu"
+        data-prompt="Traduis tout mon site en anglais"
+        ty-list-item="mcpSlide"
+        ty-bind:data-word="word"
+        ty-bind:data-prompt="prompt"
+      >
+        <span ty-text="word">du contenu</span> : <span ty-text="prompt">Traduis tout mon site en anglais</span>
+      </span>
+    </div>
+
+    <div
+      class="headline-mcp__prompt flex w-full max-w-3xl items-center gap-2 rounded-full border border-neutral-200 bg-neutral-0 p-2 text-neutral-900 sm:gap-4 sm:p-3"
+      aria-hidden="true"
+    >
+      <span class="shrink-0 p-1">
+        <include file="@comp/icon.html" $icon="lucide/plus.svg" $size="28" />
+      </span>
+
+      <span class="headline-mcp__prompt-viewport p-sm min-w-0 flex-1 text-neutral-500">
+        <span
+          class="headline-mcp__prompt-copy block truncate"
+          x-bind:class="{ 'headline-mcp__prompt-copy--exiting': isPromptExiting }"
+          x-on:animationend.self="completePromptExit($event)"
+        >
+          <span x-text="typedPrompt">Traduis tout mon site en anglais</span><span class="headline-mcp__cursor bg-neutral-800"></span>
+        </span>
+      </span>
+
+      <span class="p-sm hidden shrink-0 items-center gap-1 text-neutral-500 sm:inline-flex">
+        High
+        <include file="@comp/icon.html" $icon="lucide/chevron-down.svg" $size="16" />
+      </span>
+
+      <span class="shrink-0 p-1">
+        <include file="@comp/icon.html" $icon="lucide/mic.svg" $size="24" />
+      </span>
+
+      <span class="btn btn-secondary btn-circle btn-sm pointer-events-none shrink-0">
+        <include file="@comp/icon.html" $icon="lucide/arrow-up.svg" $size="24" />
+      </span>
+    </div>
+
+    <include file="@mol/list/btns.html" data-reveal="fadeBlur" />
+  </div>
+</section>

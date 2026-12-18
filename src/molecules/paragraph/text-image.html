@@ -1,0 +1,23 @@
+<!---
+  text-image.html — Compositions éditoriales mêlant texte et image
+  ───────────────────────────────────────────────────────────────
+  Variables : kicker, title, text, features, cta, images, items
+  Usage : copier ce bloc et personnaliser titre, accroche, CTA et images.
+  Hauteur : sur ordinateur, le texte dimensionne le bloc et le média remplit sa colonne en cover.
+-->
+
+
+<div class="text-image grid md:grid-cols-2 mb-8 relative rounded-2xl overflow-hidden bg-level-1 shadow-2xl items-stretch">
+
+    <div class="space-padding-c self-center space-y-text" data-reveal="stagger"
+         data-reveal-preset="fadeRight" data-reveal-stagger="0.2" data-reveal-delay="0.55">
+        <include file="@mol/paragraph/content-h3.html"/>
+        <include file="@mol/list/features.html"/>
+        <include file="@mol/list/btns.html"/>
+    </div>
+
+    <div class="relative min-w-0 aspect-[720/640] md:aspect-auto">
+        <include file="@mol/swiper/swiper-caroussel.html" class="!absolute inset-0 [&>.swiper]:h-full [&>.swiper]:aspect-auto"/>
+    </div>
+
+</div>

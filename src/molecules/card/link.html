@@ -1,0 +1,38 @@
+<!---
+  link.html — Carte éditoriale compacte avec pictogramme, titre et lien d'action
+  Variables : pictogramme.image, pictogramme.alt, titre, cta, link
+-->
+<article
+        class="group relative flex min-w-xs flex-col justify-between gap-6 rounded-tr-[3rem] bg-primary/25 space-padding text-base-content">
+    <!--- Pictogramme principal -->
+    <div class="size-16" ty-if="pictogramme">
+        <img
+                class="size-16 object-contain"
+                src="https://picsum.photos/id/64/192/192.webp"
+                alt="Portrait"
+                width="76"
+                height="96"
+                ty-src="pictogramme.resize(192,192)"
+                ty-alt="pictogramme.alt"
+        />
+    </div>
+
+    <!--- Bloc texte -->
+    <div class="flex justify-between w-full gap-2 h-full min-w-0 flex-col ">
+        <div class=" flex flex-col gap-2">
+            <h2 class="h2 line-clamp-4 wrap-break-word min-w-60" ty-html="title">Titre du lien</h2>
+            <div class="wrap-break-word min-w-60 mb-2 " ty-if="description" ty-html="description"></div>
+        </div>
+        <!--- Le CTA visuel dépend du lien Tilty : si href est vide, le CTA n'est pas rendu. -->
+        <div class="p-lg inline-flex items-center gap-2 leading-none" ty-if="link">
+            <span class="transition-transform duration-300 group-hover:translate-x-0.5" ty-text="cta">Découvrir</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-1.5">
+                <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="24" $color="currentColor"/>
+            </span>
+        </div>
+    </div>
+
+    <!--- Lien global conditionnel : si href est vide, la carte n'est pas cliquable. -->
+    <a href="#" ty-if="link" ty-href="link" class="absolute inset-0 z-10 rounded-tr-[3rem]"
+       aria-label="Découvrir : Nos balades"></a>
+</article>

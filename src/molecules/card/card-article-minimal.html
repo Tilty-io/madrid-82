@@ -1,0 +1,31 @@
+<!---
+  card-article-minimal.html — Carte éditoriale avec image, titre, description et lien global
+  Variables : categorie, titre, description, image, href
+-->
+<article class="relative flex h-full flex-col gap-6 rounded-3xl bg-base-200 p-6 group lg:p-12">
+    <!--- Catégorie de l’article -->
+    <p class="label" ty-text="categorie">Exposition</p>
+
+    <!--- Titre principal, autorise le HTML via Tilty -->
+    <h2 class="h1 lg:max-w-[85%]" ty-html="titre">Hidden Brillaud</h2>
+
+    <!--- Description tronquée visuellement en bas via mask -->
+    <div class="p min-h-0 flex-1 overflow-hidden text-base-content/70 mask-b-from-80% mask-b-to-100% md:max-w-[85%]"
+         ty-html="description">
+        Latius iam disseminata licentia onerosus bonis omnibus Caesar nullum post haec adhibens modum orientis latera cuncta vexabat nec honoratis parcens nec urbium primatibus nec plebeïis.
+    </div>
+
+    <!--- Média principal de l’article -->
+    <div class="block aspect-4/3 shrink-0 overflow-hidden rounded-xl">
+        <img src="https://picsum.photos/id/310/800/800.webp"
+             ty-src="image.resize(800,800)"
+             ty-alt="titre"
+             alt="Exposition Hidden Brillaud"
+             class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+             loading="lazy"
+             decoding="async" />
+    </div>
+
+    <!--- Lien global conditionnel : si l'URL est vide, la carte n'est pas cliquable. -->
+    <a href="#" ty-if="link" ty-href="link" class="absolute inset-0 z-10 rounded-2xl" aria-label="Voir l’article : Hidden Brillaud"></a>
+</article>

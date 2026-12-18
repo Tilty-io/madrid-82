@@ -1,0 +1,55 @@
+<!---
+  form-contact-glass.html — Formulaire Glassmorphism superposé sur une image
+-->
+<section title="form-contact-glass" id="form-contact-glass" class="relative py-24 md:py-32 flex items-center justify-center min-h-[700px]">
+    <!-- Arrière-plan -->
+    <div class="absolute inset-0">
+        <img src="https://picsum.photos/id/40/1600/900.webp" alt="Fond nature" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-base-300/40"></div>
+    </div>
+
+    <!-- Formulaire en Glassmorphism -->
+    <div class="container-c relative z-10">
+        <div class="max-w-lg mx-auto glass p-8 md:p-10 rounded-3xl shadow-2xl backdrop-blur-md bg-opacity-60 bg-base-100">
+            <h2 class="h3 mb-2 text-center">Un projet en tête ?</h2>
+            <p class="p-sm text-center text-base-content/80 mb-8">Discutons-en autour d'un café virtuel.</p>
+
+            <form x-data="web3Forms" class="space-y-4" novalidate action="https://api.web3forms.com/submit" method="POST" x-on:submit="handleSubmit">
+                <input type="hidden" name="access_key" x-bind:value="accessKey">
+
+                <div role="alert" class="alert alert-error" x-show="keyMissing" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="20" $color="currentColor" />
+                    <span class="p-sm">Erreur de configuration. <code x-text="keyErrorCode"></code></span>
+                </div>
+                <div role="alert" class="alert alert-success" x-show="success" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/check.svg" $size="20" $color="currentColor" />
+                    <span class="p-sm">Bien reçu !</span>
+                </div>
+                <div role="alert" class="alert alert-error" x-show="submitError" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/alert-circle.svg" $size="20" $color="currentColor" />
+                    <span class="p-sm">Erreur. <code x-text="submitError"></code></span>
+                </div>
+
+                <div x-show="!success" class="space-y-4">
+                    <div class="form-control w-full">
+                        <input class="input bg-base-100/50 backdrop-blur-sm w-full validator placeholder:text-base-content/60 border-neutral-0/20 focus:border-neutral-0/50" type="text" name="nom" placeholder="Votre nom" required />
+                    </div>
+
+                    <div class="form-control w-full">
+                        <input class="input bg-base-100/50 backdrop-blur-sm w-full validator placeholder:text-base-content/60 border-neutral-0/20 focus:border-neutral-0/50" type="email" name="email" placeholder="Votre email" required />
+                    </div>
+
+                    <div class="form-control w-full">
+                        <textarea class="textarea bg-base-100/50 backdrop-blur-sm min-h-28 w-full validator placeholder:text-base-content/60 border-neutral-0/20 focus:border-neutral-0/50" name="message" placeholder="Votre message" required></textarea>
+                    </div>
+
+                    <button class="btn btn-neutral btn-block mt-2" type="submit" x-bind:disabled="loading">
+                        <span class="loading loading-dots loading-sm" x-show="loading" x-cloak></span>
+                        <span x-show="!loading">Envoyer</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+

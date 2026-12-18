@@ -1,0 +1,6 @@
+interface:
+  display_name: "Nettoyage des icônes Starter Zero"
+  short_description: "Audite et nettoie les SVG locaux inutilisés"
+  default_prompt: "Use $starter-zero-icon-cleanup pour auditer les icônes locales inutilisées de ce projet sans rien supprimer avant mon accord."
+policy:
+  allow_implicit_invocation: true

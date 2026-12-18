@@ -1,0 +1,215 @@
+<!---
+  headline-swiper.html - Headline synchronisé avec un Swiper média
+  Variables : slides (titleLineOne, titleLineTwo, accentWord, titleLineThree, scriptWord, projectTitle, href, image, video, poster, duration)
+  Usage : <include file="@org/headline/headline-swiper.html" />
+-->
+<section
+  title="headline-swiper"
+  x-data="heroHeadingSwiper({
+    imageDelay: 5600,
+    swiper: {
+      loop: true,
+      slidesPerView: 'auto',
+      spaceBetween: 28,
+      speed: 850,
+      navigation: {
+        nextEl: $el.querySelector('.hero-heading-swiper-next'),
+        prevEl: $el.querySelector('.hero-heading-swiper-prev')
+      }
+    }
+  })"
+  class="is-top-hero relative isolate min-h-svh overflow-hidden">
+
+  <div class="container-c relative z-10 flex min-h-svh items-center px-4 py-16 md:py-20 xl:py-24">
+    <div class="grid w-full items-center gap-10 xl:grid-cols-[minmax(0,47rem)_minmax(0,1fr)] xl:gap-8 2xl:grid-cols-[minmax(0,54rem)_minmax(0,1fr)]">
+      <div class="relative z-20 min-w-0 space-y-8">
+        <div class="max-w-[54rem]">
+          <h1 class="h1">
+            <span class="block max-w-full break-words" x-text="activeSlide.titleLineOne">Come for</span>
+            <span class="block max-w-full break-words" x-text="activeSlide.titleLineTwo">digital</span>
+            <span class="-mt-2 block max-w-full break-words pl-[52%] font-[var(--font-quote)] font-normal md:-mt-4" x-text="activeSlide.accentWord">ideas</span>
+            <span class="-mt-2 block max-w-full break-words md:-mt-4" x-text="activeSlide.titleLineThree">Stay for global</span>
+            <span class="-mt-3 block max-w-full break-words font-[var(--font-quote)] font-normal md:-mt-6" x-text="activeSlide.scriptWord">experiences</span>
+          </h1>
+        </div>
+
+        <div class="w-full max-w-md space-y-6 md:ml-[34%]">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="btn btn-ghost btn-circle btn-sm"
+              aria-label="Slide précédente"
+              x-on:click="previous()">
+              <include file="@comp/icon.html" $icon="lucide/chevron-left.svg" $size="18" />
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-ghost btn-circle btn-sm"
+              x-bind:aria-label="isPaused ? 'Relancer le hero' : 'Mettre le hero en pause'"
+              x-on:click="togglePause()">
+              <span x-show="!isPaused">
+                <include file="@comp/icon.html" $icon="lucide/pause.svg" $size="18" />
+              </span>
+              <span x-show="isPaused" x-cloak>
+                <include file="@comp/icon.html" $icon="lucide/play.svg" $size="18" />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-ghost btn-circle btn-sm"
+              aria-label="Slide suivante"
+              x-on:click="next()">
+              <include file="@comp/icon.html" $icon="lucide/chevron-right.svg" $size="18" />
+            </button>
+          </div>
+
+          <a
+            href="#"
+            x-bind:href="activeSlide.href"
+            class="group flex items-center justify-between gap-6 border-t pt-6">
+            <span class="p-lg font-[var(--font-quote)] leading-none" x-text="activeSlide.projectTitle">Vitalic</span>
+            <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="24" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative z-10 min-w-0 overflow-visible xl:-ml-20">
+        <div class="swiper hero-heading-swiper__swiper !overflow-visible">
+          <div class="swiper-wrapper items-stretch" ty-list="slides">
+            <a
+              href="#"
+              ty-list-item="videoSlide"
+              ty-href="href"
+              ty-bind:aria-label="'Découvrir : ' + projectTitle"
+              ty-bind:data-href="href"
+              ty-bind:data-title-line-one="titleLineOne"
+              ty-bind:data-title-line-two="titleLineTwo"
+              ty-bind:data-accent-word="accentWord"
+              ty-bind:data-title-line-three="titleLineThree"
+              ty-bind:data-script-word="scriptWord"
+              ty-bind:data-project-title="projectTitle"
+              data-href="#vitalic"
+              data-title-line-one="Come for"
+              data-title-line-two="digital"
+              data-accent-word="ideas"
+              data-title-line-three="Stay for global"
+              data-script-word="experiences"
+              data-project-title="Vitalic"
+              class="swiper-slide group !h-auto !w-[min(72vw,20rem)] overflow-hidden rounded-box outline-none transition duration-300 md:!w-[22rem] xl:!w-[25rem] 2xl:!w-[28rem]">
+              <article class="relative flex h-full min-h-[30rem] flex-col overflow-hidden rounded-box md:min-h-[34rem] xl:min-h-[40rem]">
+                <div class="absolute left-6 right-6 top-6 z-20 h-1 rounded-full">
+                  <span class="block h-full w-0 rounded-full" data-progress-bar></span>
+                </div>
+                <video
+                  class="absolute inset-0 h-full w-full object-cover"
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="https://picsum.photos/id/1033/900/1300.webp"
+                  ty-bind:poster="poster.resize(900,1300,'cover','webp')">
+                  <source
+                    src="https://media-gone-wild.tilty.io/video?seed=vitalic"
+                    ty-src="video"
+                    type="video/mp4" />
+                </video>
+              </article>
+            </a>
+
+            <a
+              href="#a-perte-de-vue"
+              ty-list-item="imageSlide"
+              ty-href="href"
+              ty-bind:aria-label="'Découvrir : ' + projectTitle"
+              ty-bind:data-href="href"
+              ty-bind:data-title-line-one="titleLineOne"
+              ty-bind:data-title-line-two="titleLineTwo"
+              ty-bind:data-accent-word="accentWord"
+              ty-bind:data-title-line-three="titleLineThree"
+              ty-bind:data-script-word="scriptWord"
+              ty-bind:data-project-title="projectTitle"
+              ty-bind:data-duration="duration"
+              data-href="#a-perte-de-vue"
+              data-title-line-one="Come for"
+              data-title-line-two="digital"
+              data-accent-word="ideas"
+              data-title-line-three="Stay for global"
+              data-script-word="experiences"
+              data-project-title="À perte de vue"
+              data-duration="6200"
+              class="swiper-slide group !h-auto !w-[min(72vw,20rem)] overflow-hidden rounded-box outline-none transition duration-300 md:!w-[22rem] xl:!w-[25rem] 2xl:!w-[28rem]">
+              <article class="relative flex h-full min-h-[30rem] flex-col overflow-hidden rounded-box md:min-h-[34rem] xl:min-h-[40rem]">
+                <div class="absolute left-6 right-6 top-6 z-20 h-1 rounded-full">
+                  <span class="block h-full w-0 rounded-full" data-progress-bar></span>
+                </div>
+                <img
+                  src="https://picsum.photos/id/1048/900/1300.webp"
+                  ty-src="image.resize(900,1300,'cover','webp')"
+                  ty-alt="image.description"
+                  alt="Architecture graphique en contre-plongée"
+                  class="absolute inset-0 h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async" />
+              </article>
+            </a>
+
+            <a
+              href="#instax"
+              ty-list-item="ignore"
+              data-href="#instax"
+              data-title-line-one="Come for"
+              data-title-line-two="social"
+              data-accent-word="ideas"
+              data-title-line-three="Stay for shared"
+              data-script-word="moments"
+              data-project-title="Instax"
+              data-duration="5600"
+              class="swiper-slide group !h-auto !w-[min(72vw,20rem)] overflow-hidden rounded-box outline-none transition duration-300 md:!w-[22rem] xl:!w-[25rem] 2xl:!w-[28rem]">
+              <article class="relative flex h-full min-h-[30rem] flex-col overflow-hidden rounded-box md:min-h-[34rem] xl:min-h-[40rem]">
+                <div class="absolute left-6 right-6 top-6 z-20 h-1 rounded-full">
+                  <span class="block h-full w-0 rounded-full" data-progress-bar></span>
+                </div>
+                <img
+                  src="https://picsum.photos/id/1067/900/1300.webp"
+                  alt="Ville au coucher du soleil"
+                  class="absolute inset-0 h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async" />
+              </article>
+            </a>
+
+            <a
+              href="#milk"
+              ty-list-item="ignore"
+              data-href="#milk"
+              data-title-line-one="Come for"
+              data-title-line-two="sharp"
+              data-accent-word="ideas"
+              data-title-line-three="Stay for elegant"
+              data-script-word="systems"
+              data-project-title="Milk Magazine"
+              class="swiper-slide group !h-auto !w-[min(72vw,20rem)] overflow-hidden rounded-box outline-none transition duration-300 md:!w-[22rem] xl:!w-[25rem] 2xl:!w-[28rem]">
+              <article class="relative flex h-full min-h-[30rem] flex-col overflow-hidden rounded-box md:min-h-[34rem] xl:min-h-[40rem]">
+                <div class="absolute left-6 right-6 top-6 z-20 h-1 rounded-full">
+                  <span class="block h-full w-0 rounded-full" data-progress-bar></span>
+                </div>
+                <video
+                  class="absolute inset-0 h-full w-full object-cover"
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="https://picsum.photos/id/1076/900/1300.webp">
+                  <source src="https://media-gone-wild.tilty.io/video?seed=milk-magazine" type="video/mp4" />
+                </video>
+              </article>
+            </a>
+          </div>
+        </div>
+
+        <button type="button" class="hero-heading-swiper-prev sr-only">Slide précédente</button>
+        <button type="button" class="hero-heading-swiper-next sr-only">Slide suivante</button>
+      </div>
+    </div>
+  </div>
+</section>

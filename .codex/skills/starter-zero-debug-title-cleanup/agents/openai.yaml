@@ -1,0 +1,6 @@
+interface:
+  display_name: "Nettoyage des title de debug"
+  short_description: "Audite et retire les title techniques Starter Zero"
+  default_prompt: "Use $starter-zero-debug-title-cleanup pour auditer les attributs title techniques de ce projet sans rien supprimer avant mon accord."
+policy:
+  allow_implicit_invocation: true

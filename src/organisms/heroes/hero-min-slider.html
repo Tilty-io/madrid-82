@@ -1,0 +1,189 @@
+<!---
+  hero-min-slider.html — Hero plein écran avec mini-slider de projets
+  Variables : slides (numero, titre, accroche, description, image, miniature, href)
+  Usage : hero immersif avec contenu synchronisé, autoplay et commande suivante.
+  Include : <include file="@org/heroes/hero-min-slider.html" />
+-->
+<section
+  title="hero-min-slider"
+  id="hero-min-slider"
+  x-data="swiper({
+    loop: true,
+    speed: 700,
+    effect: 'fade',
+    fadeEffect: { crossFade: true },
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true
+    },
+    on: {
+      init(swiper) {
+        swiper.slides.forEach((slide, index) => {
+          const isActive = index === swiper.activeIndex;
+          slide.inert = !isActive;
+          slide.setAttribute('aria-hidden', String(!isActive));
+        });
+      },
+      slideChange(swiper) {
+        swiper.slides.forEach((slide, index) => {
+          const isActive = index === swiper.activeIndex;
+          slide.inert = !isActive;
+          slide.setAttribute('aria-hidden', String(!isActive));
+        });
+      }
+    }
+  })"
+  x-on:focusin="swiper?.autoplay?.stop()"
+  x-on:focusout="if (!$el.contains($event.relatedTarget)) swiper?.autoplay?.start()"
+  class="swiper is-top-hero relative isolate min-h-svh overflow-hidden bg-base-content text-base-100">
+
+  <div class="swiper-wrapper" ty-list="slides">
+    <article
+      ty-list-item="slide"
+      class="swiper-slide relative !h-auto min-h-svh overflow-hidden">
+      <img
+        src="https://picsum.photos/seed/film-maker-background/1920/1080.webp"
+        ty-src="image.resize(1920,1080)"
+        ty-alt="image.description"
+        alt="Visuel du projet Film Maker"
+        class="absolute inset-0 h-full w-full object-cover"
+        loading="eager"
+        decoding="async" />
+
+      <div class="absolute inset-0 bg-base-content/25" aria-hidden="true"></div>
+      <div
+        class="absolute inset-x-0 bottom-0 h-3/4 bg-base-content/70 [mask-image:linear-gradient(to_top,var(--color-base-content),transparent)]"
+        aria-hidden="true"></div>
+
+      <div class="container-c relative z-10 flex min-h-svh items-end px-4 pb-10 pt-28 sm:pb-12 lg:pb-16">
+        <div class="grid w-full items-end gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(23rem,0.8fr)] lg:gap-12 xl:gap-20">
+          <h1
+            class="headline max-w-5xl break-words whitespace-pre-line uppercase text-base-100 [font-size:clamp(4.5rem,10vw,10.75rem)] [letter-spacing:-0.045em] [line-height:0.78]"
+            ty-text="titre">FILM
+MAKER.</h1>
+
+          <div class="relative ml-auto w-full max-w-[29rem] pb-16 sm:pb-18 lg:pb-0">
+            <p
+              class="headline pointer-events-none absolute -right-1 top-0 z-0 text-base-100/20 sm:-top-20 lg:-top-24 [font-size:clamp(8rem,18vw,15rem)] [line-height:0.75]"
+              ty-text="numero"
+              aria-hidden="true">01</p>
+
+            <div class="relative z-10 space-y-5">
+              <div class="space-y-2 pr-12">
+                <p class="p-lg text-base-100" ty-text="accroche">Court métrage à Los Angeles.</p>
+                <div class="p text-base-100/80" ty-html="description">
+                  Une immersion au cœur d'un plateau de tournage indépendant.
+                </div>
+              </div>
+
+              <div class="pr-20">
+                <figure class="aspect-video overflow-hidden bg-base-content/70">
+                  <img
+                    src="https://picsum.photos/seed/film-maker-thumbnail/720/405.webp"
+                    ty-src="miniature.resize(720,405)"
+                    ty-alt="miniature.description"
+                    alt="Aperçu du projet Film Maker"
+                    class="h-full w-full object-cover"
+                    loading="eager"
+                    decoding="async" />
+                </figure>
+
+                <a
+                  href="#film-maker"
+                  ty-href="href"
+                  ty-bind:aria-label="'Voir le projet : ' + titre"
+                  class="caption mt-5 inline-flex text-base-100 transition-colors hover:text-primary focus-visible:text-primary">
+                  . SEE PROJECT
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article
+      ty-list-item="ignore"
+      class="swiper-slide relative !h-auto min-h-svh overflow-hidden">
+      <img
+        src="https://picsum.photos/seed/visual-story-background/1920/1080.webp"
+        alt="Visuel du projet Visual Story"
+        class="absolute inset-0 h-full w-full object-cover"
+        loading="lazy"
+        decoding="async" />
+
+      <div class="absolute inset-0 bg-base-content/25" aria-hidden="true"></div>
+      <div
+        class="absolute inset-x-0 bottom-0 h-3/4 bg-base-content/70 [mask-image:linear-gradient(to_top,var(--color-base-content),transparent)]"
+        aria-hidden="true"></div>
+
+      <div class="container-c relative z-10 flex min-h-svh items-end px-4 pb-10 pt-28 sm:pb-12 lg:pb-16">
+        <div class="grid w-full items-end gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(23rem,0.8fr)] lg:gap-12 xl:gap-20">
+          <h1
+            class="headline max-w-5xl break-words whitespace-pre-line uppercase text-base-100 [font-size:clamp(4.5rem,10vw,10.75rem)] [letter-spacing:-0.045em] [line-height:0.78]">VISUAL
+STORY.</h1>
+
+          <div class="relative ml-auto w-full max-w-[29rem] pb-16 sm:pb-18 lg:pb-0">
+            <p
+              class="headline pointer-events-none absolute -right-1 top-0 z-0 text-base-100/20 sm:-top-20 lg:-top-24 [font-size:clamp(8rem,18vw,15rem)] [line-height:0.75]"
+              aria-hidden="true">02</p>
+
+            <div class="relative z-10 space-y-5">
+              <div class="space-y-2 pr-12">
+                <p class="p-lg text-base-100">Campagne nocturne à Paris.</p>
+                <p class="p text-base-100/80">
+                  Une série d'images où la lumière transforme la ville en décor de cinéma.
+                </p>
+              </div>
+
+              <div class="pr-20">
+                <figure class="aspect-video overflow-hidden bg-base-content/70">
+                  <img
+                    src="https://picsum.photos/seed/visual-story-thumbnail/720/405.webp"
+                    alt="Aperçu du projet Visual Story"
+                    class="h-full w-full object-cover"
+                    loading="lazy"
+                    decoding="async" />
+                </figure>
+
+                <a
+                  href="#visual-story"
+                  aria-label="Voir le projet : Visual Story"
+                  class="caption mt-5 inline-flex text-base-100 transition-colors hover:text-primary focus-visible:text-primary">
+                  . SEE PROJECT
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="pointer-events-none absolute inset-x-0 bottom-10 z-30 sm:bottom-12 lg:bottom-16">
+    <div class="container-c px-4">
+      <div class="ml-auto flex w-full max-w-[29rem] justify-end">
+        <button
+          type="button"
+          class="hero-min-slider-next pointer-events-auto group flex w-20 flex-col items-center gap-5 text-base-100"
+          aria-label="Afficher le projet suivant"
+          x-on:click="swiper?.slideNext()"
+          x-on:keydown.enter.prevent="swiper?.slideNext()"
+          x-on:keydown.space.prevent="swiper?.slideNext()">
+          <span
+            class="flex aspect-square w-full items-center justify-center bg-base-content/80 transition-colors group-hover:bg-primary group-hover:text-primary-content group-focus-visible:bg-primary group-focus-visible:text-primary-content">
+            <include file="@comp/icon.html" $icon="lucide/chevron-right.svg" $size="26" $color="currentColor" />
+          </span>
+          <span class="caption text-base-100">. NEXT</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p
+    class="caption pointer-events-none absolute bottom-40 left-[55%] z-30 hidden text-base-100 lg:block [writing-mode:vertical-rl]"
+    aria-hidden="true">
+    SCROLL DOWN
+  </p>
+</section>

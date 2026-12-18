@@ -1,0 +1,346 @@
+<!---
+  map.html — Carte MapLibre réutilisable pilotée par le HTML
+  Variables : $mode, $centerLng, $centerLat, $zoom, $minZoom, $maxZoom, $pitch, $basemap,
+  $boundsWest, $boundsSouth, $boundsEast, $boundsNorth
+  Tilty : l'objet `options` peut surcharger centre, zoom, zoom min/max, fond et emprise depuis l'administration.
+-->
+<section
+    title="map"
+    class="interactive-map"
+    data-map-mode="{{$mode=section}}"
+    data-map-center-lng="{{$centerLng=2.9963}}"
+    ty-bind:data-map-center-lng="options.centerLng"
+    data-map-center-lat="{{$centerLat=42.8477}}"
+    ty-bind:data-map-center-lat="options.centerLat"
+    data-map-zoom="{{$zoom=12}}"
+    ty-bind:data-map-zoom="options.zoom"
+    data-map-min-zoom="{{$minZoom=0}}"
+    ty-bind:data-map-min-zoom="options.minZoom"
+    data-map-max-zoom="{{$maxZoom=22}}"
+    ty-bind:data-map-max-zoom="options.maxZoom"
+    data-map-pitch="{{$pitch=0}}"
+    data-map-basemap="{{$basemap=default}}"
+    ty-bind:data-map-basemap="options.basemap"
+    data-map-bounds-west="{{$boundsWest=}}"
+    ty-bind:data-map-bounds-west="options.boundsWest"
+    data-map-bounds-south="{{$boundsSouth=}}"
+    ty-bind:data-map-bounds-south="options.boundsSouth"
+    data-map-bounds-east="{{$boundsEast=}}"
+    ty-bind:data-map-bounds-east="options.boundsEast"
+    data-map-bounds-north="{{$boundsNorth=}}"
+    ty-bind:data-map-bounds-north="options.boundsNorth"
+    x-data="interactiveMap"
+    x-on:keydown.escape.window="closeFeatureInfo()"
+
+    ty-wy-edit="value"
+>
+    <!---
+      Déclarations de couches consommées par InteractiveMap.
+      Le contenu passé dans l'include remplace ce slot; sans contenu, Tilty dispose
+      du modèle `layers > layer` ci-dessous pour administrer les GeoJSON de la carte.
+    -->
+    <div class="hidden" data-map-layer-definitions>
+        <slot>
+            <div ty-list="layers">
+                <div ty-list-item="groupe" ty-text="this" data-map-layer-group>
+                    Groupe de couches
+                </div>
+
+                <div
+                    ty-list-item="layer"
+                    data-map-layer
+                    data-id="pmmcu"
+                    data-url="data/pmmcu.geojson"
+                    data-file-size-bytes="268088"
+                    data-default-visible="true"
+                    ty-bind:data-id="fichier.meta.id"
+                    ty-bind:data-url="fichier.href"
+                    ty-bind:data-file-size-bytes="fichier.size"
+                    ty-bind:data-default-visible="defaultVisible"
+                >
+                    <h3 data-map-layer-title ty-text="titre">Titre du calque</h3>
+                    <div data-map-layer-description ty-html="description">Description du calque</div>
+                </div>
+            </div>
+        </slot>
+    </div>
+
+    <!--- Surface MapLibre: le JS injecte la carte dans cet élément. -->
+    <div x-ref="map" class="interactive-map__canvas"></div>
+
+    <!--- Voile invisible qui ferme les menus ouverts sans bloquer la carte sinon. -->
+    <button
+        type="button"
+        x-show="openToolbarMenu"
+        x-cloak
+        class="absolute inset-0 z-[5] h-full w-full cursor-default appearance-none border-0 bg-transparent p-0"
+        aria-label="Fermer le menu ouvert"
+        x-on:click="closeToolbarMenus()"
+    ></button>
+
+    <!--- Barre d'outils flottante: fond de carte, couches et exports. -->
+    <header class="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-end p-3 sm:p-5">
+        <div class="flex w-full items-start justify-end gap-3">
+            <div class="pointer-events-auto ml-auto flex shrink-0 flex-wrap justify-end gap-2" x-on:click.outside="closeToolbarMenus()">
+                <!--- Sélecteur de fond: basemaps définis côté configuration JS. -->
+                <details x-ref="basemapMenu" class="dropdown dropdown-end" x-on:toggle="handleToolbarMenuToggle('basemap', $event)">
+                    <summary class="btn btn-sm border-base-300 bg-base-100/95 shadow-lg sm:btn-md" ty-wy-edit="options.basemap">
+                        <include file="@comp/icon.html" $icon="lucide/globe.svg" $size="16" $color="currentColor" />
+                        <span>Fond</span>
+                        <span class="hidden font-normal text-base-content/60 sm:inline" x-text="currentBasemapLabel()"></span>
+                    </summary>
+                    <div class="dropdown-content fixed left-3 right-3 top-16 z-20 w-auto rounded-md border border-base-300 bg-base-100/95 p-3 shadow-xl backdrop-blur sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-64">
+                        <p class="px-2 pb-2 text-xs font-semibold uppercase text-base-content/50">Fond de carte</p>
+                        <div class="space-y-1">
+                            <template x-for="option in basemaps" x-bind:key="option.id">
+                                <label class="flex cursor-pointer items-center justify-between gap-4 rounded-md px-2 py-2 transition hover:bg-base-200">
+                                    <span class="truncate text-sm font-medium" x-text="option.label"></span>
+                                    <input type="radio" name="basemap" class="radio radio-primary radio-sm" x-bind:checked="basemap === option.id" x-on:change="setBasemap(option.id)" />
+                                </label>
+                            </template>
+                        </div>
+                    </div>
+                </details>
+
+                <!--- Panneau des couches GeoJSON déclarées dans le slot HTML. -->
+                <details x-ref="layersMenu" class="dropdown dropdown-end" x-on:toggle="handleToolbarMenuToggle('layers', $event)">
+                    <summary class="btn btn-sm border-base-300 bg-base-100/95 shadow-lg sm:btn-md" ty-wy-edit="layers">
+                        <include file="@comp/icon.html" $icon="lucide/layers.svg" $size="16" $color="currentColor" />
+                        <span>Couches</span>
+                    </summary>
+                    <div class="dropdown-content fixed left-3 right-3 top-16 z-20 max-h-[calc(100svh-5rem)] w-auto overflow-y-auto rounded-md border border-base-300 bg-base-100/95 p-3 shadow-xl backdrop-blur sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80" data-lenis-prevent>
+                        <p class="px-2 pb-2 text-xs font-semibold uppercase text-base-content/50">Couches SIG</p>
+
+                        <template x-if="sigLayers.length === 0">
+                            <p class="rounded-md bg-base-200 px-3 py-2 text-sm text-base-content/70">Aucune couche disponible.</p>
+                        </template>
+
+                        <div class="space-y-1">
+                            <template x-for="section in layerMenuSections" x-bind:key="section.id">
+                                <div class="space-y-1">
+                                    <button
+                                        type="button"
+                                        class="btn btn-ghost h-auto min-h-0 w-full justify-between px-2 py-2 text-left"
+                                        x-show="section.isGroup"
+                                        x-bind:aria-controls="section.panelId"
+                                        x-bind:aria-expanded="section.expanded.toString()"
+                                        x-on:click="section.expanded = !section.expanded"
+                                    >
+                                        <span class="p-sm min-w-0 truncate font-semibold" x-text="section.label"></span>
+                                        <span class="shrink-0 transition-transform" x-bind:class="section.expanded ? 'rotate-180' : ''">
+                                            <include file="@comp/icon.html" $icon="lucide/chevron-down.svg" $size="16" $color="currentColor" />
+                                        </span>
+                                    </button>
+
+                                    <div
+                                        class="space-y-1"
+                                        x-show="!section.isGroup || section.expanded"
+                                        x-bind:id="section.panelId"
+                                        x-bind:class="section.isGroup ? 'ml-2 border-l border-base-300 pl-2' : ''"
+                                    >
+                                        <template x-for="layer in layersForMenuSection(section)" x-bind:key="layer.id">
+                                <div class="rounded-md transition" x-bind:class="(layer.isLoading ? 'opacity-75 ' : '') + (layer.legendExpanded ? 'bg-base-200/60' : '')" x-bind:title="layer.description">
+                                    <div class="flex items-center justify-between gap-2 rounded-md px-2 py-2 transition hover:bg-base-200">
+                                        <button type="button" class="btn btn-circle btn-ghost btn-xs h-7 min-h-7 w-7 shrink-0 items-center justify-center px-0 text-lg font-semibold leading-none" x-bind:aria-label="(layer.legendExpanded ? 'Masquer' : 'Afficher') + ' la légende de ' + layer.label" x-bind:aria-expanded="layer.legendExpanded.toString()" x-on:click.stop="toggleLayerLegend(layer.id)" x-text="layer.legendExpanded ? '-' : '+'"></button>
+
+                                        <div class="flex min-w-0 flex-1 items-start gap-2">
+                                            <span class="loading loading-spinner loading-xs mt-0.5 shrink-0 text-primary" x-show="layer.isLoading" x-cloak></span>
+                                            <span class="min-w-0">
+                                                <span class="block text-sm font-medium" x-bind:class="layer.legendExpanded ? 'leading-snug [overflow-wrap:anywhere]' : 'truncate'" x-text="layer.label"></span>
+                                                <span class="mt-0.5 block truncate text-xs text-base-content/55" x-show="!layer.legendExpanded && !layer.isLoading && layer.description" x-text="layer.description"></span>
+                                                <span class="mt-0.5 block truncate text-xs text-primary" x-show="layer.isLoading" x-cloak>Chargement...</span>
+                                                <span class="mt-0.5 block truncate text-xs text-error" x-show="layer.loadError" x-text="layer.loadError" x-cloak></span>
+                                            </span>
+                                        </div>
+
+                                        <div class="flex shrink-0 flex-col items-center gap-1">
+                                            <div class="dropdown dropdown-end" x-bind:class="layer.opacityMenuOpen ? 'dropdown-open' : ''" x-on:click.outside="layer.opacityMenuOpen = false">
+                                                <button type="button" class="btn btn-ghost btn-xs h-7 min-h-7 w-12 px-1 font-semibold tabular-nums" x-bind:aria-label="'Modifier l’opacité de ' + layer.label" x-bind:aria-expanded="layer.opacityMenuOpen.toString()" x-on:click.stop="toggleLayerOpacityMenu(layer.id)" x-text="formatLayerOpacity(layer.opacity)"></button>
+                                                <div x-show="layer.opacityMenuOpen" x-cloak class="dropdown-content z-[30] mt-2 w-48 rounded-md border border-base-300 bg-base-100 p-3 shadow-xl" x-on:click.stop>
+                                                    <div class="flex items-center justify-between gap-3 text-xs font-semibold text-base-content/70">
+                                                        <span>Opacité</span>
+                                                        <span class="tabular-nums" x-text="formatLayerOpacity(layer.opacity)"></span>
+                                                    </div>
+                                                    <input type="range" min="0" max="100" step="5" class="range range-primary range-xs mt-3" x-bind:value="opacityToPercent(layer.opacity)" x-on:input="setSigLayerOpacity(layer.id, Number($event.target.value) / 100)" />
+                                                    <div class="mt-3 grid grid-cols-4 gap-1">
+                                                        <template x-for="opacity in [0.25, 0.5, 0.75, 1]" x-bind:key="opacity">
+                                                            <button type="button" class="btn btn-xs h-7 min-h-7 px-1 text-[0.68rem] tabular-nums" x-bind:class="layer.opacity === opacity ? 'btn-primary' : 'btn-ghost'" x-on:click="setSigLayerOpacity(layer.id, opacity)" x-text="formatLayerOpacity(opacity)"></button>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <input type="checkbox" class="toggle toggle-primary toggle-sm" x-bind:checked="layer.enabled" x-bind:disabled="layer.isLoading || Boolean(layer.loadError)" x-on:change="setSigLayerEnabled(layer.id, $event.target.checked)" />
+                                        </div>
+                                    </div>
+
+                                    <div x-show="layer.legendExpanded" x-cloak class="mx-2 mb-2 rounded-md border border-base-300 bg-base-100/75 px-3 py-2" x-on:click.stop>
+                                        <p class="mb-2 rounded-md bg-base-200/60 px-3 py-2 text-xs leading-snug text-base-content/70 [overflow-wrap:anywhere]" x-show="layer.description" x-text="layer.description"></p>
+
+                                        <template x-if="layer.isLoading">
+                                            <div class="flex items-center gap-2 text-xs text-primary">
+                                                <span class="loading loading-spinner loading-xs"></span>
+                                                <span>Chargement de la légende...</span>
+                                            </div>
+                                        </template>
+
+                                        <template x-if="!layer.isLoading && layer.loadError">
+                                            <p class="text-xs leading-snug text-error" x-text="layer.loadError"></p>
+                                        </template>
+
+                                        <template x-if="!layer.isLoading && !layer.loadError && layer.legend">
+                                            <div class="space-y-1">
+                                                <template x-for="item in layer.legend.items" x-bind:key="item.label">
+                                                    <div class="flex items-start gap-2 rounded-md py-1">
+                                                        <span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full" x-bind:style="'background-color: ' + item.color"></span>
+                                                        <span class="p-sm text-base-content/75" x-text="item.label"></span>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+
+                                        <template x-if="!layer.isLoading && !layer.loadError && !layer.legend">
+                                            <p class="text-xs leading-snug text-base-content/60">Aucune légende disponible pour cette couche.</p>
+                                        </template>
+                                    </div>
+                                </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                        <template x-if="layerLoadErrors.length > 0">
+                            <div class="mt-3 rounded-md border border-error/30 bg-error/10 px-3 py-2 text-xs text-error">
+                                <p class="font-semibold">Certaines couches n'ont pas pu être chargées.</p>
+                                <ul class="mt-1 list-disc pl-4">
+                                    <template x-for="error in layerLoadErrors" x-bind:key="error.url">
+                                        <li><code x-text="error.message"></code></li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </details>
+
+                <!--- Exports calculés depuis l'état courant de la carte. -->
+                <details x-ref="exportMenu" class="dropdown dropdown-end" x-on:toggle="handleToolbarMenuToggle('export', $event)">
+                    <summary class="btn btn-sm border-base-300 bg-base-100/95 shadow-lg sm:btn-md">
+                        <include file="@comp/icon.html" $icon="lucide/cloud-download.svg" $size="16" $color="currentColor" />
+                        <span>Exporter</span>
+                    </summary>
+                    <div class="dropdown-content fixed left-3 right-3 top-16 z-20 w-auto rounded-md border border-base-300 bg-base-100/95 p-3 shadow-xl backdrop-blur sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-72">
+                        <p class="px-2 pb-2 text-xs font-semibold uppercase text-base-content/50">Exporter la carte</p>
+                        <div class="space-y-1">
+                            <button type="button" class="flex w-full items-center justify-between gap-4 rounded-md px-2 py-2 text-left transition hover:bg-base-200 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent" x-bind:aria-busy="isExportingGeoJson" x-bind:disabled="isExportingGeoJson || isExportingPng || !canExportGeoJson()" x-on:click="downloadVisibleGeoJson()">
+                                <span class="min-w-0">
+                                    <span class="block truncate text-sm font-medium">Fichier GeoJSON</span>
+                                    <span class="mt-0.5 block truncate text-xs text-base-content/55" x-text="isExportingGeoJson ? 'Préparation...' : 'Couches visibles'"></span>
+                                </span>
+                                <span class="flex shrink-0 items-center gap-2">
+                                    <span class="loading loading-spinner loading-xs text-primary" x-show="isExportingGeoJson" x-cloak></span>
+                                    <span class="badge badge-outline badge-sm">.geojson</span>
+                                </span>
+                            </button>
+
+                            <button type="button" class="flex w-full items-center justify-between gap-4 rounded-md px-2 py-2 text-left transition hover:bg-base-200 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent" x-bind:aria-busy="isExportingPng" x-bind:disabled="isExportingGeoJson || isExportingPng || !map" x-on:click="downloadMapPng()">
+                                <span class="min-w-0">
+                                    <span class="block truncate text-sm font-medium">PNG</span>
+                                    <span class="mt-0.5 block truncate text-xs text-base-content/55" x-text="isExportingPng ? 'Préparation...' : 'Image carrée 2000 px'"></span>
+                                </span>
+                                <span class="flex shrink-0 items-center gap-2">
+                                    <span class="loading loading-spinner loading-xs text-primary" x-show="isExportingPng" x-cloak></span>
+                                    <span class="badge badge-outline badge-sm">.png</span>
+                                </span>
+                            </button>
+                        </div>
+
+                        <template x-if="exportError">
+                            <p class="mt-3 rounded-md border border-error/30 bg-error/10 px-3 py-2 text-xs leading-snug text-error">
+                                <code x-text="exportError"></code>
+                            </p>
+                        </template>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </header>
+
+    <!--- Fiche d'information ouverte au clic sur une entité GeoJSON. -->
+    <template x-if="featureInfo">
+        <div
+            class="absolute inset-0 z-[6] flex items-center justify-center bg-base-content/10 p-4 backdrop-saturate-[0.3] sm:pointer-events-none sm:block sm:bg-transparent sm:backdrop-saturate-100"
+            x-on:click="closeFeatureInfo()"
+        >
+            <article
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="feature-info-title"
+                class="pointer-events-auto max-h-[min(82svh,40rem)] overflow-hidden rounded-md border border-base-300 bg-base-100 text-base-content shadow-2xl sm:absolute sm:max-h-[min(72svh,40rem)]"
+                x-bind:class="featureInfo.infoWindow ? 'w-[min(38rem,calc(100vw-2rem))]' : 'w-[min(22rem,calc(100vw-2rem))]'"
+                x-bind:style="featureInfoPanelStyle()"
+                x-on:click.stop
+            >
+                <header class="flex items-start justify-between gap-3 border-b border-base-300 px-4 py-3">
+                    <div class="min-w-0">
+                        <p class="truncate text-xs font-semibold uppercase text-base-content/50" x-text="featureInfo.layerLabel"></p>
+                        <h2 id="feature-info-title" class="mt-1 text-base font-semibold leading-snug" x-text="featureInfo.title"></h2>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-square h-11 min-h-11 w-11 shrink-0" aria-label="Fermer la fiche d'information" x-on:click="closeFeatureInfo()">
+                        <include file="@comp/icon.html" $icon="lucide/x.svg" $size="20" $color="currentColor" />
+                    </button>
+                </header>
+
+                <div class="max-h-[calc(min(82svh,40rem)-4.75rem)] overflow-y-auto sm:max-h-[calc(min(72svh,40rem)-4.75rem)]" data-lenis-prevent>
+                    <div class="px-4 py-3" x-show="featureInfo.rows.length > 0 || !featureInfo.infoWindow">
+                        <template x-if="featureInfo.rows.length === 0 && !featureInfo.infoWindow">
+                            <p class="rounded-md bg-base-200 px-3 py-2 text-sm text-base-content/65">Aucune information disponible.</p>
+                        </template>
+
+                        <dl class="space-y-2" x-show="featureInfo.rows.length > 0">
+                            <template x-for="(row, rowIndex) in featureInfo.rows" x-bind:key="row.key">
+                                <div class="grid grid-cols-[5.75rem_minmax(0,1fr)] gap-3" x-bind:class="rowIndex === 0 ? '' : 'border-t border-base-300 pt-2'">
+                                    <dt class="text-xs font-semibold text-base-content/50" x-text="row.label"></dt>
+                                    <dd class="min-w-0 break-words text-sm leading-snug [overflow-wrap:anywhere]">
+                                        <template x-if="row.type === 'link'">
+                                            <a class="link link-primary inline-flex items-center gap-1 font-medium" x-bind:href="row.href" target="_blank" rel="noopener noreferrer" x-bind:aria-label="'Ouvrir ' + row.label + ' dans un nouvel onglet'">
+                                                <span x-text="row.value"></span>
+                                                <include file="@comp/icon.html" $icon="lucide/external-link.svg" $size="14" $color="currentColor" />
+                                            </a>
+                                        </template>
+                                        <template x-if="row.type === 'html'">
+                                            <div class="rich-text p-sm" x-html="row.value"></div>
+                                        </template>
+                                        <template x-if="row.type === 'text'">
+                                            <span x-text="row.value"></span>
+                                        </template>
+                                    </dd>
+                                </div>
+                            </template>
+                        </dl>
+                    </div>
+
+                    <template x-if="featureInfo.infoWindow">
+                        <section class="overflow-hidden border-t border-base-300 bg-base-100">
+                            <header class="flex items-center justify-between gap-3 border-b border-base-300 px-3 py-2">
+                                <h3 class="min-w-0 truncate text-sm font-semibold" x-text="featureInfo.infoWindow.title"></h3>
+                                <a class="btn btn-ghost btn-square h-9 min-h-9 w-9 shrink-0" x-bind:href="featureInfo.infoWindow.url" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir dans un nouvel onglet">
+                                    <include file="@comp/icon.html" $icon="lucide/external-link.svg" $size="16" $color="currentColor" />
+                                </a>
+                            </header>
+
+                            <iframe
+                                class="aspect-video h-[min(17rem,45svh)] w-full border-0 bg-base-100"
+                                x-bind:src="featureInfo.infoWindow.url"
+                                x-bind:title="featureInfo.infoWindow.title"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+                            ></iframe>
+                        </section>
+                    </template>
+                </div>
+            </article>
+        </div>
+    </template>
+</section>

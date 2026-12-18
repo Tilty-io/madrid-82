@@ -1,0 +1,15 @@
+<!---
+  embed.html — Intégration d'un code iframe complet
+  Variables : value (code HTML de l'iframe, fourni par une source de confiance)
+  Usage : <include file="@at/embed/embed.html" />
+-->
+<div class="container-ratio mx-auto w-full" ty-html="code" ty-add-class="ratio">
+    <iframe
+        width="800"
+        height="450"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=2.2241%2C48.8156%2C2.4699%2C48.9022&amp;layer=mapnik"
+        title="Carte OpenStreetMap"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+</div>

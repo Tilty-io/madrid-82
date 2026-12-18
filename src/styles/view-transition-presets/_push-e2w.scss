@@ -1,0 +1,20 @@
+/* ── Preset : push-e2w — glissement droite → gauche ────────────────────────── */
+
+@keyframes vt-push-e2w-out {
+  to {
+    transform: translateX(-25%);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-push-e2w-in {
+  from { transform: translateX(100%); }
+}
+
+::view-transition-old(root) {
+  animation: vt-push-e2w-out var(--vt-duration) var(--vt-easing);
+}
+
+::view-transition-new(root) {
+  animation: vt-push-e2w-in var(--vt-duration) var(--vt-easing);
+}

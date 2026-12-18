@@ -1,0 +1,6 @@
+interface:
+  display_name: "Conformité UI Starter Zero"
+  short_description: "Impose typo et palette de couleurs projet"
+  default_prompt: "Use $starter-zero-style-compliance before changing any Starter Zero UI to select project typography and color tokens, then audit the result."
+policy:
+  allow_implicit_invocation: true

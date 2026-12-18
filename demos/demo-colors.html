@@ -1,0 +1,412 @@
+<!---
+  demo-colors.html — Démonstration des tokens Figma Tailwind et des couleurs DaisyUI
+-->
+<include file="@layout/raw-layout.html" $title="Démo — Couleurs">
+  <main x-data="styleGuidePreview" class="mx-auto max-w-5xl px-4 py-10">
+    <section id="couleurs" class="space-y-16">
+
+        <!-- En-tête -->
+        <header class="mx-auto max-w-3xl px-6 py-20 text-center md:py-28">
+            <p class="label text-primary-700 dark:text-primary-300 mb-4">style guide couleurs</p>
+            <h1 class="headline mb-6">Palettes de couleurs</h1>
+            <p class="lead text-level-7 mb-10">Cette page documente les tokens Figma exposés par Tailwind et les couleurs historiques des composants DaisyUI.</p>
+            <nav class="flex flex-wrap justify-center gap-2">
+                <a class="kbd-inline" href="#figma">Figma</a>
+                <a class="kbd-inline" href="#base">Base</a>
+                <a class="kbd-inline" href="#marque">Marque</a>
+                <a class="kbd-inline" href="#etats">États</a>
+                <a class="kbd-inline" href="#composants">Composants</a>
+                <a class="kbd-inline" href="https://daisyui.com/theme-generator/" target="_blank" rel="noopener">Générateur de thème ↗</a>
+            </nav>
+            <button
+                x-data="colorTheme"
+                type="button"
+                class="btn btn-sm btn-outline mt-6"
+                x-on:click="toggle()"
+                x-bind:aria-pressed="isDark"
+                x-bind:aria-label="toggleLabel"
+                x-text="toggleLabel"
+            >Changer le thème</button>
+        </header>
+
+        <!-- ─── Tokens Figma exposés par Tailwind ─────────────────────────── -->
+        <section id="figma" class="space-y-10">
+            <div class="space-y-2">
+                <h2 class="h2">Tokens Figma</h2>
+                <p class="p text-level-7">Les palettes fixes utilisent leur nom Figma. Les niveaux, les surfaces primaires et les composants DaisyUI changent automatiquement avec <span class="code-inline">data-theme</span>.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h3 class="h4">Primary</h3>
+                    <p class="caption">Exemple : bg-primary-400, text-primary-700, ring-primary-400.</p>
+                </div>
+                <div class="grid grid-cols-4 gap-3 sm:grid-cols-6 lg:grid-cols-12">
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-primary-10"></div><p class="caption">10</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-primary-25"></div><p class="caption">25</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-primary-50"></div><p class="caption">50</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-primary-100"></div><p class="caption">100</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-primary-200"></div><p class="caption">200</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-primary-300"></div><p class="caption">300</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-primary-400"></div><p class="caption">400</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-primary-500"></div><p class="caption">500</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-primary-600"></div><p class="caption">600</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-primary-700"></div><p class="caption">700</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-primary-800"></div><p class="caption">800</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-primary-900"></div><p class="caption">900</p></div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <h3 class="h4">Neutral</h3>
+                    <p class="caption">Exemple : bg-neutral-0, text-neutral-700, border-neutral-25.</p>
+                </div>
+                <div class="grid grid-cols-4 gap-3 sm:grid-cols-7 lg:grid-cols-13">
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-0"></div><p class="caption">0</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-15"></div><p class="caption">15</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-25"></div><p class="caption">25</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-50"></div><p class="caption">50</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-100"></div><p class="caption">100</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-200"></div><p class="caption">200</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-300"></div><p class="caption">300</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-400"></div><p class="caption">400</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-500"></div><p class="caption">500</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-600"></div><p class="caption">600</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-700"></div><p class="caption">700</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-800"></div><p class="caption">800</p></div>
+                    <div class="space-y-1"><div class="h-16 border border-level-2 bg-neutral-900"></div><p class="caption">900</p></div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="h4">Modes Figma</h3>
+                <div class="grid gap-6 lg:grid-cols-2">
+                    <article data-theme="light" class="space-y-4 border border-level-2 bg-level-0 p-6 text-level-9">
+                        <div>
+                            <p class="label">Light</p>
+                            <p class="caption text-level-7">Les mêmes classes utilisent les valeurs du mode clair.</p>
+                        </div>
+                        <div class="grid grid-cols-5 gap-2">
+                            <div class="h-12 bg-level-0 ring-1 ring-level-2"></div>
+                            <div class="h-12 bg-level-1"></div>
+                            <div class="h-12 bg-level-2"></div>
+                            <div class="h-12 bg-level-3"></div>
+                            <div class="h-12 bg-level-4"></div>
+                            <div class="h-12 bg-level-5"></div>
+                            <div class="h-12 bg-level-6"></div>
+                            <div class="h-12 bg-level-7"></div>
+                            <div class="h-12 bg-level-8"></div>
+                            <div class="h-12 bg-level-9"></div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="bg-primary-400 p-4 text-dark">primary-400</div>
+                            <div class="bg-primary-1 p-4 text-level-9">primary-1</div>
+                            <div class="bg-primary-2 p-4 text-level-9">primary-2</div>
+                        </div>
+                    </article>
+
+                    <article data-theme="dark" class="space-y-4 border border-level-2 bg-level-0 p-6 text-level-9">
+                        <div>
+                            <p class="label">Dark</p>
+                            <p class="caption text-level-7">Les mêmes classes utilisent les valeurs du mode sombre.</p>
+                        </div>
+                        <div class="grid grid-cols-5 gap-2">
+                            <div class="h-12 bg-level-0 ring-1 ring-level-2"></div>
+                            <div class="h-12 bg-level-1"></div>
+                            <div class="h-12 bg-level-2"></div>
+                            <div class="h-12 bg-level-3"></div>
+                            <div class="h-12 bg-level-4"></div>
+                            <div class="h-12 bg-level-5"></div>
+                            <div class="h-12 bg-level-6"></div>
+                            <div class="h-12 bg-level-7"></div>
+                            <div class="h-12 bg-level-8"></div>
+                            <div class="h-12 bg-level-9"></div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="bg-primary-400 p-4 text-dark">primary-400</div>
+                            <div class="bg-primary-1 p-4 text-level-9">primary-1</div>
+                            <div class="bg-primary-2 p-4 text-level-9">primary-2</div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="border border-level-2 bg-level-0 p-6 text-level-9 ring-2 ring-primary-400">
+                    <p class="label text-primary-700 dark:text-primary-300">Aperçu du thème actif</p>
+                    <p class="p">Ce bloc suit le bouton clair/sombre placé en haut de la page.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Mosaïque d'intro ─── -->
+        <div class="space-y-8">
+            <!-- Marque & Base -->
+            <div class="grid grid-cols-4 sm:grid-cols-4 gap-px bg-base-300 overflow-hidden shadow-lg">
+                <div class="aspect-square bg-primary flex items-end p-2"><span class="label text-primary-content">primary</span></div>
+                <div class="aspect-square bg-secondary flex items-end p-2"><span class="label text-secondary-content">secondary</span></div>
+                <div class="aspect-square bg-accent flex items-end p-2"><span class="label text-accent-content">accent</span></div>
+                <div class="aspect-square bg-neutral flex items-end p-2"><span class="label text-neutral-content">neutral</span></div>
+                <div class="aspect-square bg-base-content flex items-end p-2"><span class="label text-base-100">base-content</span></div>
+                <div class="aspect-square bg-base-100 flex items-end p-2"><span class="label text-base-content">base-100</span></div>
+                <div class="aspect-square bg-base-200 flex items-end p-2"><span class="label text-base-content">base-200</span></div>
+                <div class="aspect-square bg-base-300 flex items-end p-2"><span class="label text-base-content">base-300</span></div>
+
+            </div>
+
+            <!-- États -->
+            <div class="grid grid-cols-4 gap-px bg-base-300 overflow-hidden shadow-lg sm:w-4/7">
+                <div class="aspect-[4/1] bg-info flex items-end p-2"><span class="label text-info-content">info</span></div>
+                <div class="aspect-[4/1] bg-success flex items-end p-2"><span class="label text-success-content">success</span></div>
+                <div class="aspect-[4/1] bg-warning flex items-end p-2"><span class="label text-warning-content">warning</span></div>
+                <div class="aspect-[4/1] bg-error flex items-end p-2"><span class="label text-error-content">error</span></div>
+            </div>
+        </div>
+
+        <!-- ─── Couleurs de base ─── -->
+        <section id="base" class="space-y-4">
+            <div>
+                <h2 class="h2">Couleurs de base</h2>
+                <p class="caption">Les surfaces neutres qui structurent les mises en page.</p>
+            </div>
+
+            <div class="space-y-px shadow-lg">
+
+                <article>
+                    <div class="h-44 w-full bg-base-100 flex flex-col justify-end px-6 pb-5 gap-1">
+                        <p class="caption text-base-content/60">Surface principale. Fond des pages et cartes.</p>
+                        <div class="flex flex-wrap items-baseline gap-x-4">
+                            <span class="h3 text-base-content">base-100</span>
+                            <span class="code-inline text-base-content/60" x-text="colorValue('--color-base-100')"></span>
+                            <span class="code-inline text-base-content/60">bg-base-100 / text-base-content</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="h-44 w-full bg-base-200 flex flex-col justify-end px-6 pb-5 gap-1">
+                        <p class="caption text-base-content/60">Surface légèrement assombrie. Fonds de sections alternées.</p>
+                        <div class="flex flex-wrap items-baseline gap-x-4">
+                            <span class="h3 text-base-content">base-200</span>
+                            <span class="code-inline text-base-content/60" x-text="colorValue('--color-base-200')"></span>
+                            <span class="code-inline text-base-content/60">bg-base-200 / text-base-content</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="h-44 w-full bg-base-300 flex flex-col justify-end px-6 pb-5 gap-1">
+                        <p class="caption text-base-content/60">Bordures, séparateurs, fonds de champs désactivés.</p>
+                        <div class="flex flex-wrap items-baseline gap-x-4">
+                            <span class="h3 text-base-content">base-300</span>
+                            <span class="code-inline text-base-content/60" x-text="colorValue('--color-base-300')"></span>
+                            <span class="code-inline text-base-content/60">bg-base-300 / text-base-content</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ─── Couleurs de marque ─── -->
+        <section id="marque" class="space-y-2">
+            <h2 class="h2">Couleurs de marque</h2>
+            <p class="caption">Les couleurs identitaires du projet : primary, secondary, accent et neutral.</p>
+
+            <div class="space-y-px shadow-lg">
+
+                <article>
+                    <div class="h-44 w-full bg-primary flex flex-col justify-end px-6 pb-5 gap-1">
+                        <p class="caption text-primary-content/60">Couleur principale. Boutons, liens, éléments actifs.</p>
+                        <div class="flex flex-wrap items-baseline gap-x-4">
+                            <span class="h3 text-primary-content">primary</span>
+                            <span class="code-inline text-primary-content/60" x-text="colorValue('--color-primary')"></span>
+                            <span class="code-inline text-primary-content/60">bg-primary / text-primary</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="h-44 w-full bg-secondary flex flex-col justify-end px-6 pb-5 gap-1">
+                        <p class="caption text-secondary-content/60">Couleur secondaire. Tags, accents complémentaires.</p>
+                        <div class="flex flex-wrap items-baseline gap-x-4">
+                            <span class="h3 text-secondary-content">secondary</span>
+                            <span class="code-inline text-secondary-content/60" x-text="colorValue('--color-secondary')"></span>
+                            <span class="code-inline text-secondary-content/60">bg-secondary / text-secondary</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="h-44 w-full bg-accent flex flex-col justify-end px-6 pb-5 gap-1">
+                        <p class="caption text-accent-content/60">Accent vif. Mise en valeur ponctuelle, badges, highlights.</p>
+                        <div class="flex flex-wrap items-baseline gap-x-4">
+                            <span class="h3 text-accent-content">accent</span>
+                            <span class="code-inline text-accent-content/60" x-text="colorValue('--color-accent')"></span>
+                            <span class="code-inline text-accent-content/60">bg-accent / text-accent</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="h-44 w-full bg-neutral flex flex-col justify-end px-6 pb-5 gap-1">
+                        <p class="caption text-neutral-content/60">Neutre profond. Barres de navigation, footers.</p>
+                        <div class="flex flex-wrap items-baseline gap-x-4">
+                            <span class="h3 text-neutral-content">neutral</span>
+                            <span class="code-inline text-neutral-content/60" x-text="colorValue('--color-neutral')"></span>
+                            <span class="code-inline text-neutral-content/60">bg-neutral / text-neutral</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ─── Couleurs d'état ─── -->
+        <section id="etats" class="space-y-2">
+            <h2 class="h2">Couleurs d'état</h2>
+            <p class="caption">Réservées aux retours système : information, succès, avertissement, erreur.</p>
+
+            <div class="space-y-px shadow-lg">
+
+                <article>
+                    <div class="h-44 w-full bg-info flex flex-col justify-end px-6 pb-5 gap-1">
+                        <p class="caption text-info-content/60">Information neutre. Notifications, bulles d'aide.</p>
+                        <div class="flex flex-wrap items-baseline gap-x-4">
+                            <span class="h3 text-info-content">info</span>
+                            <span class="code-inline text-info-content/60" x-text="colorValue('--color-info')"></span>
+                            <span class="code-inline text-info-content/60">bg-info / text-info</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="h-44 w-full bg-success flex flex-col justify-end px-6 pb-5 gap-1">
+                        <p class="caption text-success-content/60">Confirmation d'action réussie. Formulaires validés.</p>
+                        <div class="flex flex-wrap items-baseline gap-x-4">
+                            <span class="h3 text-success-content">success</span>
+                            <span class="code-inline text-success-content/60" x-text="colorValue('--color-success')"></span>
+                            <span class="code-inline text-success-content/60">bg-success / text-success</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="h-44 w-full bg-warning flex flex-col justify-end px-6 pb-5 gap-1">
+                        <p class="caption text-warning-content/60">Avertissement non bloquant. Alertes de précaution.</p>
+                        <div class="flex flex-wrap items-baseline gap-x-4">
+                            <span class="h3 text-warning-content">warning</span>
+                            <span class="code-inline text-warning-content/60" x-text="colorValue('--color-warning')"></span>
+                            <span class="code-inline text-warning-content/60">bg-warning / text-warning</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article>
+                    <div class="h-44 w-full bg-error flex flex-col justify-end px-6 pb-5 gap-1">
+                        <p class="caption text-error-content/60">Erreur bloquante. Validation échouée, états critiques.</p>
+                        <div class="flex flex-wrap items-baseline gap-x-4">
+                            <span class="h3 text-error-content">error</span>
+                            <span class="code-inline text-error-content/60" x-text="colorValue('--color-error')"></span>
+                            <span class="code-inline text-error-content/60">bg-error / text-error</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ─── Couleurs en contexte (composants DaisyUI) ─── -->
+        <section id="composants" class="space-y-8">
+            <div class="space-y-1">
+                <h2 class="h2">Couleurs en contexte</h2>
+                <p class="caption">Exemples concrets d'application des couleurs via les composants DaisyUI.</p>
+            </div>
+
+            <div class="space-y-3">
+                <p class="tech">Boutons — .btn</p>
+                <div class="flex flex-wrap gap-3">
+                    <button class="btn btn-primary">Primary</button>
+                    <button class="btn btn-secondary">Secondary</button>
+                    <button class="btn btn-accent">Accent</button>
+                    <button class="btn btn-neutral">Neutral</button>
+                    <button class="btn btn-ghost">Ghost</button>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <p class="tech">Badges — .badge</p>
+                <div class="flex flex-wrap gap-3 items-center">
+                    <span class="badge badge-primary">primary</span>
+                    <span class="badge badge-secondary">secondary</span>
+                    <span class="badge badge-accent">accent</span>
+                    <span class="badge badge-neutral">neutral</span>
+                    <span class="badge badge-info">info</span>
+                    <span class="badge badge-success">success</span>
+                    <span class="badge badge-warning">warning</span>
+                    <span class="badge badge-error">error</span>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <p class="tech">Alertes — .alert</p>
+                <div class="space-y-2">
+                    <div role="alert" class="alert alert-info">
+                        <span class="p-sm">Information : la configuration a bien été chargée.</span>
+                    </div>
+                    <div role="alert" class="alert alert-success">
+                        <span class="p-sm">Succès : le formulaire a été envoyé avec succès.</span>
+                    </div>
+                    <div role="alert" class="alert alert-warning">
+                        <span class="p-sm">Avertissement : certaines données sont incomplètes.</span>
+                    </div>
+                    <div role="alert" class="alert alert-error">
+                        <span class="p-sm">Erreur : la connexion au serveur a échoué.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <p class="tech">Textes colorés — text-{couleur}</p>
+                <div class="space-y-1">
+                    <p class="p text-primary">text-primary — Couleur principale de l'interface.</p>
+                    <p class="p text-secondary">text-secondary — Couleur secondaire, accents complémentaires.</p>
+                    <p class="p text-accent">text-accent — Accent vif pour les mises en valeur.</p>
+                    <p class="p text-neutral">text-neutral — Teinte neutre profonde.</p>
+                    <p class="p text-info">text-info — Information neutre.</p>
+                    <p class="p text-success">text-success — État de succès.</p>
+                    <p class="p text-warning">text-warning — État d'avertissement.</p>
+                    <p class="p text-error">text-error — État d'erreur.</p>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <p class="tech">Variables CSS — var(--color-{nom})</p>
+                <p class="caption">Toutes ces couleurs sont exposées comme variables CSS et peuvent être utilisées dans du CSS personnalisé.</p>
+                <div class="grid grid-cols-1 gap-1 md:grid-cols-2">
+                    <p class="code-inline">var(--color-primary)</p>
+                    <p class="code-inline">var(--color-primary-content)</p>
+                    <p class="code-inline">var(--color-secondary)</p>
+                    <p class="code-inline">var(--color-secondary-content)</p>
+                    <p class="code-inline">var(--color-accent)</p>
+                    <p class="code-inline">var(--color-accent-content)</p>
+                    <p class="code-inline">var(--color-neutral)</p>
+                    <p class="code-inline">var(--color-neutral-content)</p>
+                    <p class="code-inline">var(--color-base-100)</p>
+                    <p class="code-inline">var(--color-base-200)</p>
+                    <p class="code-inline">var(--color-base-300)</p>
+                    <p class="code-inline">var(--color-base-content)</p>
+                    <p class="code-inline">var(--color-info)</p>
+                    <p class="code-inline">var(--color-info-content)</p>
+                    <p class="code-inline">var(--color-success)</p>
+                    <p class="code-inline">var(--color-success-content)</p>
+                    <p class="code-inline">var(--color-warning)</p>
+                    <p class="code-inline">var(--color-warning-content)</p>
+                    <p class="code-inline">var(--color-error)</p>
+                    <p class="code-inline">var(--color-error-content)</p>
+                </div>
+            </div>
+
+        </section>
+    </section>
+  </main>
+</include>

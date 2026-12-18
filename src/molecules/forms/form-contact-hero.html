@@ -1,0 +1,58 @@
+<!---
+  form-contact-hero.html — Formulaire mis en avant dans une section de type Hero.
+-->
+<section title="form-contact-hero" id="form-contact-hero" class="hero min-h-[80vh] bg-base-200">
+    <div class="hero-content flex-col lg:flex-row-reverse gap-10 lg:gap-20 w-full max-w-7xl">
+        <div class="text-center lg:text-left lg:w-1/2">
+            <h1 class="text-5xl font-bold mb-6">Réservez votre démo sans attendre.</h1>
+            <p class="py-6 max-w-xl mx-auto lg:mx-0 text-lg opacity-80">Notre équipe commerciale se fera un plaisir de vous faire découvrir toutes les fonctionnalités de notre plateforme. Remplissez simplement ce formulaire.</p>
+        </div>
+        <div class="card shrink-0 w-full max-w-md shadow-2xl bg-base-100 lg:w-1/2">
+            <form x-data="web3Forms" class="card-body" novalidate action="https://api.web3forms.com/submit" method="POST" x-on:submit="handleSubmit">
+                <input type="hidden" name="access_key" x-bind:value="accessKey">
+
+                <div role="alert" class="alert alert-error" x-show="keyMissing" x-cloak>
+                    <span class="p-sm text-xs">Erreur. <code x-text="keyErrorCode"></code></span>
+                </div>
+                <div role="alert" class="alert alert-success" x-show="success" x-cloak>
+                    <span class="p-sm">Démo demandée ! À très vite.</span>
+                </div>
+                <div role="alert" class="alert alert-error" x-show="submitError" x-cloak>
+                    <span class="p-sm text-xs">Erreur. <code x-text="submitError"></code></span>
+                </div>
+
+                <div x-show="!success" class="space-y-4">
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text">Nom de l'entreprise</span>
+                        </label>
+                        <input type="text" name="entreprise" placeholder="" class="input input-bordered validator" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text">Adresse e-mail professionnelle</span>
+                        </label>
+                        <input type="email" name="email" placeholder="nom@entreprise.com" class="input input-bordered validator" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text">Taille de l'équipe</span>
+                        </label>
+                        <select name="taille_equipe" class="select select-bordered validator" required>
+                            <option value="" disabled selected>Sélectionner...</option>
+                            <option value="1-10">1 à 10 collaborateurs</option>
+                            <option value="11-50">11 à 50 collaborateurs</option>
+                            <option value="50+">Plus de 50 collaborateurs</option>
+                        </select>
+                    </div>
+                    <div class="form-control mt-6">
+                        <button class="btn btn-primary" type="submit" x-bind:disabled="loading">
+                            <span class="loading loading-spinner" x-show="loading" x-cloak></span>
+                            <span x-show="!loading">Demander ma démo</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

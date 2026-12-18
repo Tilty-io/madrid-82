@@ -1,0 +1,23 @@
+<!---
+  headline-typewriter.html — Headline avec formulation réécrite en boucle
+  Variables : headline (prefix, phraseOne, phraseTwo, suffix)
+  Usage : <include file="@org/headline/headline-typewriter.html" />
+-->
+<section
+    class="headline-typewriter container-c"
+    data-phrase-one="la main"
+    data-phrase-two="le pouvoir"
+    x-data="headlineTypewriter"
+    ty-bind:data-phrase-one="phraseOne"
+    ty-bind:data-phrase-two="phraseTwo">
+    <h1 class="headline headline-typewriter__title text-level-9">
+        <span class="sr-only"><span ty-text="prefix">Prenez</span> <span ty-text="phraseOne">la main</span> ou <span ty-text="phraseTwo">le pouvoir</span> <span ty-text="suffix">sur votre site</span></span>
+        <span aria-hidden="true">
+            <span class="headline-typewriter__line headline-typewriter__line--primary">
+                <span class="headline-typewriter__primary-copy"><span ty-text="prefix">Prenez</span>&nbsp;<span class="headline-typewriter__field"><span x-text="typedText">la main</span><span class="headline-typewriter__cursor bg-level-6"></span><span class="headline-typewriter__menu inline-flex items-center gap-2 rounded-full bg-neutral-0 px-3 py-2 text-neutral-900"><include file="@comp/icon.html" $icon="lucide/arrow-up.svg" $size="16" /><include file="@comp/icon.html" $icon="lucide/arrow-down.svg" $size="16" /><include file="@comp/icon.html" $icon="lucide/copy.svg" $size="16" /><include file="@comp/icon.html" $icon="lucide/trash-2.svg" $size="16" /></span></span></span>
+            </span>
+            <span class="headline-typewriter__line" ty-text="suffix">sur votre site</span>
+        </span>
+    </h1>
+    <span class="headline-typewriter__accent text-primary-400" aria-hidden="true"><include file="@icons/decorations/headline-strokes.svg" /></span>
+</section>

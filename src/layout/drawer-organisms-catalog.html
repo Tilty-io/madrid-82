@@ -1,0 +1,263 @@
+<!---
+  drawer-organisms-catalog.html — Panneau latéral des pages de test organisms
+  Autonome : inclut son propre bouton d'ouverture fixé à gauche de l'écran.
+-->
+
+<div class="drawer pointer-events-none fixed inset-0 z-[9000] has-[:checked]:z-[10000]" ty-ignore>
+  <input id="drawer-organisms-catalog" type="checkbox" class="drawer-toggle" />
+
+  <!-- Bouton d'ouverture fixe à gauche -->
+  <div class="drawer-content pointer-events-auto fixed left-4 top-1/2 -translate-y-1/2">
+    <label for="drawer-organisms-catalog" aria-label="Ouvrir la librairie" class="btn btn-primary btn-circle shadow-lg">
+      <include file="@comp/icon.html" $icon="lucide/blocks.svg" $size="24" $color="currentColor" />
+    </label>
+  </div>
+
+  <div class="drawer-side pointer-events-auto">
+    <label for="drawer-organisms-catalog" aria-label="Fermer" class="drawer-overlay"></label>
+    <aside class="bg-base-300 text-base-content flex h-full w-80 md:w-96 flex-col p-6 shadow-xl overflow-y-auto" data-lenis-prevent>
+
+      <div class="mb-6 flex items-center justify-between">
+        <h2 class="h5">Librairie</h2>
+        <label for="drawer-organisms-catalog" aria-label="Fermer" class="btn btn-ghost btn-sm btn-circle">
+          <include file="@comp/icon.html" $icon="lucide/x.svg" $size="18" $color="currentColor" />
+        </label>
+      </div>
+
+      <nav class="flex flex-col gap-1">
+
+        <details class="collapse collapse-arrow rounded-box bg-base-100" open>
+          <summary class="collapse-title label min-h-0 !px-5 !py-4 transition-colors hover:bg-base-content/10">Organisms</summary>
+          <div class="collapse-content flex flex-col gap-1 !p-2">
+        <details class="collapse collapse-arrow">
+          <summary class="collapse-title btn btn-ghost btn-sm min-h-0 !px-4 !py-0 text-left font-normal">
+            <span class="flex h-full items-center gap-2">
+              <include file="@comp/icon.html" $icon="lucide/menu.svg" $size="16" $color="currentColor" />
+              Navs
+            </span>
+          </summary>
+          <div class="collapse-content flex flex-col gap-1 !px-0 !pb-1">
+            <a href="/demo-side-bar.html" class="btn btn-ghost btn-sm justify-start gap-3 pl-8 font-normal">
+              <include file="@comp/icon.html" $icon="lucide/book-open-text.svg" $size="16" $color="currentColor" />
+              Side Bar
+            </a>
+            <a href="/demo-transparent.html" class="btn btn-ghost btn-sm justify-start gap-3 pl-8 font-normal">
+              <include file="@comp/icon.html" $icon="lucide/blend.svg" $size="16" $color="currentColor" />
+              Transparent
+            </a>
+            <a href="/demo-logo-center.html" class="btn btn-ghost btn-sm justify-start gap-3 pl-8 font-normal">
+              <include file="@comp/icon.html" $icon="lucide/align-center-horizontal.svg" $size="16" $color="currentColor" />
+              Logo Center
+            </a>
+            <a href="/demo-dropdown-pill.html" class="btn btn-ghost btn-sm justify-start gap-3 pl-8 font-normal">
+              <include file="@comp/icon.html" $icon="lucide/circle-chevron-down.svg" $size="16" $color="currentColor" />
+              Dropdown Pill
+            </a>
+            <a href="/demo-hardest-button.html" class="btn btn-ghost btn-sm justify-start gap-3 pl-8 font-normal">
+              <include file="@comp/icon.html" $icon="lucide/mouse-pointer-click.svg" $size="16" $color="currentColor" />
+              Hardest Button
+              <span class="badge badge-xs badge-warning">à revoir</span>
+            </a>
+            <a href="/demo-fell-in-love.html" class="btn btn-ghost btn-sm justify-start gap-3 pl-8 font-normal">
+              <include file="@comp/icon.html" $icon="lucide/heart.svg" $size="16" $color="currentColor" />
+              Fell In Love
+            </a>
+            <a href="/demo-links-logo.html" class="btn btn-ghost btn-sm justify-start gap-3 pl-8 font-normal">
+              <include file="@comp/icon.html" $icon="lucide/link.svg" $size="16" $color="currentColor" />
+              Links Logo
+            </a>
+            <a href="/demo-dead-leaves.html" class="btn btn-ghost btn-sm justify-start gap-3 pl-8 font-normal">
+              <include file="@comp/icon.html" $icon="lucide/leaf.svg" $size="16" $color="currentColor" />
+              Dead Leaves
+            </a>
+          </div>
+        </details>
+        <a href="/demo-footers.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/panel-bottom.svg" $size="16" $color="currentColor" />
+          Footers
+        </a>
+        <a href="/demo-cookies.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/cookie.svg" $size="16" $color="currentColor" />
+          Cookies
+        </a>
+        <div class="px-4 py-2">
+          <span class="badge badge-xs badge-primary">Sections</span>
+        </div>
+        <a href="/demo-heroes.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/sparkles.svg" $size="16" $color="currentColor" />
+          Héros
+        </a>
+        <a href="/demo-contents.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/image.svg" $size="16" $color="currentColor" />
+          Contents
+        </a>
+        <a href="/demo-features.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/component.svg" $size="16" $color="currentColor" />
+          Features
+        </a>
+        <a href="/demo-cards.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/layout-grid.svg" $size="16" $color="currentColor" />
+          Cards
+        </a>
+        <a href="/demo-headline.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/case-sensitive.svg" $size="16" $color="currentColor" />
+          Headline
+        </a>
+        <a href="/demo-videos.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/circle-play.svg" $size="16" $color="currentColor" />
+          Videos
+        </a>
+        <a href="/demo-logos.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/shapes.svg" $size="16" $color="currentColor" />
+          Logos
+        </a>
+        <a href="/demo-teams.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/users.svg" $size="16" $color="currentColor" />
+          Teams
+        </a>
+        <a href="/demo-pricings.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/badge-euro.svg" $size="16" $color="currentColor" />
+          Pricings
+        </a>
+        <div class="px-4 py-2">
+          <span class="badge badge-xs badge-primary">Wrapper</span>
+        </div>
+        <a href="/demo-columns.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/columns-3.svg" $size="16" $color="currentColor" />
+          Columns
+        </a>
+        <a href="/demo-stickies.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/layout-panel-top.svg" $size="16" $color="currentColor" />
+          Stickies
+        </a>
+        <a href="/demo-tickers.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/arrow-left-right.svg" $size="16" $color="currentColor" />
+          Tickers
+        </a>
+        <a href="/demo-rows.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/rows-3.svg" $size="16" $color="currentColor" />
+          Rows
+        </a>
+        <a href="/demo-grids.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/layout-grid.svg" $size="16" $color="currentColor" />
+          Grids
+        </a>
+          </div>
+        </details>
+
+        <details class="collapse collapse-arrow rounded-box bg-base-100">
+          <summary class="collapse-title label min-h-0 !px-5 !py-4 transition-colors hover:bg-base-content/10">Molecules</summary>
+    <div class="collapse-content flex flex-col gap-1 !p-2">
+        <a href="/demo-card.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/rectangle-horizontal.svg" $size="16" $color="currentColor" />
+          Card
+        </a>
+        <a href="/demo-paragraph.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/pilcrow.svg" $size="16" $color="currentColor" />
+          Paragraph
+        </a>
+        <a href="/demo-quote.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/quote.svg" $size="16" $color="currentColor" />
+          Quote
+        </a>
+        <a href="/demo-list.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/list.svg" $size="16" $color="currentColor" />
+          List
+        </a>
+        <a href="/demo-feature.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/component.svg" $size="16" $color="currentColor" />
+          Feature
+        </a>
+        <a href="/demo-testimonial.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/message-circle.svg" $size="16" $color="currentColor" />
+          Testimonial
+        </a>
+        <a href="/demo-download.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/cloud-download.svg" $size="16" $color="currentColor" />
+          Download
+        </a>
+        <a href="/demo-forms.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/notebook-pen.svg" $size="16" $color="currentColor" />
+          Forms
+        </a>
+        <a href="/demo-accordions.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/list-collapse.svg" $size="16" $color="currentColor" />
+          Accordions
+        </a>
+        <a href="/demo-swiper.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/gallery-horizontal.svg" $size="16" $color="currentColor" />
+          Swiper
+        </a>
+          </div>
+        </details>
+
+        <details class="collapse collapse-arrow rounded-box bg-base-100">
+          <summary class="collapse-title label min-h-0 !px-5 !py-4 transition-colors hover:bg-base-content/10">Atoms</summary>
+    <div class="collapse-content flex flex-col gap-1 !p-2">
+        <a href="/demo-text.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/pilcrow.svg" $size="16" $color="currentColor" />
+          Text
+        </a>
+        <a href="/demo-button.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/mouse-pointer-click.svg" $size="16" $color="currentColor" />
+          Button
+        </a>
+        <a href="/demo-image.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/image.svg" $size="16" $color="currentColor" />
+          Image
+        </a>
+        <a href="/demo-embed.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/circle-play.svg" $size="16" $color="currentColor" />
+          Video &amp; embed
+        </a>
+        <a href="/demo-map.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/map-pin.svg" $size="16" $color="currentColor" />
+          Map
+        </a>
+        <a href="/demo-separator.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/separator-horizontal.svg" $size="16" $color="currentColor" />
+          Divider
+        </a>
+        <a href="/demo-snippet.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/code-xml.svg" $size="16" $color="currentColor" />
+          Snippet
+        </a>
+        <div class="flex items-center gap-2">
+          <a href="/demo-icon.html" class="btn btn-ghost btn-sm flex-1 justify-start gap-2 font-normal">
+            <include file="@comp/icon.html" $icon="lucide/shapes.svg" $size="16" $color="currentColor" />
+            Icon
+          </a>
+          <a href="https://lucide.dev/icons/" target="_blank" rel="noopener noreferrer" aria-label="Consulter le catalogue Lucide" title="Catalogue Lucide" class="btn btn-ghost btn-sm btn-circle shrink-0">
+            <include file="@comp/icon.html" $icon="lucide/info.svg" $size="16" $color="currentColor" />
+          </a>
+        </div>
+
+          </div>
+        </details>
+
+        <details class="collapse collapse-arrow rounded-box bg-base-100">
+          <summary class="collapse-title label min-h-0 !px-5 !py-4 transition-colors hover:bg-base-content/10">Animations</summary>
+          <div class="collapse-content flex flex-col gap-1 !p-2">
+        <a href="/demo-animations.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/waves.svg" $size="16" $color="currentColor" />
+          Animations d'éléments
+        </a>
+        <a href="/demo-reveal.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/sparkle.svg" $size="16" $color="currentColor" />
+          Reveal au scroll
+        </a>
+        <a href="/demo-parallax.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/layers-2.svg" $size="16" $color="currentColor" />
+          Parallaxe
+        </a>
+        <a href="/demo-view-transitions.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+          <include file="@comp/icon.html" $icon="lucide/arrow-left-right.svg" $size="16" $color="currentColor" />
+          Transitions de page
+        </a>
+          </div>
+        </details>
+
+      </nav>
+    </aside>
+  </div>
+</div>

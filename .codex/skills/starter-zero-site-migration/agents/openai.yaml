@@ -1,0 +1,4 @@
+interface:
+  display_name: "Migration Starter Zero + Tilty"
+  short_description: "Migrer fidèlement un vieux site vers Tilty"
+  default_prompt: "Utilisez $starter-zero-site-migration pour reprendre fidèlement le vieux site vers le nouveau site Starter Zero + Tilty, en commençant par les prérequis et le cadrage."

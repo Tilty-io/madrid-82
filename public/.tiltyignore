@@ -1,0 +1,17 @@
+#
+# Fonctionne comme un .gitignore, mais pour Tilty
+# permet de dire quels fichiers/dossiers ne doivent pas être synchronisés dans tilty
+#
+
+# les pages de démo
+demo-*.html
+src/animations/
+
+# les pages de test
+test-*.html
+
+# les fichiers GeoJSON
+*.geojson
+
+# les assets d'administration
+_admin_assets/

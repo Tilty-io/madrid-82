@@ -1,0 +1,348 @@
+/*
+ * Style guide typographique basé sur Tailwind.
+ * Chaque classe ci-dessous utilise `@apply` pour composer des utilitaires Tailwind.
+ */
+
+/* Polices actives */
+@import "./fonts/inter.css";
+@import "./fonts/britney.css";
+@import "./fonts/crimson-pro.css";
+@import "./fonts/author.css";
+@import "./fonts/dm-sans.css";
+@import "./fonts/plus-jakarta-sans.css";
+
+/*
+@import "./fonts/clash-display.css";
+@import "./fonts/satoshi.css";
+@import "./fonts/sora.css";
+@import "./fonts/poppins.css";
+@import "./fonts/anton.css";
+@import "./fonts/outfit.css";
+@import "./fonts/jetbrains-mono.css";
+@import "./fonts/space-grotesk.css";
+@import "./fonts/roboto.css";
+@import "./fonts/roboto-mono.css";
+@import "./fonts/open-sans.css";
+@import "./fonts/roboto-slab.css";
+@import "./fonts/ibm-plex-sans.css";
+*/
+
+@layer components {
+
+
+    :root {
+        --font-plus-jakarta-sans: "Plus Jakarta Sans", "Inter", "Segoe UI", Arial, sans-serif;
+        --font-heading: var(--font-plus-jakarta-sans);
+        --font-normal: var(--font-plus-jakarta-sans);
+        --font-quote: var(--font-author);
+        --font-monospace: Menlo, Monaco, Consolas, 'Courier New', monospace;
+    }
+
+    body {
+        font-family: var(--font-normal);
+    }
+
+    /* Titres: hiérarchie visuelle de .h1 à .h6. */
+    .headline,  h1.headline {
+        font-family: var(--font-heading), sans-serif;
+        font-size: clamp(2.85rem, 9vw, 9rem);
+        font-weight: 800;
+        line-height: 0.9375;
+        letter-spacing: -0.04em;
+    }
+
+    h1, .h1 {
+        font-family: var(--font-heading), sans-serif;
+        font-size: clamp(2.85rem, 7.6vw, 7.6rem);
+        font-weight: 800;
+        line-height: 0.9375;
+        letter-spacing: -0.04em;
+    }
+
+    h2, .h2, .rich-text h1{
+        font-family: var(--font-heading), sans-serif;
+        font-size: clamp(2.61rem, 6.34vw, 5.7rem);
+        font-weight: 800;
+        line-height: 0.9375;
+        letter-spacing: -0.03em;
+    }
+
+    h3, .h3 {
+        font-family: var(--font-heading), sans-serif;
+        font-size: clamp(2.14rem, 4.22vw, 3.8rem);
+        font-weight: 800;
+        line-height: 0.875;
+        letter-spacing: -0.025em;
+    }
+
+    h4, .h4, .rich-text h2 {
+        font-family: var(--font-heading), sans-serif;
+        font-size: clamp(1.78rem, 3.17vw, 2.85rem);
+        font-weight: 800;
+        line-height: 0.8333333333;
+        letter-spacing: -0.02em;
+    }
+
+    h5, .h5, .rich-text h3 {
+        font-family: var(--font-heading), sans-serif;
+        font-size: clamp(1.43rem, 2.38vw, 2.14rem);
+        font-weight: 800;
+        line-height: 0.8333333333;
+        letter-spacing: -0.015em;
+    }
+
+    h6, .h6, .rich-text h4 {
+        font-family: var(--font-heading), sans-serif;
+        font-size: clamp(1.19rem, 1.59vw, 1.43rem);
+        font-weight: 400;
+        line-height: 0.8333333333;
+        letter-spacing: -0.01em;
+    }
+
+    .rich-text h5 {
+        font-family: var(--font-heading), sans-serif;
+        font-size: 0.7125rem;
+        @apply leading-snug;
+    }
+
+
+    /* Paragraphes et textes de contenu. */
+    p, .p , ol, li {
+        font-size: clamp(1rem, 1.25vw, 1.15rem);
+        font-weight: 400;
+        line-height: 1.6;
+        letter-spacing: 0;
+
+    }
+
+    .p-xs {
+        font-size: clamp(0.725rem, 1vw, 0.8rem);
+        line-height: 1.5;
+    }
+
+    .p-sm {
+        font-size: clamp(0.875rem, 1.10vw, 0.95rem);
+        line-height: 1.5;
+    }
+
+    .p-lg {
+        font-size: clamp(1.125rem, 1.67vw, 1.5rem);
+        line-height: 1.5;
+    }
+
+    .lead {
+        font-size: clamp(1.125rem, 1.67vw, 1.5rem);
+        line-height: 1.5;
+        @apply font-semibold tracking-wider;
+    }
+
+    .label {
+        @apply text-sm leading-snug font-semibold uppercase tracking-wider ;
+    }
+
+    caption, .caption {
+        @apply text-xs font-medium tracking-wide;
+    }
+
+
+
+    /* Citation */
+    /* Guillemets décoratives
+    blockquote, .blockquote, .rich-text blockquote {
+        @apply relative pl-10 pr-10 ;
+        display: inline-block;
+
+
+        &::before {
+            content: '“';
+            font-family: var(--font-heading), serif;
+            @apply absolute left-0 -top-2 md:-top-5 text-4xl md:text-6xl leading-none;
+        }
+
+        &::after {
+            content: '”';
+            font-family: var(--font-heading), serif;
+            @apply absolute right-0 -bottom-6 md:-bottom-10 text-4xl md:text-6xl leading-none;
+        }
+    }*/
+
+    blockquote, .blockquote, .rich-text blockquote {
+        @apply relative pl-10 pr-10 rounded-lg border border-level-4 px-3 py-3;
+        display: inline-block;
+    }
+
+
+    .guide-note {
+        @apply text-sm italic;
+    }
+
+
+    /* Éléments techniques et inline (code, clavier, annotations). */
+    .tech {
+        @apply rounded-md border px-2 py-1 font-mono text-xs leading-snug;
+    }
+
+    .code-inline {
+        @apply rounded px-1.5 py-0.5 font-mono text-xs;
+    }
+
+    .kbd-inline {
+        @apply rounded border px-1.5 py-0.5 font-mono text-xs;
+    }
+
+
+
+
+    /* ─── Texte enrichi (contenu CMS / ty-html) ─────────────────────────────── */
+    /**
+     * .rich-text — Conteneur pour du HTML riche généré par un CMS (ex. ty-html de Tilty).
+     * Applique une typographie cohérente à tous les éléments enfants sans avoir
+     * à ajouter des classes sur chaque balise.
+     */
+    .rich-text {
+
+        font-family: var(--font-normal);
+        font-size: clamp(1rem, 1.39vw, 1.25rem);
+        font-weight: 400;
+        line-height: 1.6;
+        letter-spacing: 0;
+
+        /* Premier élément : pas de marge haute */
+
+        > *:first-child {
+            @apply mt-0;
+        }
+
+        h1 {
+            @apply mt-10 mb-10;
+        }
+
+        h2 {
+            @apply mt-9 mb-6 pb-4;
+        }
+
+        h3 {
+            @apply mt-8 mb-4;
+        }
+
+        h4 {
+            @apply mt-6 mb-3;
+        }
+
+        h5 {
+            @apply mt-5 mb-2;
+        }
+
+        h6 {
+            @apply mt-4 mb-2;
+        }
+
+        /* blockquote */
+
+        blockquote {
+            @apply my-5;
+        }
+
+        /* Paragraphe
+
+        p {
+            @apply mb-6;
+        }*/
+
+        /* Paragraphe vide — saut de ligne (fréquent dans les contenus CMS) */
+
+
+        br {
+            @apply min-h-[1em];
+        }
+
+        /* Listes */
+
+        ul {
+            @apply list-disc pl-6 mb-4 space-y-1;
+        }
+
+        ol {
+            @apply list-decimal pl-6 mb-4 space-y-1;
+        }
+
+        li {
+            @apply leading-relaxed;
+        }
+
+        /* Listes imbriquées */
+
+        li > ul, li > ol {
+            @apply mt-1 mb-0;
+        }
+
+        /* Liens */
+
+        a {
+            @apply font-bold underline underline-offset-2;
+        }
+
+        /* Emphase */
+
+        strong {
+            @apply font-semibold;
+        }
+
+        em {
+            @apply italic;
+        }
+
+        /* Code inline */
+
+        code:not(pre code) {
+            font-family: var(--font-monospace), monospace;
+            @apply text-sm bg-base-200 px-1.5 py-0.5 rounded-lg;
+        }
+
+        /* Bloc de code */
+
+        pre {
+            @apply bg-base-200 rounded-lg p-4 overflow-x-auto mb-5;
+        }
+
+        pre code {
+            font-family: var(--font-monospace), monospace;
+            @apply text-sm;
+        }
+
+        /* Image */
+
+        img {
+            @apply max-w-full rounded-lg my-5;
+        }
+
+        /* Séparateur */
+
+        hr {
+            @apply border-t border-base-300 my-8;
+        }
+
+        /* Tableau */
+
+        table {
+            @apply w-full text-sm mb-6 border-collapse;
+        }
+
+        thead tr {
+            @apply bg-base-200;
+        }
+
+        th {
+            @apply text-left font-semibold px-3 py-2 border border-base-300;
+        }
+
+        td {
+            @apply px-3 py-2 border border-base-300;
+        }
+
+        tbody tr:nth-child(even) {
+            @apply bg-base-100;
+        }
+    }
+
+}

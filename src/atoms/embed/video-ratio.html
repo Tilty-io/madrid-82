@@ -1,0 +1,19 @@
+<!---
+  video-ratio.html — Intégration d'un code iframe complet
+  Variables : value (code HTML de l'iframe, fourni par une source de confiance)
+  Usage : <include file="@at/embed/video-ratio.html" />
+-->
+
+<div class="container-ratio mx-auto w-full" ty-html="code" ty-add-class="ratio">
+    <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube-nocookie.com/embed/ScMzIvxBSi4"
+            title="Vidéo YouTube"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+    ></iframe>
+</div>
+

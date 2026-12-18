@@ -1,0 +1,514 @@
+<!---
+  accordion-D.html — Accordéon bicolonne : métadonnées + swiper 4:3
+  ──────────────────────────────────────────────────────────────────────────────────
+  Usage : fiche de référence enrichie — décor, projet, production, équipe.
+  Colonne gauche : métadonnées + compteur de slides (fraction). Colonne droite : swiper.
+  Personnalisation : remplacer les valeurs, les slides et les IDs si plusieurs instances sur une même page.
+  Animation : gérée nativement par DaisyUI .collapse (grid-template-rows).
+-->
+<div title="accordion-D" class="border-t border-base-content" ty-list="accordions" >
+
+    <!-- ─── Ligne 1 ──────────────────────────────────────────────────── -->
+    <div x-data="{ open: false }"
+         class="collapse rounded-none border-b border-base-content"
+         x-bind:class="{ 'collapse-open': open }"
+         ty-list-item="accordion">
+
+        <button
+                x-on:click="open = !open"
+                class="collapse-title flex items-center gap-4 md:gap-6 py-5 text-left group !p-0 min-h-0"
+                x-bind:aria-expanded="open"
+        >
+            <div class="flex-1 flex items-center gap-4 md:gap-6">
+                <div class="w-20 md:w-30 lg:w-40 aspect-square overflow-hidden [height:stretch]  shrink-0  duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                    <img ty-src="thumbnail.resize(160,160)" ty-alt="title"
+                         src="https://picsum.photos/id/110/200/200.webp" alt="thumbnail accordion"
+                         class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                </div>
+                <h3 class="h2 py-4">
+                    <span class="relative block overflow-hidden">
+                        <span class="h2 block  transition-all duration-300 ease-out group-hover:-translate-y-full"
+                              x-bind:class="open ? 'text-secondary' : ''"
+                              ty-text="title">Title</span>
+                        <span aria-hidden="true"
+                              class="h2 absolute  inset-0 block translate-y-full text-secondary transition-transform duration-300 ease-out group-hover:translate-y-0"
+                              ty-wy-ignore  ty-text="title">Title</span>
+                    </span>
+                </h3>
+                <span class="label text-base-content/60 hidden sm:block transition-transform duration-300 ease-out group-hover:translate-x-5"
+                      ty-text="kicker">Kicker</span>
+            </div>
+            <div class="relative h-5 w-5 shrink-0 px-4 text-base-content">
+                    <span class="absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out"
+                          x-bind:class="open ? 'pointer-events-none -rotate-90 scale-75 opacity-0' : 'rotate-0 group-hover:rotate-90 scale-100 opacity-100'"
+                          x-bind:aria-hidden="open">
+                        <include file="@comp/icon.html" $icon="lucide/plus.svg" $size="20" $color="currentColor"/>
+                    </span>
+                <span class="absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out"
+                      x-bind:class="open ? 'rotate-0 scale-100 opacity-100' : 'pointer-events-none rotate-90 scale-75 opacity-0'"
+                      x-bind:aria-hidden="!open">
+                        <include file="@comp/icon.html" $icon="lucide/minus.svg" $size="20" $color="currentColor"/>
+                    </span>
+            </div>
+
+        </button>
+
+        <div class="collapse-content !px-0 !py-0">
+            <div class="grid grid-cols-1  lg:grid-cols-2 md:justify-center md:gap-0 border-y border-base-content">
+                <!-- Colonne gauche : métadonnées + compteur -->
+                <div class="flex flex-col w-full max-w-[800px]">
+                    <div class="flex-1 flex items-center ">
+                        <div class="p max-w-[680px] py-4 px-4 lg:px-0 px-6 lg:px-0 " ty-html="description">Lorem ipsum dolor sit amet, consectetur
+                            adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec,
+                            ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper
+                            congue, euismod non, mi. Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non
+                            fermentum diam nisl sit amet erat. Duis semper. Duis arcu massa, scelerisque vitae, consequat
+                            in, pretium a, enim. Pellentesque congue. Ut in risus volutpat libero pharetra tempor. Cras
+                            vestibulum bibendum augue. Praesent egestas leo in pede. Praesent blandit odio eu enim.
+                            Pellentesque sed dui ut augue blandit sodales. Vestibulum ante ipsum primis in faucibus orci
+                            luctus et ultrices posuere cubilia Curae; Aliquam nibh. Mauris ac mauris sed pede pellentesque
+                            fermentum. Maecenas adipiscing ante non diam sodales hendrerit.
+                        </div>
+                    </div>
+                    <!-- Compteur de slides -->
+                    <div class="self-end mr-6 relative top-[2px]">
+                        <div class="pagination-indicator flex items-center gap-3 ">
+                            <div class="swiper-pagination-current">1</div>
+                            <div class="h-16 w-6 -rotate-[19deg] border-r border-primary" aria-hidden="true"></div>
+                            <div class="swiper-pagination-total">1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne droite : Swiper 4:3 -->
+                <div class="relative aspect-[4/3] w-full max-w-[800px] overflow-hidden">
+                    <div
+                            x-data="swiperVideo({ loop: true, observer: true, observeParents: true, navigation: { nextEl: $el.closest('.grid')?.querySelector('.swiper-next-button') }, on: { init(swiper) { const grid = swiper.el.closest('.grid'); if (!grid) return; const currentEl = grid.querySelector('.swiper-pagination-current'); const totalEl = grid.querySelector('.swiper-pagination-total'); const total = grid.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)').length; if (currentEl) currentEl.textContent = String(swiper.realIndex + 1); if (totalEl) totalEl.textContent = String(total); }, slideChange(swiper) { const currentEl = swiper.el.closest('.grid')?.querySelector('.swiper-pagination-current'); if (currentEl) currentEl.textContent = String(swiper.realIndex + 1); } } })"
+                            class="swiper absolute inset-0"
+                    >
+                        <div class="swiper-wrapper" ty-list="slides">
+
+                            <!-- ─ imageSlide ─ -->
+                            <div class="swiper-slide aspect-[4/3] bg-base-content" ty-list-item="imageSlide">
+                                <img ty-src="src.resize(800,600)" ty-alt="alt"
+                                     src="https://picsum.photos/id/120/800/600.webp" alt="Visuel 1"
+                                     class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+
+
+                            <!-- ─ videoSlide ─ -->
+                            <div class="swiper-slide aspect-[4/3] overflow-hidden bg-base-content" ty-list-item="videoSlide">
+                                <video class="block w-full h-full object-cover" ty-bind:poster="poster" playsinline loop
+                                       muted preload="metadata" poster="https://picsum.photos/id/240/800/600.webp">
+                                    <source ty-src="video" src="https://www.w3schools.com/html/mov_bbb.mp4"
+                                            type="video/mp4"/>
+                                </video>
+                            </div>
+
+                            <!-- ─ imageSlide (ignore) ─ -->
+                            <div class="swiper-slide aspect-[4/3] bg-base-content" ty-ignore>
+                                <img src="https://picsum.photos/id/300/800/600.webp" alt="Visuel 4"
+                                     class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- Boutons navigation -->
+                    <div class="absolute bottom-6 left-6 z-10">
+                        <button class="swiper-next-button btn btn-circle bg-base-100 border-0 shadow-md hover:bg-base-200 transition-transform duration-200 ease-out hover:scale-105 focus-visible:scale-105">
+                            <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="20"
+                                     $color="currentColor"/>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Ligne 2 ──────────────────────────────────────────────────── -->
+    <div x-data="{ open: false }"
+         class="collapse rounded-none border-b border-base-content"
+         x-bind:class="{ 'collapse-open': open }"
+         ty-ignore>
+
+        <button
+                x-on:click="open = !open"
+                class="collapse-title flex items-center gap-4 md:gap-6 py-5 text-left group !p-0 min-h-0"
+                x-bind:aria-expanded="open"
+        >
+            <div class="flex-1 flex items-center gap-4 md:gap-6">
+                <div class="w-20 md:w-30 lg:w-40 aspect-square overflow-hidden [height:stretch]  shrink-0  duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                    <img src="https://picsum.photos/id/130/200/200.webp" alt="Miniature du projet"
+                         class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                </div>
+                <h3 class="h2 py-4">
+                    <span class="relative block overflow-hidden">
+                        <span class="h2 block  transition-all duration-300 ease-out group-hover:-translate-y-full" x-bind:class="open ? 'text-secondary' : ''">Maison Ferret</span>
+                        <span aria-hidden="true"
+                              class="h2 absolute  inset-0 block translate-y-full text-secondary transition-transform duration-300 ease-out group-hover:translate-y-0">Maison Ferret</span>
+                    </span>
+                </h3>
+                <span class="label text-base-content/60 hidden sm:block transition-transform duration-300 ease-out group-hover:translate-x-5">Outdoor</span>
+            </div>
+            <div class="relative h-5 w-5 shrink-0 px-4 text-base-content">
+                <span class="absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out"
+                      x-bind:class="open ? 'pointer-events-none -rotate-90 scale-75 opacity-0' : 'rotate-0 group-hover:rotate-90 scale-100 opacity-100'"
+                      x-bind:aria-hidden="open">
+                    <include file="@comp/icon.html" $icon="lucide/plus.svg" $size="20" $color="currentColor"/>
+                </span>
+                <span class="absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out"
+                      x-bind:class="open ? 'rotate-0 scale-100 opacity-100' : 'pointer-events-none rotate-90 scale-75 opacity-0'"
+                      x-bind:aria-hidden="!open">
+                    <include file="@comp/icon.html" $icon="lucide/minus.svg" $size="20" $color="currentColor"/>
+                </span>
+            </div>
+        </button>
+
+        <div class="collapse-content !px-0 !py-0">
+            <div class="grid grid-cols-1 md:grid-cols-2 md:justify-center md:gap-0 border-y border-base-content">
+
+                <!-- Colonne gauche : métadonnées + compteur -->
+                <div class="flex flex-col w-full max-w-[1000px]">
+                    <div class="flex-1 flex items-center">
+                        <div class="p max-w-[680px] py-4 px-4 lg:px-0">Villa Ferret — Arcachon. Série documentaire Arte produite par Makever Films (2023). Rôle de chef décorateur, 6 semaines de tournage sur 3 lieux distincts. Équipe : ensemblier, régisseur décors, peintre.</div>
+                    </div>
+                    <!-- Compteur de slides -->
+                    <div class="self-end mr-6 relative top-[2px]">
+                        <div class="pagination-indicator flex items-center gap-3">
+                            <div class="swiper-pagination-current">1</div>
+                            <div class="h-16 w-6 -rotate-[19deg] border-r border-primary" aria-hidden="true"></div>
+                            <div class="swiper-pagination-total">1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne droite : Swiper 4:3 -->
+                <div class="relative aspect-[4/3] w-full max-w-[1000px] overflow-hidden">
+                    <div
+                            x-data="swiperVideo({ loop: true, observer: true, observeParents: true, navigation: { nextEl: $el.closest('.grid')?.querySelector('.swiper-next-button') }, on: { init(swiper) { const grid = swiper.el.closest('.grid'); if (!grid) return; const currentEl = grid.querySelector('.swiper-pagination-current'); const totalEl = grid.querySelector('.swiper-pagination-total'); const total = grid.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)').length; if (currentEl) currentEl.textContent = String(swiper.realIndex + 1); if (totalEl) totalEl.textContent = String(total); }, slideChange(swiper) { const currentEl = swiper.el.closest('.grid')?.querySelector('.swiper-pagination-current'); if (currentEl) currentEl.textContent = String(swiper.realIndex + 1); } } })"
+                            class="swiper absolute inset-0"
+                    >
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide aspect-[4/3] bg-base-content">
+                                <img src="https://picsum.photos/id/130/800/800.webp" alt="Visuel 1"
+                                     class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+                            <div class="swiper-slide aspect-[4/3] overflow-hidden bg-base-content">
+                                <video class="block w-full h-full object-cover" playsinline loop muted
+                                       preload="metadata" poster="https://picsum.photos/id/190/800/800.webp">
+                                    <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4"/>
+                                </video>
+                            </div>
+                            <div class="swiper-slide aspect-[4/3] bg-base-content">
+                                <img src="https://picsum.photos/id/250/800/800.webp" alt="Visuel 3"
+                                     class="w-full h-full object-cover  scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+                            <div class="swiper-slide aspect-[4/3] bg-base-content">
+                                <img src="https://picsum.photos/id/310/800/800.webp" alt="Visuel 4"
+                                     class="w-full h-full object-cover [scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Boutons navigation -->
+                    <div class="absolute bottom-6 left-6 z-10">
+                        <button class="swiper-next-button btn btn-circle bg-base-100 border-0 shadow-md hover:bg-base-200 transition-transform duration-200 ease-out hover:scale-105 focus-visible:scale-105">
+                            <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="20" $color="currentColor"/>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Ligne 3 ──────────────────────────────────────────────────── -->
+    <div x-data="{ open: false }"
+         class="collapse rounded-none border-b border-base-content"
+         x-bind:class="{ 'collapse-open': open }"
+         ty-ignore>
+
+        <button
+                x-on:click="open = !open"
+                class="collapse-title flex items-center gap-4 md:gap-6 py-5 text-left group !p-0 min-h-0"
+                x-bind:aria-expanded="open"
+        >
+            <div class="flex-1 flex items-center gap-4 md:gap-6">
+                <div class="w-20 md:w-30 lg:w-40 aspect-square overflow-hidden [height:stretch]  shrink-0  duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                    <img src="https://picsum.photos/id/140/200/200.webp" alt="Miniature du projet"
+                         class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                </div>
+                <h3 class="h2 py-4">
+                    <span class="relative block overflow-hidden">
+                        <span class="h2 block  transition-all duration-300 ease-out group-hover:-translate-y-full" x-bind:class="open ? 'text-secondary' : ''">Le Moulin pq</span>
+                        <span aria-hidden="true"
+                              class="h2 absolute  inset-0 block translate-y-full text-secondary transition-transform duration-300 ease-out group-hover:translate-y-0">Le Moulin</span>
+                    </span>
+                </h3>
+                <span class="label text-base-content/60 hidden sm:block transition-transform duration-300 ease-out group-hover:translate-x-5">Indoor</span>
+            </div>
+            <div class="relative h-5 w-5 shrink-0 px-4 text-base-content">
+                <span class="absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out"
+                      x-bind:class="open ? 'pointer-events-none -rotate-90 scale-75 opacity-0' : 'rotate-0 group-hover:rotate-90 scale-100 opacity-100'"
+                      x-bind:aria-hidden="open">
+                    <include file="@comp/icon.html" $icon="lucide/plus.svg" $size="20" $color="currentColor"/>
+                </span>
+                <span class="absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out"
+                      x-bind:class="open ? 'rotate-0 scale-100 opacity-100' : 'pointer-events-none rotate-90 scale-75 opacity-0'"
+                      x-bind:aria-hidden="!open">
+                    <include file="@comp/icon.html" $icon="lucide/minus.svg" $size="20" $color="currentColor"/>
+                </span>
+            </div>
+        </button>
+
+        <div class="collapse-content !px-0 !py-0">
+            <div class="grid grid-cols-1 md:grid-cols-2 md:justify-center md:gap-0 border-y border-base-content">
+
+                <!-- Colonne gauche : métadonnées + compteur -->
+                <div class="flex flex-col w-full max-w-[1000px]">
+                    <div class="flex-1 flex items-center">
+                        <div class="p max-w-[680px] py-4 px-4 lg:px-0">Moulin de la Galette — Montmartre. Long-métrage fiction produit par Pathé Films (2022). Rôle d'ensemblier, tournage de nuit avec éclairage période 1900. Équipe : accessoiriste, tapissier, forgeron décors.</div>
+                    </div>
+                    <!-- Compteur de slides -->
+                    <div class="self-end mr-6 relative top-[2px]">
+                        <div class="pagination-indicator flex items-center gap-3">
+                            <div class="swiper-pagination-current">1</div>
+                            <div class="h-16 w-6 -rotate-[19deg] border-r border-primary" aria-hidden="true"></div>
+                            <div class="swiper-pagination-total">1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne droite : Swiper 4:3 -->
+                <div class="relative aspect-[4/3] w-full max-w-[1000px] overflow-hidden">
+                    <div
+                            x-data="swiperVideo({ loop: true, observer: true, observeParents: true, navigation: { nextEl: $el.closest('.grid')?.querySelector('.swiper-next-button') }, on: { init(swiper) { const grid = swiper.el.closest('.grid'); if (!grid) return; const currentEl = grid.querySelector('.swiper-pagination-current'); const totalEl = grid.querySelector('.swiper-pagination-total'); const total = grid.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)').length; if (currentEl) currentEl.textContent = String(swiper.realIndex + 1); if (totalEl) totalEl.textContent = String(total); }, slideChange(swiper) { const currentEl = swiper.el.closest('.grid')?.querySelector('.swiper-pagination-current'); if (currentEl) currentEl.textContent = String(swiper.realIndex + 1); } } })"
+                            class="swiper absolute inset-0"
+                    >
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide aspect-[4/3] bg-base-content">
+                                <img src="https://picsum.photos/id/140/800/800.webp" alt="Visuel 1"
+                                     class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+                            <div class="swiper-slide aspect-[4/3] overflow-hidden bg-base-content">
+                                <video class="block w-full h-full object-cover" playsinline loop muted
+                                       preload="metadata" poster="https://picsum.photos/id/260/800/800.webp">
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"/>
+                                </video>
+                            </div>
+                            <div class="swiper-slide aspect-[4/3] bg-base-content">
+                                <img src="https://picsum.photos/id/200/800/800.webp" alt="Visuel 2"
+                                     class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+                            <div class="swiper-slide aspect-[4/3] bg-base-content">
+                                <img src="https://picsum.photos/id/320/800/800.webp" alt="Visuel 4"
+                                     class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Boutons navigation -->
+                    <div class="absolute bottom-6 left-6 z-10">
+                        <button class="swiper-next-button btn btn-circle bg-base-100 border-0 shadow-md hover:bg-base-200 transition-transform duration-200 ease-out hover:scale-105 focus-visible:scale-105">
+                            <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="20" $color="currentColor"/>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Ligne 4 ──────────────────────────────────────────────────── -->
+    <div x-data="{ open: false }"
+         class="collapse rounded-none border-b border-base-content"
+         x-bind:class="{ 'collapse-open': open }"
+         ty-ignore>
+
+        <button
+                x-on:click="open = !open"
+                class="collapse-title flex items-center gap-4 md:gap-6 py-5 text-left group !p-0 min-h-0"
+                x-bind:aria-expanded="open"
+        >
+            <div class="flex-1 flex items-center gap-4 md:gap-6">
+                <div class="w-20 md:w-30 lg:w-40 aspect-square overflow-hidden [height:stretch] shrink-0  duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                    <img src="https://picsum.photos/id/151/200/200.webp" alt="Miniature du projet"
+                         class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                </div>
+                <h3 class="h2 py-4">
+                    <span class="relative block overflow-hidden">
+                        <span class="h2 block  transition-all duration-300 ease-out group-hover:-translate-y-full" x-bind:class="open ? 'text-secondary' : ''">Château Rivard</span>
+                        <span aria-hidden="true"
+                              class="h2 absolute  inset-0 block translate-y-full text-secondary transition-transform duration-300 ease-out group-hover:translate-y-0">Château Rivard</span>
+                    </span>
+                </h3>
+                <span class="label text-base-content/60 hidden sm:block transition-transform duration-300 ease-out group-hover:translate-x-5">Indoor + Outdoor</span>
+            </div>
+            <div class="relative h-5 w-5 shrink-0 px-4 text-base-content">
+                <span class="absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out"
+                      x-bind:class="open ? 'pointer-events-none -rotate-90 scale-75 opacity-0' : 'rotate-0 group-hover:rotate-90 scale-100 opacity-100'"
+                      x-bind:aria-hidden="open">
+                    <include file="@comp/icon.html" $icon="lucide/plus.svg" $size="20" $color="currentColor"/>
+                </span>
+                <span class="absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out"
+                      x-bind:class="open ? 'rotate-0 scale-100 opacity-100' : 'pointer-events-none rotate-90 scale-75 opacity-0'"
+                      x-bind:aria-hidden="!open">
+                    <include file="@comp/icon.html" $icon="lucide/minus.svg" $size="20" $color="currentColor"/>
+                </span>
+            </div>
+        </button>
+
+        <div class="collapse-content !px-0 !py-0">
+            <div class="grid grid-cols-1  md:grid-cols-2 md:justify-center md:gap-0 border-y border-base-content">
+
+                <!-- Colonne gauche : métadonnées + compteur -->
+                <div class="flex flex-col w-full max-w-[1000px]">
+                    <div class="flex-1 flex items-center">
+                        <div class="p max-w-[680px] py-4 px-4 lg:px-0">Château Rivard — Bourgogne. Publicité institutionnelle produite par Wanda Productions (2023). Rôle de chef décorateur, aménagement parc et 12 pièces intérieures. Équipe : ensemblier, jardinier décors, peintre.</div>
+                    </div>
+                    <!-- Compteur de slides -->
+                    <div class="self-end mr-6 relative top-[2px]">
+                        <div class="pagination-indicator flex items-center gap-3">
+                            <div class="swiper-pagination-current">1</div>
+                            <div class="h-16 w-6 -rotate-[19deg] border-r border-primary" aria-hidden="true"></div>
+                            <div class="swiper-pagination-total">1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne droite : Swiper 4:3 -->
+                <div class="relative aspect-[4/3] w-full max-w-[1000px] overflow-hidden">
+                    <div
+                            x-data="swiperVideo({ loop: true, observer: true, observeParents: true, navigation: { nextEl: $el.closest('.grid')?.querySelector('.swiper-next-button') }, on: { init(swiper) { const grid = swiper.el.closest('.grid'); if (!grid) return; const currentEl = grid.querySelector('.swiper-pagination-current'); const totalEl = grid.querySelector('.swiper-pagination-total'); const total = grid.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)').length; if (currentEl) currentEl.textContent = String(swiper.realIndex + 1); if (totalEl) totalEl.textContent = String(total); }, slideChange(swiper) { const currentEl = swiper.el.closest('.grid')?.querySelector('.swiper-pagination-current'); if (currentEl) currentEl.textContent = String(swiper.realIndex + 1); } } })"
+                            class="swiper absolute inset-0"
+                    >
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide aspect-[4/3] bg-base-content">
+                                <img src="https://picsum.photos/id/151/800/800.webp" alt="Visuel 1"
+                                     class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+                            <div class="swiper-slide aspect-[4/3] overflow-hidden bg-base-content">
+                                <video class="block w-full h-full object-cover" playsinline loop muted
+                                       preload="metadata" poster="https://picsum.photos/id/270/800/800.webp">
+                                    <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4"/>
+                                </video>
+                            </div>
+                            <div class="swiper-slide aspect-[4/3] bg-base-content">
+                                <img src="https://picsum.photos/id/200/800/800.webp" alt="Visuel 2"
+                                     class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+                            <div class="swiper-slide aspect-[4/3] bg-base-content">
+                                <img src="https://picsum.photos/id/330/800/800.webp" alt="Visuel 4"
+                                     class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Boutons navigation -->
+                    <div class="absolute bottom-6 left-6 z-10">
+                        <button class="swiper-next-button btn btn-circle bg-base-100 border-0 shadow-md hover:bg-base-200 transition-transform duration-200 ease-out hover:scale-105 focus-visible:scale-105">
+                            <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="20" $color="currentColor"/>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Ligne 5 ──────────────────────────────────────────────────── -->
+    <div x-data="{ open: false }"
+         class="collapse rounded-none border-b border-base-content"
+         x-bind:class="{ 'collapse-open': open }"
+         ty-ignore>
+
+        <button
+                x-on:click="open = !open"
+                class="collapse-title flex items-center gap-4 md:gap-6 py-5 text-left group !p-0 min-h-0"
+                x-bind:aria-expanded="open"
+        >
+            <div class="flex-1 flex items-center gap-4 md:gap-6">
+                <div class="w-20 md:w-30 lg:w-40 aspect-square overflow-hidden [height:stretch]  shrink-0  duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                    <img src="https://picsum.photos/id/160/200/200.webp" alt="Miniature du projet"
+                         class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                </div>
+                <h3 class="h2 py-4">
+                    <span class="relative block overflow-hidden">
+                        <span class="h2 block  transition-all duration-300 ease-out group-hover:-translate-y-full" x-bind:class="open ? 'text-secondary' : ''">Atelier Lumière</span>
+                        <span aria-hidden="true"
+                              class="h2 absolute  inset-0 block translate-y-full text-secondary transition-transform duration-300 ease-out group-hover:translate-y-0">Atelier Lumière</span>
+                    </span>
+                </h3>
+                <span class="label text-base-content/60 hidden sm:block transition-transform duration-300 ease-out group-hover:translate-x-5">Indoor</span>
+            </div>
+            <div class="relative h-5 w-5 shrink-0 px-4 text-base-content">
+                <span class="absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out"
+                      x-bind:class="open ? 'pointer-events-none -rotate-90 scale-75 opacity-0' : 'rotate-0 group-hover:rotate-90 scale-100 opacity-100'"
+                      x-bind:aria-hidden="open">
+                    <include file="@comp/icon.html" $icon="lucide/plus.svg" $size="20" $color="currentColor"/>
+                </span>
+                <span class="absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out"
+                      x-bind:class="open ? 'rotate-0 scale-100 opacity-100' : 'pointer-events-none rotate-90 scale-75 opacity-0'"
+                      x-bind:aria-hidden="!open">
+                    <include file="@comp/icon.html" $icon="lucide/minus.svg" $size="20" $color="currentColor"/>
+                </span>
+            </div>
+        </button>
+
+        <div class="collapse-content !px-0 !py-0">
+            <div class="grid grid-cols-1 md:grid-cols-2 md:justify-center md:gap-0 border-y border-base-content">
+
+                <!-- Colonne gauche : métadonnées + compteur -->
+                <div class="flex flex-col w-full">
+                    <div class="flex-1 flex items-center">
+                        <div class="p max-w-[680px] py-4 px-4 lg:px-0">Atelier Lumière — Lyon 7e. Court-métrage expérimental en autoproduction (2024). Rôle de décorateur et accessoiriste, tournage 2 jours en lumière naturelle exclusive. Équipe : réalisateur, directeur photo, décorateur.</div>
+                    </div>
+                    <!-- Compteur de slides -->
+                    <div class="self-end mr-6 relative top-[2px]">
+                        <div class="pagination-indicator flex items-center gap-3">
+                            <div class="swiper-pagination-current">1</div>
+                            <div class="h-16 w-6 -rotate-[19deg] border-r border-primary" aria-hidden="true"></div>
+                            <div class="swiper-pagination-total">1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne droite : Swiper 4:3 -->
+                <div class="relative aspect-[4/3] w-full max-w-[1000px] overflow-hidden">
+                    <div
+                            x-data="swiperVideo({ loop: true, observer: true, observeParents: true, navigation: { nextEl: $el.closest('.grid')?.querySelector('.swiper-next-button') }, on: { init(swiper) { const grid = swiper.el.closest('.grid'); if (!grid) return; const currentEl = grid.querySelector('.swiper-pagination-current'); const totalEl = grid.querySelector('.swiper-pagination-total'); const total = grid.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)').length; if (currentEl) currentEl.textContent = String(swiper.realIndex + 1); if (totalEl) totalEl.textContent = String(total); }, slideChange(swiper) { const currentEl = swiper.el.closest('.grid')?.querySelector('.swiper-pagination-current'); if (currentEl) currentEl.textContent = String(swiper.realIndex + 1); } } })"
+                            class="swiper absolute inset-0"
+                    >
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide aspect-[4/3] bg-base-content">
+                                <img src="https://picsum.photos/id/160/800/800.webp" alt="Visuel 1"
+                                     class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+                            <div class="swiper-slide aspect-[4/3] overflow-hidden bg-base-content">
+                                <video class="block w-full h-full object-cover" playsinline loop muted
+                                       preload="metadata" poster="https://picsum.photos/id/220/800/800.webp">
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"/>
+                                </video>
+                            </div>
+                            <div class="swiper-slide aspect-[4/3] bg-base-content">
+                                <img src="https://picsum.photos/id/280/800/800.webp" alt="Visuel 3"
+                                     class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+                            <div class="swiper-slide aspect-[4/3] bg-base-content">
+                                <img src="https://picsum.photos/id/340/800/800.webp" alt="Visuel 4"
+                                     class="w-full h-full object-cover [filter:grayscale(55%)] group-hover:[filter:grayscale(0%)] scale-100 group-hover:scale-105 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" loading="lazy" decoding="async"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Boutons navigation -->
+                    <div class="absolute bottom-6 left-6 z-10">
+                        <button class="swiper-next-button btn btn-circle bg-base-100 border-0 shadow-md hover:bg-base-200 transition-transform duration-200 ease-out hover:scale-105 focus-visible:scale-105">
+                            <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="20" $color="currentColor"/>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

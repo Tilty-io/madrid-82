@@ -1,0 +1,17 @@
+<!---
+  counter.html — Valeur numérique animée à l’entrée dans le viewport
+  Usage : <include file="@at/text/counter.html" />
+  Variables : number, suffix
+-->
+<span
+        class="inline-flex min-w-64 items-baseline justify-center gap-1 rounded-full bg-base-300 px-12 py-6 text-base-content"
+        x-data="counter()"
+        x-cloak
+        data-counter
+        data-counter-value="21"
+        data-counter-duration="2000"
+        ty-bind:data-counter-value="number"
+>
+    <span class="h3 font-normal tabular-nums" x-text="formattedValue">21</span>
+    <span class="h3 font-normal" ty-html="suffix">m²</span>
+</span>

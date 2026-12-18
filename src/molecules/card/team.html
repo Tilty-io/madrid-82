@@ -1,0 +1,98 @@
+<!---
+  team.html — Card de présentation d’un membre de l’équipe
+  Variables : avatar, prenom, nom, role, email, telephone, features.label, features.link
+-->
+<article title="team" class="card rounded-none rounded-tr-[4rem]  h-full bg-base-200  space-padding space-gap">
+
+        <!--- Portrait du membre -->
+        <figure class="size-[240px] shrink-0 overflow-hidden rounded-tr-[3rem]">
+            <img
+                    src="https://picsum.photos/id/64/240/240.webp"
+                    ty-src="avatar.resize(480,480)"
+                    ty-alt="avatar.description"
+                    alt="Portrait de Sophie Martin"
+                    class="size-[240px] object-cover"
+                    width="240"
+                    height="240"
+                    loading="lazy"
+                    decoding="async"
+            />
+        </figure>
+
+        <!--- Identité et fonction -->
+        <div class="space-y-3 ">
+            <h2 class="h2">
+                <span ty-text="prenom">Prénom</span>
+                <span ty-text="nom">Nom</span>
+            </h2>
+            <p class="caption text-base-content" ty-text="role">Poste / Responsabilité</p>
+        </div>
+
+        <!--- Coordonnées -->
+        <address class="flex w-full flex-col gap-3 not-italic">
+            <a
+                    href="mailto:sophie.martin@example.com"
+                    ty-href="'mailto:' + email"
+                    ty-if="email"
+                    class="p-sm flex items-center gap-3 break-all text-center transition-colors hover:text-primary"
+            >
+                <span class="shrink-0">
+                    <include file="@comp/icon.html" $icon="lucide/mail.svg" $size="18" $color="currentColor" />
+                </span>
+                <span ty-text="email.value">email@example.com</span>
+            </a>
+            <a
+                    href="tel:+33467555555"
+                    ty-if="telephone"
+                    ty-href="'tel:' + telephone"
+                    class="p-sm flex items-center gap-3 text-center transition-colors hover:text-primary"
+                    class="p-sm flex items-center gap-3 text-center transition-colors hover:text-primary"
+            >
+                <span class="shrink-0">
+                    <include file="@comp/icon.html" $icon="lucide/phone.svg" $size="18" $color="currentColor" />
+                </span>
+                <span ty-text="telephone.value">06 XX XX XX XX</span>
+            </a>
+        </address>
+
+
+        <ul class="space-y-3" data-reveal="stagger" data-reveal-preset="fadeRight" data-reveal-stagger="0.1"
+            data-reveal-delay="0.55" ty-list="features">
+            <li ty-list-item="feature">
+                <a href="#" ty-href="link" class="group flex gap-3 text-base-content/80 transition-colors hover:text-primary">
+                    <span class="shrink-0">
+                        <include file="@comp/icon.html" $icon="lucide/circle-check-big.svg" $size="18"/>
+                    </span>
+                    <span class="p min-w-0 flex-1" ty-html="label">Lorem ipsum dolor sit amet</span>
+                    <span class="shrink-0 transition-transform duration-300 group-hover:translate-x-1" ty-if="link">
+                        <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="16" $color="currentColor" />
+                    </span>
+                </a>
+            </li>
+            <li ty-ignore>
+                <a href="#" class="group flex gap-3 text-base-content/80 transition-colors hover:text-primary">
+                    <span class="shrink-0">
+                        <include file="@comp/icon.html" $icon="lucide/circle-check-big.svg" $size="18"/>
+                    </span>
+                    <span class="p min-w-0 flex-1">Lorem ipsum dolor sit amet</span>
+                    <span class="shrink-0 transition-transform duration-300 group-hover:translate-x-1">
+                        <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="16" $color="currentColor" />
+                    </span>
+                </a>
+            </li>
+            <li ty-ignore>
+                <a href="#" class="group flex  gap-3 text-base-content/80 transition-colors hover:text-primary">
+                    <span class="shrink-0">
+                        <include file="@comp/icon.html" $icon="lucide/circle-check-big.svg" $size="18"/>
+                    </span>
+                    <span class="p min-w-0 flex-1">Lorem ipsum dolor sit amet</span>
+                    <span class="shrink-0 transition-transform duration-300 group-hover:translate-x-1">
+                        <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="16" $color="currentColor" />
+                    </span>
+                </a>
+            </li>
+        </ul>
+
+
+    </div>
+</article>

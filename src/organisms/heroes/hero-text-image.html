@@ -1,0 +1,56 @@
+<!---
+  hero-text-image.html — Hero image + carte titre, inspiré du composant Rivages "hero-title-img"
+  Variables : image, imageAlt, logo, logoAlt, titre, description
+  Usage : hero éditorial avec visuel fort, cartouche blanc en chevauchement et décor organique.
+-->
+<section title="hero-text-image" id="hero-text-image" class="overflow-hidden bg-neutral text-base-content">
+  <div class="container-c relative flex flex-wrap items-center justify-center px-4 py-10 md:py-16 xl:py-20">
+
+    <div class="relative z-10 w-full min-w-0 max-w-[45rem] flex-none sm:min-w-sm sm:flex-1 md:left-[3em]" >
+        <img
+                src="https://media-gone-wild.tilty.io/logo?seed=maison-etang"
+                ty-src="logo.resize(240,240)"
+                ty-alt="logo.description"
+                ty-if="logo"
+                alt="Logo"
+                class="absolute right-8 top-8 h-auto w-10 md:w-16 object-contain md:right-10 md:top-10 bg-base-200"
+                loading="lazy"
+                decoding="async" />
+      <div class="space-y-text bg-base-100 max-h-9/10 p-10 lg:p-16 rounded-tr-[6rem]">
+        <h1 class="headline max-w-lg" ty-html="titre">
+          Titre de la page
+        </h1>
+
+        <div class="p-lg max-w-lg text-base-content/80" ty-html="description">
+          Body M Lorem ipsum dolor sit amet, consectetur adipiscing elit. Bibendum amet at molestie mattis.
+        </div>
+      </div>
+      <svg class="absolute -bottom-5 left-[15%] h-auto w-40 md:-bottom-6 md:w-[14.875rem]"
+           width="238"
+           height="55"
+           viewBox="0 0 238 55"
+           fill="none"
+           xmlns="http://www.w3.org/2000/svg"
+           aria-hidden="true"
+           focusable="false">
+        <path d="M237.909 11.0988C158.615 49.5462 79.2941 -27.3486 0 11.0988V43.149C79.2941 4.70167 158.615 81.5964 237.909 43.149V11.0988Z" fill="var(--color-primary)" />
+      </svg>
+    </div>
+
+      <figure class="relative aspect-[720/640] w-full min-w-0 max-w-[45rem] flex-none overflow-hidden bg-base-200 sm:min-w-sm sm:flex-1 md:right-[3em] md:rounded-tr-[6rem]" ty-if="image">
+          <img
+                  src="https://picsum.photos/id/116/1440/1280.webp"
+                  ty-src="image.resize(1440,1280)"
+                  ty-alt="image.description"
+                  alt=""
+                  class="h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async" />
+          <figcaption ty-if="image.description" class="absolute inset-x-0 bottom-0 z-10 px-4 py-3 text-primary-content [text-shadow:0_1px_3px_var(--color-base-content)]" ty-text="image.description">
+              Légende ici
+          </figcaption>
+
+      </figure>
+
+  </div>
+</section>

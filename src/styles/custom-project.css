@@ -1,0 +1,42 @@
+/*
+ * Styles propres au projet.
+ * Utiliser exclusivement les tokens de couleur et les classes typographiques de Starter Zero.
+ */
+
+/* Tuile d'icône avec coque translucide et surface colorée. */
+.project-icon-tile {
+    --project-icon-tile-padding: 1.25rem;
+    --project-icon-tile-radius: 2.5rem;
+    --project-icon-tile-surface-size: 6rem;
+    --project-icon-tile-surface-radius: 1rem;
+
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    padding: var(--project-icon-tile-padding);
+    border-radius: var(--project-icon-tile-radius);
+    background-color: color-mix(in srgb, var(--color-level-1) 50%, transparent);
+    box-shadow: 0 0.625rem 2.5rem var(--color-dark);
+}
+
+.project-icon-tile__surface {
+    display: flex;
+    inline-size: var(--project-icon-tile-surface-size);
+    block-size: var(--project-icon-tile-surface-size);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--project-icon-tile-surface-radius);
+}
+
+.project-icon-tile__surface--primary {
+    color: var(--color-dark);
+    background-color: var(--color-primary-100);
+    box-shadow: 0 0.625rem 2.5rem var(--color-dark);
+}
+
+.project-icon-tile--headline {
+    --project-icon-tile-padding: clamp(0.625rem, 0.16em, 1.25rem);
+    --project-icon-tile-radius: clamp(1.25rem, 0.32em, 2.5rem);
+    --project-icon-tile-surface-size: clamp(3rem, 0.78em, 6rem);
+    --project-icon-tile-surface-radius: clamp(0.75rem, 0.13em, 1rem);
+}

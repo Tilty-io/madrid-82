@@ -1,0 +1,19 @@
+<!---
+  btns.html — Liste de boutons composée de l’atom btn
+  Usage : <include file="@mol/list/btns.html" />
+  Variables : buttons
+-->
+<ul class="flex gap-3 flex-wrap" ty-list="buttons" ty-wy-direction="x">
+    <li class="min-w-0" ty-list-item="neutral" ty-wy-ignore="children">
+        <include file="@at/button/btn.html" />
+    </li>
+    <li class="min-w-0" ty-list-item="primary" ty-wy-ignore="children">
+        <include file="@at/button/btn.html" class="btn-primary"/>
+    </li>
+    <li class="min-w-0" ty-list-item="outline" ty-wy-ignore="children">
+        <include file="@at/button/btn.html" class="btn-outline"/>
+    </li>
+    <li class="min-w-0" ty-list-item="ghost" ty-wy-ignore="children">
+        <include file="@at/button/btn.html" class="btn-ghost"/>
+    </li>
+</ul>

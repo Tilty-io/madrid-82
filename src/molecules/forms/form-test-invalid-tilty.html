@@ -1,0 +1,54 @@
+<!---
+  form-test-invalid-tilty.html — Formulaire minimal de test avec identifiant Tilty Forms invalide
+-->
+<section title="form-test-invalid-tilty" id="form-test-invalid-tilty" class="container-c py-16 md:py-24">
+    <form x-data="tiltyForms"
+          data-forms-provider="tilty"
+          data-forms-access-key="invalid-tilty-form-key"
+          class="mx-auto max-w-xl space-y-4 rounded-box border border-base-300 bg-base-100 p-6"
+          novalidate
+          action="https://services1.tilty.io/artigues/forms/submit"
+          x-bind:action="endpoint"
+          method="POST"
+          x-on:submit="handleSubmit">
+        <input type="hidden" name="access_key" x-bind:value="accessKey">
+        <input type="hidden" name="from_name" value="Starter Zero">
+        <input type="hidden" name="subject" value="Test identifiant Tilty Forms invalide">
+
+        <div role="alert" class="alert alert-success" x-show="success" x-cloak>
+            <include file="@comp/icon.html" $icon="lucide/circle-check-big.svg" $size="24" $color="currentColor" />
+            <span class="p-sm">Votre test a été accepté.</span>
+        </div>
+
+        <div role="alert" class="alert alert-error" x-show="submitError" x-cloak>
+            <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
+            <span class="p-sm">Votre test a été refusé par le service. <code x-text="submitError"></code></span>
+        </div>
+
+        <label class="form-control w-full">
+            <span class="label-text p-sm">E-mail *</span>
+            <input class="input input-bordered w-full validator"
+                   type="email"
+                   name="email"
+                   value="test@example.com"
+                   required>
+            <span class="validator-hint">Saisissez une adresse e-mail valide.</span>
+        </label>
+
+        <label class="form-control w-full">
+            <span class="label-text p-sm">Message *</span>
+            <textarea class="textarea textarea-bordered min-h-28 w-full validator"
+                      name="message"
+                      required>Test avec identifiant Tilty Forms invalide.</textarea>
+            <span class="validator-hint">Le message est obligatoire.</span>
+        </label>
+
+        <div class="flex justify-end">
+            <button class="btn btn-primary" type="submit" x-bind:disabled="loading">
+                <span class="loading loading-spinner loading-sm" x-show="loading" x-cloak></span>
+                <span x-show="!loading">Tester</span>
+                <span x-show="loading" x-cloak>Test en cours...</span>
+            </button>
+        </div>
+    </form>
+</section>

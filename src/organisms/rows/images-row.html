@@ -1,0 +1,44 @@
+<!---
+  images-row.html — Image sur une ligne avec légende
+  ─────────────────────────────────────────────────
+  Usage : une image large sur une seule ligne. Remplacer l’URL, l’alt et la légende.
+  Variables : image, alt, légende.
+-->
+<div title="images-row" class="w-full flex flex-col gap-6 md:gap-10 md:py-20 py-10 py-4" ty-list="images" ty-wy-ignore="self">
+    <figure class="flex w-full flex-col gap-3" data-reveal="zoomIn" ty-list-item="image"
+            ty-wy-ignore="children">
+        <a href="https://picsum.photos/id/500/2000/1200.webp" ty-href="this.resize(2000,1200)"
+           class="lightbox block w-full overflow-hidden rounded-2xl md:rounded-box bg-neutral" data-gallery="images-row">
+            <div class="relative overflow-hidden rounded-2xl md:rounded-box">
+                <img
+                    src="https://picsum.photos/id/500/1920/1080.webp"
+                    ty-src="this.resize(1920,1080)"
+                    alt="Paysage montagneux au crépuscule"
+                    ty-alt="this.description"
+                    class="w-full h-auto object-cover"
+                    loading="lazy"
+                    ty-cms:loading="eager"
+                    decoding="async"
+                />
+            </div>
+        </a>
+        <figcaption class="caption text-base-content/60" ty-text="this.description">Paysage montagneux au crépuscule — photographie — 2024
+        </figcaption>
+    </figure>
+    <figure class="flex w-full flex-col gap-3" data-reveal="zoomIn" ty-ignore>
+        <a href="https://picsum.photos/id/500/2000/1200.webp"
+           class="lightbox block w-full overflow-hidden rounded-2xl md:rounded-box bg-neutral" data-gallery="images-row">
+            <div class="relative overflow-hidden rounded-2xl md:rounded-box">
+                <img
+                    src="https://picsum.photos/id/500/1920/1080.webp"
+                    alt="Paysage montagneux au crépuscule"
+                    class="w-full h-auto object-cover"
+                    loading="lazy"
+                    decoding="async"
+                />
+            </div>
+        </a>
+        <figcaption class="caption text-base-content/60">Paysage montagneux au crépuscule — photographie — 2024
+        </figcaption>
+    </figure>
+</div>

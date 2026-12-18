@@ -1,0 +1,73 @@
+<!---
+  form-contact-centered.html — Formulaire de contact centré dans une carte
+-->
+<section title="form-contact-centered" id="form-contact-centered" class="container-c py-16 md:py-24">
+    <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+            <h2 class="h2 mb-4">Une question ?</h2>
+            <p class="lead max-w-xl mx-auto">Laissez-nous un message, notre équipe vous répondra très vite.</p>
+        </div>
+        <div class="bg-base-100 shadow-xl rounded-box p-6 md:p-8 lg:p-12 border border-base-200">
+            <form x-data="web3Forms" class="space-y-4" novalidate action="https://api.web3forms.com/submit" method="POST" x-on:submit="handleSubmit">
+                <input type="hidden" name="access_key" x-bind:value="accessKey">
+
+                <div role="alert" class="alert alert-error" x-show="keyMissing" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
+                    <span class="p-sm">Une erreur est survenue. <code x-text="keyErrorCode"></code></span>
+                </div>
+                <div role="alert" class="alert alert-success" x-show="success" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-check-big.svg" $size="24" $color="currentColor" />
+                    <span class="p-sm">C'est noté ! Nous revenons vers vous au plus vite.</span>
+                </div>
+                <div role="alert" class="alert alert-error" x-show="submitError" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
+                    <span class="p-sm">Erreur lors de l'envoi. <code x-text="submitError"></code></span>
+                </div>
+
+                <div x-show="!success">
+                    <div class="grid gap-4 md:grid-cols-2 mb-4">
+                        <div class="form-control w-full">
+                            <input class="input input-bordered rounded-full w-full validator" type="text" name="prenom" placeholder="Prénom *" required />
+                            <p class="validator-hint pl-4">Requis</p>
+                        </div>
+                        <div class="form-control w-full">
+                            <input class="input input-bordered rounded-full w-full validator" type="text" name="nom" placeholder="Nom *" required />
+                            <p class="validator-hint pl-4">Requis</p>
+                        </div>
+                    </div>
+
+                    <div class="form-control w-full mb-4">
+                        <input class="input input-bordered rounded-full w-full validator" type="email" name="email" placeholder="Adresse e-mail *" required />
+                        <p class="validator-hint pl-4">E-mail invalide</p>
+                    </div>
+
+                    <div class="form-control w-full mb-4">
+                        <select class="select select-bordered rounded-full w-full validator" name="sujet" required>
+                            <option value="" disabled selected>Comment pouvons-nous vous aider ? *</option>
+                            <option value="projet">Lancer un nouveau projet</option>
+                            <option value="support">Support client</option>
+                            <option value="presse">Presse et médias</option>
+                            <option value="autre">Autre chose</option>
+                        </select>
+                        <p class="validator-hint pl-4">Veuillez choisir un sujet.</p>
+                    </div>
+
+                    <div class="form-control w-full mb-6">
+                        <textarea class="textarea textarea-bordered rounded-3xl min-h-32 w-full validator px-6 pt-4" name="message" placeholder="Dites-nous tout..." required></textarea>
+                        <p class="validator-hint pl-4">Le message est obligatoire.</p>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button class="btn btn-primary btn-block rounded-full" type="submit" x-bind:disabled="loading">
+                            <span class="loading loading-spinner loading-sm" x-show="loading" x-cloak></span>
+                            <span x-show="!loading">Envoyer mon message</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+

@@ -1,0 +1,33 @@
+<!---
+  accordion-B.html — FAQ simple : liste de questions / réponses
+  ─────────────────────────────────────────────────────────────
+  Usage : section FAQ, aide en ligne.
+  Personnalisation : remplacer les textes des questions et réponses.
+-->
+<div title="accordion-b" class="space-y-2" x-data="accordionSingleToggle()" ty-list="accordion">
+
+    <div class="collapse collapse-arrow bg-base-300 p-2 sm:p-4 lg:p-10 rounded-none rounded-tr-[2rem] md:rounded-tr-[3rem] cursor-pointer" x-on:click="toggleFromClick($event, $el)" ty-list-item="item" ty-wy-ignore="children">
+        <input type="checkbox" x-bind:checked="isOpen($el)" x-on:change="toggle($el)" />
+        <div class="collapse-title h4 " ty-text="title">Lorem ipsum dolor sit amet ?</div>
+        <div class="collapse-content p-lg text-base-content/70 cursor-pointer" ty-html="text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+        </div>
+    </div>
+
+    <div class="collapse collapse-arrow bg-base-300 p-2 sm:p-4 lg:p-10 rounded-none rounded-tr-[2rem] md:rounded-tr-[3rem] cursor-pointer" x-on:click="toggleFromClick($event, $el)" ty-list-item="item" ty-ignore>
+        <input type="checkbox" x-bind:checked="isOpen($el)" x-on:change="toggle($el)" />
+        <div class="collapse-title h4 " ty-text="title">Consectetur adipiscing elit ?</div>
+        <div class="collapse-content p-lg text-base-content/70 cursor-pointer" ty-html="text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+        </div>
+    </div>
+
+    <div class="collapse collapse-arrow bg-base-300 p-2 sm:p-4 lg:p-10 rounded-none rounded-tr-[2rem] md:rounded-tr-[3rem] cursor-pointer" x-on:click="toggleFromClick($event, $el)" ty-list-item="item" ty-ignore>
+        <input type="checkbox" x-bind:checked="isOpen($el)" x-on:change="toggle($el)" />
+        <div class="collapse-title h4 " ty-text="title">Sed do eiusmod tempor ?</div>
+        <div class="collapse-content p-lg text-base-content/70 cursor-pointer" ty-html="text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,25 @@
+<!---
+  teams.html — Section de présentation des membres de l’équipe
+  Variables : titre, description, membres
+-->
+<section title="teams" class="bg-base-100 px-4 pt-10 md:pt-16 xl:pt-20">
+
+        <!--- Liste des membres, limitée à trois colonnes -->
+        <div
+                class="container-c mx-auto flex flex-wrap items-stretch justify-center gap-6 [&>*]:w-full md:[&>*]:max-w-[calc((100%_-_1.5rem)_/_2)] lg:[&>*]:max-w-[calc((100%_-_3rem)_/_3)] [&>*]:flex-1 [&>*:nth-child(odd)>article]:bg-base-300 [&>*:nth-child(even)>article]:bg-secondary"
+                ty-list="membres"
+        >
+            <div class="!flex !h-auto [&>article]:w-full [&>article]:flex-1" ty-list-item="membre">
+                <include file="@mol/card/team.html" />
+            </div>
+
+            <div class="!flex !h-auto [&>article]:w-full [&>article]:flex-1" ty-list-item="ignore">
+                <include file="@mol/card/team.html" />
+            </div>
+
+            <div class="!flex !h-auto [&>article]:w-full [&>article]:flex-1" ty-list-item="ignore">
+                <include file="@mol/card/team.html" />
+            </div>
+        </div>
+
+</section>

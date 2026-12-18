@@ -1,0 +1,21 @@
+/* ── Preset : push-n2s — glissement haut → bas ─────────────────────────────── */
+
+@keyframes vt-push-n2s-out {
+  to {
+    transform: translateY(25%);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-push-n2s-in {
+  from { transform: translateY(-100%); }
+}
+
+::view-transition-old(root) {
+  animation: vt-push-n2s-out var(--vt-duration) var(--vt-easing);
+}
+
+::view-transition-new(root) {
+  animation: vt-push-n2s-in var(--vt-duration) var(--vt-easing);
+}
+

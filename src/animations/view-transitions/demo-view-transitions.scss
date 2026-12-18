@@ -1,0 +1,199 @@
+/* ── CSS exclusif à demo-view-transitions.html ─────────────────────────────────
+ * Rangé dans src/animations/view-transitions/ avec tous les fichiers
+ * de cette démo au même endroit.
+ *
+ * Importé uniquement par la page de démo → aucun impact sur les autres pages.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+/* ── Keyframes des 6 presets ─────────────────────────────────────────────── */
+@use '../../styles/view-transition-presets/fade';
+@use '../../styles/view-transition-presets/blur';
+@use '../../styles/view-transition-presets/fade-brightness';
+@use '../../styles/view-transition-presets/fade-darken';
+@use '../../styles/view-transition-presets/push-w2e';
+@use '../../styles/view-transition-presets/push-e2w';
+@use '../../styles/view-transition-presets/push-n2s';
+@use '../../styles/view-transition-presets/push-s2n';
+@use '../../styles/view-transition-presets/star-wars-w2e';
+@use '../../styles/view-transition-presets/star-wars-e2w';
+@use '../../styles/view-transition-presets/star-wars-n2s';
+@use '../../styles/view-transition-presets/star-wars-s2n';
+@use '../../styles/view-transition-presets/star-wars-nw2se';
+@use '../../styles/view-transition-presets/star-wars-ne2sw';
+@use '../../styles/view-transition-presets/star-wars-sw2ne';
+@use '../../styles/view-transition-presets/star-wars-se2nw';
+@use '../../styles/view-transition-presets/over-layer-w2e';
+@use '../../styles/view-transition-presets/over-layer-e2w';
+@use '../../styles/view-transition-presets/over-layer-n2s';
+@use '../../styles/view-transition-presets/over-layer-s2n';
+@use '../../styles/view-transition-presets/over-layer-complex';
+
+/* ── Réinitialisation des variables globales (over-layer-complex les écrase) */
+:root {
+  --vt-duration:       0.4s;
+  --vt-pause-duration: 0.5s;
+}
+
+/* ══ Mise en scène ══════════════════════════════════════════════════════════ */
+
+.vt-stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-box);
+  display: block;
+}
+
+/* Fond coloré (équivalent de ::view-transition { background-color }) */
+.vt-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--color-primary);
+}
+
+.vt-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.vt-panel-old { z-index: 3; background-color: var(--color-base-100); }
+.vt-panel-new { z-index: 2; background-color: var(--color-base-200); }
+
+.vt-panel-header {
+  height: 30%;
+  display: flex;
+  align-items: center;
+  padding-inline: 1rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vt-panel-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem;
+}
+
+/* Désactive le shimmer des skeletons — on veut voir la transition, pas le reflet */
+.vt-panel .skeleton {
+  animation: none;
+}
+
+/* ══ Animations par preset ══════════════════════════════════════════════════ */
+/* Les durées sont explicites (pas de var()) pour contourner les !important   */
+/* posés par certains presets dans :root.                                     */
+
+/* ── fade ──────────────────────────────────────────────────────────────────── */
+.demo-preset-fade .vt-panel-old.playing {
+  animation: vt-fade-out 0.5s ease forwards;
+}
+.demo-preset-fade .vt-panel-new.playing {
+  animation: vt-fade-in 0.5s ease both;
+  animation-delay: 0.3s;
+}
+
+/* ── push ──────────────────────────────────────────────────────────────────── */
+
+.demo-preset-push-w2e .vt-panel-old.playing { animation: vt-push-w2e-out 0.4s ease-in-out forwards; }
+.demo-preset-push-w2e .vt-panel-new.playing { animation: vt-push-w2e-in  0.4s ease-in-out both; animation-delay: 0.2s; }
+
+.demo-preset-push-e2w .vt-panel-old.playing { animation: vt-push-e2w-out 0.4s ease-in-out forwards; }
+.demo-preset-push-e2w .vt-panel-new.playing { animation: vt-push-e2w-in  0.4s ease-in-out both; animation-delay: 0.2s; }
+
+.demo-preset-push-n2s .vt-panel-old.playing { animation: vt-push-n2s-out 0.4s ease-in-out forwards; }
+.demo-preset-push-n2s .vt-panel-new.playing { animation: vt-push-n2s-in  0.4s ease-in-out both; animation-delay: 0.2s; }
+
+.demo-preset-push-s2n .vt-panel-old.playing { animation: vt-push-s2n-out 0.4s ease-in-out forwards; }
+.demo-preset-push-s2n .vt-panel-new.playing { animation: vt-push-s2n-in  0.4s ease-in-out both; animation-delay: 0.2s; }
+
+/* ── star-wars — variantes directionnelles ─────────────────────────────────── */
+
+/* helpers : état caché au repos selon la direction */
+.demo-preset-star-wars-w2e  .vt-panel-new { z-index: 4; clip-path: inset(0 100% 0 0);   }
+.demo-preset-star-wars-e2w  .vt-panel-new { z-index: 4; clip-path: inset(0 0 0 100%);   }
+.demo-preset-star-wars-n2s  .vt-panel-new { z-index: 4; clip-path: inset(100% 0 0 0);   }
+.demo-preset-star-wars-s2n  .vt-panel-new { z-index: 4; clip-path: inset(0 0 100% 0);   }
+.demo-preset-star-wars-nw2se .vt-panel-new { z-index: 4; clip-path: polygon(-10% -10%, -10% -10%, -10% -10%, -10% -10%); }
+.demo-preset-star-wars-ne2sw .vt-panel-new { z-index: 4; clip-path: polygon(110% -10%, 110% -10%, 110% -10%, 110% -10%); }
+.demo-preset-star-wars-sw2ne .vt-panel-new { z-index: 4; clip-path: polygon(-10% 110%, -10% 110%, -10% 110%, -10% 110%); }
+.demo-preset-star-wars-se2nw .vt-panel-new { z-index: 4; clip-path: polygon(110% 110%, 110% 110%, 110% 110%, 110% 110%); }
+
+/* animations old (darken) + new (wipe) */
+.demo-preset-star-wars-w2e  .vt-panel-old.playing,
+.demo-preset-star-wars-e2w  .vt-panel-old.playing,
+.demo-preset-star-wars-n2s  .vt-panel-old.playing,
+.demo-preset-star-wars-s2n  .vt-panel-old.playing,
+.demo-preset-star-wars-nw2se .vt-panel-old.playing,
+.demo-preset-star-wars-ne2sw .vt-panel-old.playing,
+.demo-preset-star-wars-sw2ne .vt-panel-old.playing,
+.demo-preset-star-wars-se2nw .vt-panel-old.playing { animation: vt-darken 0.7s linear forwards; }
+
+.demo-preset-star-wars-w2e  .vt-panel-new.playing { animation: vt-sw-w2e-wipe  0.7s linear both; }
+.demo-preset-star-wars-e2w  .vt-panel-new.playing { animation: vt-sw-e2w-wipe  0.7s linear both; }
+.demo-preset-star-wars-n2s  .vt-panel-new.playing { animation: vt-sw-n2s-wipe  0.7s linear both; }
+.demo-preset-star-wars-s2n  .vt-panel-new.playing { animation: vt-sw-s2n-wipe  0.7s linear both; }
+.demo-preset-star-wars-nw2se .vt-panel-new.playing { animation: vt-sw-nw2se-wipe 0.7s linear both; }
+.demo-preset-star-wars-ne2sw .vt-panel-new.playing { animation: vt-sw-ne2sw-wipe 0.7s linear both; }
+.demo-preset-star-wars-sw2ne .vt-panel-new.playing { animation: vt-sw-sw2ne-wipe 0.7s linear both; }
+.demo-preset-star-wars-se2nw .vt-panel-new.playing { animation: vt-sw-se2nw-wipe 0.7s linear both; }
+
+/* ── over-layer ────────────────────────────────────────────────────────────── */
+.demo-preset-over-layer-w2e .vt-panel-old.playing { animation: vt-over-w2e-old 0.4s ease-in forwards, vt-darken 0.4s ease-in forwards; }
+.demo-preset-over-layer-w2e .vt-panel-new.playing { animation: vt-over-w2e-new 0.4s ease-out both; animation-delay: 0.7s; }
+
+.demo-preset-over-layer-e2w .vt-panel-old.playing { animation: vt-over-e2w-old 0.4s ease-in forwards, vt-darken 0.4s ease-in forwards; }
+.demo-preset-over-layer-e2w .vt-panel-new.playing { animation: vt-over-e2w-new 0.4s ease-out both; animation-delay: 0.7s; }
+
+.demo-preset-over-layer-n2s .vt-panel-old.playing { animation: vt-over-n2s-old 0.4s ease-in forwards, vt-darken 0.4s ease-in forwards; }
+.demo-preset-over-layer-n2s .vt-panel-new.playing { animation: vt-over-n2s-new 0.4s ease-out both; animation-delay: 0.7s; }
+
+.demo-preset-over-layer-s2n .vt-panel-old.playing { animation: vt-over-s2n-old 0.4s ease-in forwards, vt-darken 0.4s ease-in forwards; }
+.demo-preset-over-layer-s2n .vt-panel-new.playing { animation: vt-over-s2n-new 0.4s ease-out both; animation-delay: 0.7s; }
+
+/* ── over-layer-complex ────────────────────────────────────────────────────── */
+.demo-preset-over-layer-complex .vt-panel-old.playing {
+  animation: vt-complex-old-cover 0.7s ease-in-out forwards,
+             vt-darken            0.7s ease-in-out forwards;
+}
+.demo-preset-over-layer-complex .vt-panel-new.playing {
+  animation: vt-complex-new-reveal 0.7s ease-in-out both;
+  animation-delay: 0.9s; /* 0.7s + 0.2s pause */
+}
+
+
+/* ── blur ──────────────────────────────────────────────────────────────────── */
+.demo-preset-blur .vt-panel-old.playing {
+  animation: vt-blur-out 0.4s ease forwards;
+}
+.demo-preset-blur .vt-panel-new.playing {
+  animation: vt-blur-in 0.4s ease both;
+  animation-delay: 0.16s;
+}
+
+/* ── fade-brightness ───────────────────────────────────────────────────────── */
+.demo-preset-fade-brightness .vt-panel-old.playing {
+  animation: vt-fade-brightness-out 0.4s ease forwards;
+}
+.demo-preset-fade-brightness .vt-panel-new.playing {
+  animation: vt-fade-brightness-in 0.4s ease both;
+  animation-delay: 0.12s;
+}
+
+/* ── fade-darken ───────────────────────────────────────────────────────────── */
+.demo-preset-fade-darken .vt-panel-old.playing {
+  animation: vt-fade-darken-out 0.4s ease forwards,
+             vt-darken          0.4s ease forwards;
+}
+.demo-preset-fade-darken .vt-panel-new.playing {
+  animation: vt-fade-in 0.4s ease both;
+  animation-delay: 0.12s;
+}
+
+

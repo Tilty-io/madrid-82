@@ -1,0 +1,62 @@
+<!---
+  nav-dead-leaves.html — Navbar smart + rideau plein écran depuis le haut
+  ────────────────────────────────────────────────────────────────────────────────
+  Comportement : fixed, géré par NavScrolled (x-data="navScrolled") sur le wrapper.
+  Le menu s'ouvre en rideau depuis le haut, plein écran, scrollable.
+-->
+
+<div title="nav-dead-leaves" x-data="navScrolled" class="is-fixed-nav"
+     x-effect="document.body.classList.toggle('overflow-hidden', drawerOpen === true)">
+  <!-- Nav — z-50, toujours au-dessus du rideau -->
+  <header
+          x-bind:class="{
+              '-translate-y-full': isHidden,
+              'bg-base-100 text-base-content': scrolled || drawerOpen || !hasTopHero,
+              'bg-transparent text-neutral-content': !scrolled && !drawerOpen && hasTopHero
+          }"
+          class="fixed top-0 left-0 w-full z-[9999] transition-all duration-300 ease-in-out border-b border-accent-content/20">
+
+    <!-- Verre dépoli en dégradé — visible uniquement par-dessus le hero -->
+    <div class="absolute inset-x-0 top-0 h-[200%] pointer-events-none backdrop-blur-sm [mask-image:linear-gradient(to_bottom,var(--color-dark)_0%,var(--color-dark)_30%,transparent_70%)]"
+         x-show="hasTopHero && !scrolled && !drawerOpen" x-cloak></div>
+
+    <div class="navbar container-c transition-all duration-300 relative "
+         x-bind:class="scrolled ? 'py-2' : 'py-4'">
+      <!-- Logo -->
+      <div class="navbar-start" ty-scope="globals.nav.logo" ty-wy-ignore="children">
+        <a href="#" ty-href="link" class="flex items-center hover:opacity-80 transition-opacity">
+            <img src="https://media-gone-wild.tilty.io/logo"
+                 ty-src="image.resize(600,300)"
+                 alt="Dead Leaves" class="h-8 w-auto" />
+          </a>
+      </div>
+      <!-- Burger swing circle -->
+      <div class="navbar-end">
+        <include file="@at/snippet/burger-swing-circle.html"
+                 x-bind:class="{ 'is-opened': drawerOpen === true, 'is-closed': drawerOpen === false }"
+                 x-on:click="toggleDrawer()"/>
+      </div>
+    </div>
+  </header>
+  <!-- Rideau plein écran — glisse depuis le haut, z-40 (sous la nav z-50) -->
+  <div class="fixed inset-0 z-40 bg-base-100 text-base-content overflow-y-auto" data-lenis-prevent
+       x-show="drawerOpen === true"
+       x-effect="if (drawerOpen === false){$el.scrollTop = 0;}"
+       x-transition:enter="transition-[clip-path] duration-700 ease-in-out"
+       x-transition:enter-start="[clip-path:inset(0_0_100%_0)]"
+       x-transition:enter-end="[clip-path:inset(0_0_0%_0)]"
+       x-transition:leave="transition-[clip-path] duration-500 ease-in-out"
+       x-transition:leave-start="[clip-path:inset(0_0_0%_0)]"
+       x-transition:leave-end="[clip-path:inset(0_0_100%_0)]"
+       x-cloak>
+    <div class="container mx-auto px-6 pt-28 pb-16 min-h-full flex flex-col">
+      <!-- Navigation principale — grands liens -->
+      <nav class="flex-1">
+        <include file="@org/columns/old/let-it-be.html" />
+      </nav>
+      <!-- Pied du rideau -->
+      <include file="@org/columns/old/yellow-submarine.html" class="mt-12 "/>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,158 @@
+<!---
+  swiper-thumbnails.html — Visionneuse avec barre de miniatures synchronisée (Swiper)
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Chaque slide peut être une photo (<img>) ou une vidéo (<video>).
+  Les miniatures vidéo affichent une icône lecture en surimpression.
+  La bande de miniatures défile librement (freeMode) quand elles débordent.
+  Composant Alpine : swiperThumbnails(options?) — options transmises au Swiper principal.
+-->
+<div title="swiper-thumbnails"
+     x-cloak
+     x-data="swiperThumbnails()"
+     class="w-full">
+
+  <!-- ── Visionneuse principale ─────────────────────────────────── -->
+  <div class="swiper swiper-main aspect-square relative rounded-box overflow-hidden bg-base-300
+               [--swiper-navigation-color:var(--color-neutral-0)] [--swiper-navigation-size:20px]">
+    <div class="swiper-wrapper">
+
+      <div class="swiper-slide relative">
+        <img class="h-full w-full object-cover" src="https://picsum.photos/id/10/1000/1000.webp" alt="Forêt — lumière rasante" loading="lazy" decoding="async" />
+        <figcaption class="caption absolute bottom-4 left-0 right-0 px-6 text-neutral-0 drop-shadow">Forêt — lumière rasante</figcaption>
+      </div>
+
+      <div class="swiper-slide relative">
+        <video class="absolute inset-0 w-full h-full object-cover" playsinline muted preload="metadata" poster="https://picsum.photos/id/20/1000/1000.webp">
+          <source src="https://media-gone-wild.tilty.io/video?seed=thumb-v1" type="video/mp4" />
+        </video>
+        <figcaption class="caption absolute bottom-4 left-0 right-0 px-6 text-neutral-0 drop-shadow">Séquence extérieure</figcaption>
+      </div>
+
+      <div class="swiper-slide relative">
+        <img class="h-full w-full object-cover" src="https://picsum.photos/id/30/1000/1000.webp" alt="Panorama montagneux" loading="lazy" decoding="async" />
+        <figcaption class="caption absolute bottom-4 left-0 right-0 px-6 text-neutral-0 drop-shadow">Panorama montagneux</figcaption>
+      </div>
+
+      <div class="swiper-slide relative">
+        <video class="absolute inset-0 w-full h-full object-cover" playsinline muted preload="metadata" poster="https://picsum.photos/id/40/1000/1000.webp">
+          <source src="https://media-gone-wild.tilty.io/video?seed=thumb-v2" type="video/mp4" />
+        </video>
+        <figcaption class="caption absolute bottom-4 left-0 right-0 px-6 text-neutral-0 drop-shadow">Plan urbain — ambiance nuit</figcaption>
+      </div>
+
+      <div class="swiper-slide relative">
+        <img class="h-full w-full object-cover" src="https://picsum.photos/id/50/1000/1000.webp" alt="Portrait en studio" loading="lazy" decoding="async" />
+        <figcaption class="caption absolute bottom-4 left-0 right-0 px-6 text-neutral-0 drop-shadow">Portrait en studio</figcaption>
+      </div>
+
+      <div class="swiper-slide relative">
+        <img class="h-full w-full object-cover" src="https://picsum.photos/id/60/1000/1000.webp" alt="Architecture brutaliste" loading="lazy" decoding="async" />
+        <figcaption class="caption absolute bottom-4 left-0 right-0 px-6 text-neutral-0 drop-shadow">Architecture brutaliste</figcaption>
+      </div>
+
+      <div class="swiper-slide relative">
+        <video class="absolute inset-0 w-full h-full object-cover" playsinline muted preload="metadata" poster="https://picsum.photos/id/70/1000/1000.webp">
+          <source src="https://media-gone-wild.tilty.io/video?seed=thumb-v3" type="video/mp4" />
+        </video>
+        <figcaption class="caption absolute bottom-4 left-0 right-0 px-6 text-neutral-0 drop-shadow">Rivière en mouvement</figcaption>
+      </div>
+
+      <div class="swiper-slide relative">
+        <img class="h-full w-full object-cover" src="https://picsum.photos/id/80/1000/1000.webp" alt="Détail textile" loading="lazy" decoding="async" />
+        <figcaption class="caption absolute bottom-4 left-0 right-0 px-6 text-neutral-0 drop-shadow">Détail textile</figcaption>
+      </div>
+
+      <div class="swiper-slide relative">
+        <img class="h-full w-full object-cover" src="https://picsum.photos/id/90/1000/1000.webp" alt="Coucher de soleil" loading="lazy" decoding="async" />
+        <figcaption class="caption absolute bottom-4 left-0 right-0 px-6 text-neutral-0 drop-shadow">Coucher de soleil</figcaption>
+      </div>
+
+      <div class="swiper-slide relative">
+        <img class="h-full w-full object-cover" src="https://picsum.photos/id/100/1000/1000.webp" alt="Botanique — feuillage" loading="lazy" decoding="async" />
+        <figcaption class="caption absolute bottom-4 left-0 right-0 px-6 text-neutral-0 drop-shadow">Botanique — feuillage</figcaption>
+      </div>
+
+    </div>
+
+    <div class="swiper-button-prev">
+      <include file="@comp/icon.html" $icon="lucide/chevron-left.svg" class="icon--thin" />
+    </div>
+    <div class="swiper-button-next">
+      <include file="@comp/icon.html" $icon="lucide/chevron-right.svg" class="icon--thin" />
+    </div>
+  </div>
+
+  <!-- ── Barre de miniatures (défile librement) ─────────────────── -->
+  <div class="swiper swiper-thumbs mt-2 overflow-hidden">
+    <div class="swiper-wrapper">
+
+      <!-- photo -->
+      <div class="swiper-slide !w-20 md:!w-24 cursor-pointer rounded overflow-hidden opacity-50 transition duration-200 [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:ring-2 [&.swiper-slide-thumb-active]:ring-primary [&.swiper-slide-thumb-active]:ring-offset-1">
+        <div class="aspect-square"><img class="h-full w-full object-cover" src="https://picsum.photos/id/10/200/200.webp" alt="" aria-hidden="true" /></div>
+      </div>
+
+      <!-- vidéo -->
+      <div class="swiper-slide !w-20 md:!w-24 cursor-pointer rounded overflow-hidden opacity-50 transition duration-200 [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:ring-2 [&.swiper-slide-thumb-active]:ring-primary [&.swiper-slide-thumb-active]:ring-offset-1">
+        <div class="relative aspect-square">
+          <img class="h-full w-full object-cover" src="https://picsum.photos/id/20/200/200.webp" alt="" aria-hidden="true" />
+          <div class="absolute inset-0 flex items-center justify-center bg-dark/40 text-neutral-0">
+            <include file="@comp/icon.html" $icon="lucide/play.svg" $size="16" $color="currentColor" />
+          </div>
+        </div>
+      </div>
+
+      <!-- photo -->
+      <div class="swiper-slide !w-20 md:!w-24 cursor-pointer rounded overflow-hidden opacity-50 transition duration-200 [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:ring-2 [&.swiper-slide-thumb-active]:ring-primary [&.swiper-slide-thumb-active]:ring-offset-1">
+        <div class="aspect-square"><img class="h-full w-full object-cover" src="https://picsum.photos/id/30/200/200.webp" alt="" aria-hidden="true" /></div>
+      </div>
+
+      <!-- vidéo -->
+      <div class="swiper-slide !w-20 md:!w-24 cursor-pointer rounded overflow-hidden opacity-50 transition duration-200 [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:ring-2 [&.swiper-slide-thumb-active]:ring-primary [&.swiper-slide-thumb-active]:ring-offset-1">
+        <div class="relative aspect-square">
+          <img class="h-full w-full object-cover" src="https://picsum.photos/id/40/200/200.webp" alt="" aria-hidden="true" />
+          <div class="absolute inset-0 flex items-center justify-center bg-dark/40 text-neutral-0">
+            <include file="@comp/icon.html" $icon="lucide/play.svg" $size="16" $color="currentColor" />
+          </div>
+        </div>
+      </div>
+
+      <!-- photo -->
+      <div class="swiper-slide !w-20 md:!w-24 cursor-pointer rounded overflow-hidden opacity-50 transition duration-200 [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:ring-2 [&.swiper-slide-thumb-active]:ring-primary [&.swiper-slide-thumb-active]:ring-offset-1">
+        <div class="aspect-square"><img class="h-full w-full object-cover" src="https://picsum.photos/id/50/200/200.webp" alt="" aria-hidden="true" /></div>
+      </div>
+
+      <!-- photo -->
+      <div class="swiper-slide !w-20 md:!w-24 cursor-pointer rounded overflow-hidden opacity-50 transition duration-200 [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:ring-2 [&.swiper-slide-thumb-active]:ring-primary [&.swiper-slide-thumb-active]:ring-offset-1">
+        <div class="aspect-square"><img class="h-full w-full object-cover" src="https://picsum.photos/id/60/200/200.webp" alt="" aria-hidden="true" /></div>
+      </div>
+
+      <!-- vidéo -->
+      <div class="swiper-slide !w-20 md:!w-24 cursor-pointer rounded overflow-hidden opacity-50 transition duration-200 [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:ring-2 [&.swiper-slide-thumb-active]:ring-primary [&.swiper-slide-thumb-active]:ring-offset-1">
+        <div class="relative aspect-square">
+          <img class="h-full w-full object-cover" src="https://picsum.photos/id/70/200/200.webp" alt="" aria-hidden="true" />
+          <div class="absolute inset-0 flex items-center justify-center bg-dark/40 text-neutral-0">
+            <include file="@comp/icon.html" $icon="lucide/play.svg" $size="16" $color="currentColor" />
+          </div>
+        </div>
+      </div>
+
+      <!-- photo -->
+      <div class="swiper-slide !w-20 md:!w-24 cursor-pointer rounded overflow-hidden opacity-50 transition duration-200 [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:ring-2 [&.swiper-slide-thumb-active]:ring-primary [&.swiper-slide-thumb-active]:ring-offset-1">
+        <div class="aspect-square"><img class="h-full w-full object-cover" src="https://picsum.photos/id/80/200/200.webp" alt="" aria-hidden="true" /></div>
+      </div>
+
+      <!-- photo -->
+      <div class="swiper-slide !w-20 md:!w-24 cursor-pointer rounded overflow-hidden opacity-50 transition duration-200 [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:ring-2 [&.swiper-slide-thumb-active]:ring-primary [&.swiper-slide-thumb-active]:ring-offset-1">
+        <div class="aspect-square"><img class="h-full w-full object-cover" src="https://picsum.photos/id/90/200/200.webp" alt="" aria-hidden="true" /></div>
+      </div>
+
+      <!-- photo -->
+      <div class="swiper-slide !w-20 md:!w-24 cursor-pointer rounded overflow-hidden opacity-50 transition duration-200 [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:ring-2 [&.swiper-slide-thumb-active]:ring-primary [&.swiper-slide-thumb-active]:ring-offset-1">
+        <div class="aspect-square"><img class="h-full w-full object-cover" src="https://picsum.photos/id/100/200/200.webp" alt="" aria-hidden="true" /></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+

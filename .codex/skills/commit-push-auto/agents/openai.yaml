@@ -1,0 +1,3 @@
+interface:
+  display_name: "Commit push auto"
+  short_description: "Commits par sujet, push après stabilisation et suivi"

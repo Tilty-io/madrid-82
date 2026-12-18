@@ -1,0 +1,75 @@
+<!-- Navigation desktop : même source mainNav, avec dropdown au survol/focus/clic. -->
+<nav class="navbar-center hidden xl:flex" aria-label="Navigation principale">
+    <ul class="menu menu-horizontal gap-1 border-0 px-0" ty-list="mainNav" ty-wy-direction="x" ty-wy-align="bottom center" ty-wy-offset="0 20">
+        <li class="relative"
+            ty-list-item="dropdown"
+            x-id="['mega-menu-dropdown']">
+            <button type="button"
+                    class="btn btn-ghost btn-lg"
+                    x-on:mouseenter="window.clearTimeout(_closeTimeout); activeDesktopMenu = $id('mega-menu-dropdown')"
+                    x-on:focus="window.clearTimeout(_closeTimeout); activeDesktopMenu = $id('mega-menu-dropdown')"
+                    x-on:click="if (clickedDesktopMenu === $id('mega-menu-dropdown')) { activeDesktopMenu = null; clickedDesktopMenu = null } else { activeDesktopMenu = $id('mega-menu-dropdown'); clickedDesktopMenu = $id('mega-menu-dropdown') }"
+                    x-on:mouseleave="if (!$event.relatedTarget || !document.getElementById($id('mega-menu-dropdown'))?.contains($event.relatedTarget)) { window.clearTimeout(_closeTimeout); _closeTimeout = window.setTimeout(() => { activeDesktopMenu = null; clickedDesktopMenu = null; _closeTimeout = null }, 140) }"
+                    x-bind:aria-expanded="activeDesktopMenu === $id('mega-menu-dropdown')"
+                    x-bind:aria-controls="$id('mega-menu-dropdown')">
+                <span ty-text="label">Services</span>
+                <span class="transition-transform duration-200" x-bind:class="{ 'rotate-180': activeDesktopMenu === $id('mega-menu-dropdown') }">
+                    <include file="@comp/icon.html" $icon="lucide/chevron-down.svg" $size="16" $color="currentColor" />
+                </span>
+            </button>
+            <div x-bind:id="$id('mega-menu-dropdown')"
+                 class="absolute left-1/2 top-full mt-6 max-h-[calc(100vh-6rem)] w-fit max-w-[calc(100vw-2rem)] -translate-x-1/2 overflow-auto rounded-2xl bg-base-100 p-8 text-base-content shadow-xl"
+                 data-lenis-prevent
+                 x-show="activeDesktopMenu === $id('mega-menu-dropdown')"
+                 x-on:mouseenter="window.clearTimeout(_closeTimeout); activeDesktopMenu = $id('mega-menu-dropdown')"
+                 x-on:mouseleave="if (!$event.relatedTarget || !document.querySelector('[aria-controls=' + $id('mega-menu-dropdown') + ']')?.contains($event.relatedTarget)) { window.clearTimeout(_closeTimeout); _closeTimeout = window.setTimeout(() => { activeDesktopMenu = null; clickedDesktopMenu = null; _closeTimeout = null }, 140) }"
+                 x-transition:enter="transition duration-150 ease-out"
+                 x-transition:enter-start="translate-y-2 opacity-0"
+                 x-transition:enter-end="translate-y-0 opacity-100"
+                 x-transition:leave="transition duration-100 ease-in"
+                 x-transition:leave-start="translate-y-0 opacity-100"
+                 x-transition:leave-end="translate-y-2 opacity-0"
+                 x-cloak>
+                <!-- Contenu du dropdown desktop : colonnes horizontales issues de columns/items. -->
+                <div class="flex max-w-full flex-nowrap items-start justify-start gap-6" ty-list="columns">
+                    <div class="flex w-[min(18.75rem,calc(100vw-6rem))] max-w-[18.75rem] flex-none flex-col gap-6" ty-list-item="column">
+                        <div class="flex flex-col gap-3 border-0 px-0" ty-list="items">
+                            <div ty-list-item="title">
+                                <p ty-text="title" class="p-sm caption">L'écosystème</p>
+                            </div>
+                            <div ty-list-item="simple" ty-wy-ignore="children">
+                                <a href="#" ty-href="link" ty-text="title" class="block p-sm text-base-content transition-colors hover:text-primary">Site N2000</a>
+                            </div>
+                            <div ty-list-item="icon">
+                                <a href="#" ty-href="link" class="flex items-center gap-3 p-sm text-base-content transition-colors hover:text-primary">
+                                    <include file="@at/image/icon-xs.html" />
+                                    <span ty-text="title" class="truncate">Commune, climat, géologie ...</span>
+                                </a>
+                            </div>
+                            <div ty-list-item="big">
+                                <a href="#" ty-href="link" class="group flex items-center gap-4 transition-colors hover:bg-base-300 p-[4px] rounded-[16px]  ">
+                                    <include file="@at/image/icon-sm.html" />
+                                    <span class="min-w-0 flex-1">
+                                        <span class="flex items-center gap-2">
+                                            <span ty-text="title" class="p font-bold text-base-content leading-none">L'environnement</span>
+                                            <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="20" $color="currentColor" />
+                                        </span>
+                                        <span ty-text="text" class="p-xs  text-base-content/60">L'eau, le climat, la géologie ..</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        <li ty-list-item="link" ty-wy-ignore="children">
+            <a href="#"
+               ty-href="link"
+               ty-text="label"
+               class="btn btn-ghost btn-lg">Réalisations</a>
+        </li>
+
+    </ul>
+</nav>

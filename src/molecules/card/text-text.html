@@ -1,0 +1,30 @@
+<!---
+  text-text.html — Carte éditoriale bicolonne avec contenu et liste de caractéristiques
+  Variables : titleH3, textLg, button, features
+  Usage : <include file="@mol/card/text-text.html" />
+-->
+<article class="relative mb-8 overflow-hidden rounded-2xl bg-level-1 text-level-9 shadow-2xl transition-colors duration-500 [&:has(>a):hover]:bg-level-2">
+    <div class="pointer-events-none relative z-20 flex flex-wrap items-center justify-center [&>*]:w-full md:[&>*]:w-1/2">
+        <div class="space-y-text space-padding-c max-md:pb-0"
+             data-reveal="stagger"
+             data-reveal-preset="fadeRight"
+             data-reveal-stagger="0.2"
+             data-reveal-delay="0.55">
+            <include file="@at/text/h3.html" />
+            <div class="h-px w-full bg-level-3" aria-hidden="true"></div>
+            <include file="@at/text/p-lg.html" />
+            <include file="@at/button/btn.html" />
+        </div>
+
+        <div class="space-y-text space-padding-c" data-reveal="stagger"
+             data-reveal-preset="fadeLeft"
+             data-reveal-stagger="0.15"
+             data-reveal-delay="0.55">
+            <include file="@mol/list/features.html" $color="currentColor" />
+        </div>
+    </div>
+
+    <!--- Lien global conditionnel : si le CTA est renseigné, toute la carte devient cliquable. -->
+    <a href="#" ty-if="button.url" ty-href="button.url" ty-bind:aria-label="button.label"
+       class="absolute inset-0 z-10" aria-label="En savoir plus"></a>
+</article>

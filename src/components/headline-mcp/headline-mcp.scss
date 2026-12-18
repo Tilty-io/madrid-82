@@ -1,0 +1,117 @@
+.headline-mcp {
+  --headline-mcp-transition-duration: 800ms;
+  --headline-mcp-easing: cubic-bezier(.73, -0.31, .13, 1.1);
+}
+
+.headline-mcp__words {
+  position: relative;
+  display: grid;
+  min-width: 8.5ch;
+  min-height: 1.1em;
+  overflow: hidden;
+}
+
+.headline-mcp__word {
+  grid-area: 1 / 1;
+  will-change: transform;
+}
+
+.headline-mcp__word--incoming {
+  transform: translateY(0);
+}
+
+.headline-mcp__word--outgoing {
+  transform: translateY(calc(-100% - 0.25em));
+}
+
+.headline-mcp__words--resetting {
+  .headline-mcp__word--outgoing {
+    transform: translateY(0);
+  }
+
+  .headline-mcp__word--incoming {
+    transform: translateY(calc(100% + 0.25em));
+  }
+}
+
+.headline-mcp__words--animating {
+  .headline-mcp__word--outgoing {
+    animation: headline-mcp-word-out var(--headline-mcp-transition-duration) var(--headline-mcp-easing) both;
+  }
+
+  .headline-mcp__word--incoming {
+    animation: headline-mcp-word-in var(--headline-mcp-transition-duration) var(--headline-mcp-easing) both;
+  }
+}
+
+.headline-mcp__prompt {
+  box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--color-neutral-900) 18%, transparent);
+}
+
+.headline-mcp__prompt-viewport {
+  min-height: 1.5em;
+  overflow: hidden;
+}
+
+.headline-mcp__prompt-copy--exiting {
+  animation: headline-mcp-word-out var(--headline-mcp-transition-duration) var(--headline-mcp-easing) both;
+}
+
+.headline-mcp__cursor {
+  display: inline-block;
+  width: .1em;
+  height: 1.1em;
+  margin-left: .08em;
+  vertical-align: -.12em;
+  animation: headline-mcp-cursor 1s step-end infinite;
+}
+
+@keyframes headline-mcp-word-out {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(-100% - 0.25em));
+  }
+}
+
+@keyframes headline-mcp-word-in {
+  from {
+    transform: translateY(calc(100% + 0.25em));
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes headline-mcp-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .headline-mcp__words {
+    min-width: 100%;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline-mcp__prompt-copy--exiting {
+    animation-duration: 1ms;
+  }
+
+  .headline-mcp__words--animating {
+    .headline-mcp__word--outgoing,
+    .headline-mcp__word--incoming {
+      animation-duration: 1ms;
+    }
+  }
+
+  .headline-mcp__cursor {
+    animation: none;
+  }
+}

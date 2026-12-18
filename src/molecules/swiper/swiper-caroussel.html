@@ -1,0 +1,83 @@
+<!---
+  swiper-caroussel.html — Carrousel de médias pour les colonnes droites de section.
+  Variables : images ou vidéos, description de chaque image (texte alternatif et légende)
+  Les vidéos passent automatiquement à la slide suivante à la fin de leur lecture.
+-->
+<div
+    title="swiper-caroussel"
+    class="swiper-caroussel pointer-events-auto relative isolate z-30 w-full
+           [--swiper-navigation-color:var(--color-base-content)]
+           [--swiper-pagination-bullet-horizontal-gap:6px]
+           [--swiper-pagination-bullet-inactive-color:var(--color-base-content)]
+           [--swiper-pagination-bullet-inactive-opacity:0.35]
+           [--swiper-pagination-color:var(--color-primary)]">
+
+    <div
+        x-data="swiperVideo({ loop: true, slidesPerView: 1, spaceBetween: 0, speed: 700, watchOverflow: true, autoplay: { delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true },
+            pagination: { el: '.swiper-caroussel-pagination', type: 'bullets', clickable: true },
+            navigation: { nextEl: '.swiper-caroussel-button-next', addIcons: false }
+        })"
+        x-on:focusin="swiper?.autoplay?.stop()"
+        x-on:focusout="if (!$el.contains($event.relatedTarget)) swiper?.autoplay?.start()"
+        class="swiper relative aspect-[720/640] w-full overflow-hidden">
+
+        <div class="swiper-wrapper" ty-list="images" ty-wy-ignore="children">
+            <figure class="swiper-slide relative" ty-list-item="image">
+                <img
+                    src="https://picsum.photos/id/167/720/640.webp"
+                    ty-src="this.resize(1440,1280)"
+                    ty-alt="this.description"
+                    alt="Scene de concert en plein air"
+                    class="h-full w-full object-cover transition duration-500 [.section-text-image:has(>a):hover_&]:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                />
+                <figcaption ty-if="this.description" class="absolute inset-x-0 bottom-0 z-10 px-4 py-3 text-white [text-shadow:0_1px_3px_var(--color-neutral-900)]" ty-text="this.description">
+                    Scène de concert en plein air
+                </figcaption>
+            </figure>
+            <figure class="swiper-slide relative" ty-list-item="video">
+                <video
+                    src="https://media-gone-wild.tilty.io/video?seed=swiper-caroussel"
+                    ty-src="this"
+                    class="h-full w-full object-cover"
+                    muted
+                    playsinline
+                    preload="metadata"
+                    x-on:ended="swiper?.slideNext()"
+                ></video>
+            </figure>
+            <figure class="swiper-slide relative" ty-list-item="ignore">
+                <img
+                    src="https://picsum.photos/id/177/720/640.webp"
+                    alt="Public rassemble devant une scene"
+                    class="h-full w-full object-cover transition duration-500 [.section-text-image:has(>a):hover_&]:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                />
+                <figcaption class=" absolute inset-x-0 bottom-0 z-10 px-4 py-3 text-white [text-shadow:0_1px_3px_var(--color-neutral-900)]">
+                    Public rassemblé devant une scène
+                </figcaption>
+            </figure>
+            <figure class="swiper-slide relative" ty-list-item="ignore">
+                <img
+                    src="https://picsum.photos/id/188/720/640.webp"
+                    alt="Lumieres de spectacle en interieur"
+                    class="h-full w-full object-cover transition duration-500 [.section-text-image:has(>a):hover_&]:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                />
+                <figcaption class=" absolute inset-x-0 bottom-0 z-10 px-4 py-3 text-white [text-shadow:0_1px_3px_var(--color-neutral-900)]">
+                    Lumières de spectacle en intérieur
+                </figcaption>
+            </figure>
+        </div>
+
+        <button type="button" class="swiper-caroussel-button-next swiper-button-next pointer-events-auto !right-4 !left-auto !z-40 !flex !h-8 !w-8 items-center justify-center text-neutral transition hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral focus-visible:ring-offset-2 focus-visible:ring-offset-base-100 [&.swiper-button-lock]:!hidden [&_svg]:!stroke-2" aria-label="Média suivant">
+            <include file="@comp/icon.html" $icon="lucide/chevron-right.svg" $size="16" />
+        </button>
+    </div>
+
+    <div class="swiper-caroussel-pagination swiper-pagination !hidden"></div>
+
+</div>

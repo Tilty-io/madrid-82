@@ -1,0 +1,65 @@
+<!---
+  features.html — Cartes de fonctionnalités extensibles jusqu'à quatre items, puis carrousel
+  Usage : <include file="@org/features/features.html" />
+-->
+
+<section title="features">
+    <div class="container-c pt-6">
+        <div
+            x-cloak
+            x-data="conditionalSwiper({
+                loop: false,
+                rewind: true,
+                slidesPerView: 1,
+                spaceBetween: 24,
+                watchOverflow: true,
+                navigation: true,
+                pagination: { el: '.swiper-pagination', clickable: true },
+                breakpoints: {
+                    768: { slidesPerView: 2 },
+                    1024: { slidesPerView: 3 },
+                    1280: { slidesPerView: 4 }
+                }
+            }, 5)"
+            x-bind:class="{ 'swiper': isCarousel }"
+        >
+            <div
+                x-bind:class="isCarousel
+                    ? 'swiper-wrapper items-stretch'
+                    : 'flex flex-wrap items-stretch justify-center gap-6 [&>*]:flex-1'"
+                ty-list="items"
+                ty-wy-direction="x"
+                ty-wy-align="top center"
+            >
+                <div
+                    class="!flex !h-auto [&>article]:w-full [&>article]:flex-1"
+                    x-bind:class="{ 'swiper-slide': isCarousel }"
+                    data-conditional-swiper-item
+                    ty-list-item="item"
+                >
+                    <include file="@mol/card/card-feature.html" />
+                </div>
+
+                <div class="!flex !h-auto [&>article]:w-full [&>article]:flex-1" x-bind:class="{ 'swiper-slide': isCarousel }" data-conditional-swiper-item ty-list-item="ignore">
+                    <include file="@mol/card/card-feature.html" />
+                </div>
+
+                <div class="!flex !h-auto [&>article]:w-full [&>article]:flex-1" x-bind:class="{ 'swiper-slide': isCarousel }" data-conditional-swiper-item ty-list-item="ignore">
+                    <include file="@mol/card/card-feature.html" />
+                </div>
+
+                <div class="!flex !h-auto [&>article]:w-full [&>article]:flex-1" x-bind:class="{ 'swiper-slide': isCarousel }" data-conditional-swiper-item ty-list-item="ignore">
+                    <include file="@mol/card/card-feature.html" />
+                </div>
+
+                <div class="!flex !h-auto [&>article]:w-full [&>article]:flex-1" x-bind:class="{ 'swiper-slide': isCarousel }" data-conditional-swiper-item ty-list-item="ignore">
+                    <include file="@mol/card/card-feature.html" />
+                </div>
+            </div>
+
+            <div class="swiper-button-prev" x-show="isCarousel"></div>
+            <div class="swiper-button-next" x-show="isCarousel"></div>
+            <div class="swiper-pagination !static mt-8" x-show="isCarousel"></div>
+        </div>
+    </div>
+</section>

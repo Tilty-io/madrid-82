@@ -1,0 +1,86 @@
+/* ── Pré-transition partagée par les presets star-wars ───────────────────────
+ * Ce rideau donne un feedback visuel dès le clic, pendant que le navigateur
+ * charge la page suivante et avant que la View Transition MPA native commence.
+ */
+
+@keyframes vt-pre-sw-w2e {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes vt-pre-sw-e2w {
+  from { clip-path: inset(0 0 0 100%); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes vt-pre-sw-n2s {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes vt-pre-sw-s2n {
+  from { clip-path: inset(100% 0 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes vt-pre-sw-nw2se {
+  from { clip-path: polygon(-10% -10%, -10% -10%, -10% -10%, -10% -10%); }
+  50%  { clip-path: polygon(-10% -10%, 110% -10%, 110% -10%, -10% 110%); }
+  to   { clip-path: polygon(-10% -10%, 110% -10%, 110% 110%, -10% 110%); }
+}
+
+@keyframes vt-pre-sw-ne2sw {
+  from { clip-path: polygon(110% -10%, 110% -10%, 110% -10%, 110% -10%); }
+  50%  { clip-path: polygon(110% -10%, -10% -10%, -10% -10%, 110% 110%); }
+  to   { clip-path: polygon(110% -10%, -10% -10%, -10% 110%, 110% 110%); }
+}
+
+@keyframes vt-pre-sw-sw2ne {
+  from { clip-path: polygon(-10% 110%, -10% 110%, -10% 110%, -10% 110%); }
+  50%  { clip-path: polygon(-10% 110%, 110% 110%, 110% 110%, -10% -10%); }
+  to   { clip-path: polygon(-10% 110%, 110% 110%, 110% -10%, -10% -10%); }
+}
+
+@keyframes vt-pre-sw-se2nw {
+  from { clip-path: polygon(110% 110%, 110% 110%, 110% 110%, 110% 110%); }
+  50%  { clip-path: polygon(110% 110%, -10% 110%, -10% 110%, 110% -10%); }
+  to   { clip-path: polygon(110% 110%, -10% 110%, -10% -10%, 110% -10%); }
+}
+
+/* Base invisible, toujours prête avant le clic.
+ * Le voile occupe le viewport complet ; seul son clip-path est animé pour
+ * reproduire le mouvement du preset star-wars actif. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: var(--color-base-100);
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+
+/* Associe un preset star-wars au keyframe de voile qui reproduit son mouvement. */
+@mixin curtain($transition-name, $keyframe-name) {
+  html[data-transition='#{$transition-name}'][data-page-transition-pending] body::before {
+    opacity: 0.3;
+    animation: #{$keyframe-name} 1200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transition: opacity 700ms ease;
+  }
+}
+
+/* Alias lisible pour les presets diagonaux : même mécanique, keyframes polygonaux. */
+@mixin diagonal-curtain($transition-name, $keyframe-name) {
+  @include curtain($transition-name, $keyframe-name);
+}
+
+/* La réduction de mouvement garde le feedback instantané, sans animation longue.
+ * Les durées des snapshots View Transition sont réduites dans view-transitions.scss. */
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

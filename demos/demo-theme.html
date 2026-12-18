@@ -1,0 +1,308 @@
+<!---
+  demo-theme.html — Aperçu des variables de forme, de dimension et d'effet DaisyUI.
+  Les réglages sont temporaires et limités au panneau d'aperçu.
+  Usage et maintenance pour les agents : _docs/theme-daisyui.md.
+-->
+<include file="@layout/raw-layout.html" $title="Démo — Thème DaisyUI">
+    <main x-data="themePreview" class="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:px-16">
+        <header class="mb-12 flex flex-col gap-6 border-b border-level-3 pb-10 lg:flex-row lg:items-end lg:justify-between">
+            <div class="max-w-3xl">
+                <p class="label mb-4 text-primary-700 dark:text-primary-300">Style guide · DaisyUI</p>
+                <h1 class="h3 mb-5">Le caractère du thème.</h1>
+                <p class="p-lg text-level-7">Arrondis, dimensions, relief et texture : observez les variables du thème sur des éléments simples, puis ajustez-les en direct.</p>
+            </div>
+            <div class="flex shrink-0 flex-wrap gap-2">
+                <button
+                    x-data="colorTheme" type="button" class="btn btn-sm btn-outline"
+                    x-on:click="toggle()" x-bind:aria-pressed="isDark"
+                    aria-label="Basculer le thème clair ou sombre"
+                >
+                    <include file="@comp/icon.html" $icon="lucide/sun-moon.svg" $size="16" />
+                    Clair / sombre
+                </button>
+                <a href="/demo-colors.html" class="btn btn-sm btn-ghost">Palette de couleurs</a>
+            </div>
+        </header>
+
+        <div class="grid items-start gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
+            <aside class="card bg-level-1 text-level-9 lg:sticky lg:top-6" aria-labelledby="theme-settings-heading">
+                <div class="card-body gap-6">
+                    <div>
+                        <h2 id="theme-settings-heading" class="h6 mb-3">Réglages du thème</h2>
+                        <p class="p-sm text-level-7">Les valeurs chargées viennent du thème actif. Vos essais s'appliquent à l'aperçu.</p>
+                    </div>
+
+                    <fieldset class="space-y-3">
+                        <legend class="label mb-3">Arrondis</legend>
+                        <label class="flex items-center justify-between gap-3" for="theme-radius-box">
+                            <span class="p-sm">
+                                Boîtes <code class="caption block font-mono text-level-7">--radius-box</code>
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <input
+                                    id="theme-radius-box" type="number" min="0" max="9999" step="any"
+                                    class="input input-sm w-20" x-bind:value="pixels('--radius-box')"
+                                    x-on:input="setLength('--radius-box', $event)"
+                                />
+                                <span class="caption">px</span>
+                            </span>
+                        </label>
+                        <label class="flex items-center justify-between gap-3" for="theme-radius-field">
+                            <span class="p-sm">
+                                Champs <code class="caption block font-mono text-level-7">--radius-field</code>
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <input
+                                    id="theme-radius-field" type="number" min="0" max="9999" step="any"
+                                    class="input input-sm w-20" x-bind:value="pixels('--radius-field')"
+                                    x-on:input="setLength('--radius-field', $event)"
+                                />
+                                <span class="caption">px</span>
+                            </span>
+                        </label>
+                        <label class="flex items-center justify-between gap-3" for="theme-radius-selector">
+                            <span class="p-sm">
+                                Sélecteurs <code class="caption block font-mono text-level-7">--radius-selector</code>
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <input
+                                    id="theme-radius-selector" type="number" min="0" max="9999" step="any"
+                                    class="input input-sm w-20" x-bind:value="pixels('--radius-selector')"
+                                    x-on:input="setLength('--radius-selector', $event)"
+                                />
+                                <span class="caption">px</span>
+                            </span>
+                        </label>
+                        <p class="caption text-level-7">Les boutons et les champs de saisie partagent le même rayon.</p>
+                    </fieldset>
+
+                    <fieldset class="space-y-3 border-t border-level-3 pt-5">
+                        <legend class="label">Dimensions</legend>
+                        <label class="flex items-center justify-between gap-3" for="theme-size-field">
+                            <span class="p-sm">
+                                Champs <code class="caption block font-mono text-level-7">--size-field</code>
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <input
+                                    id="theme-size-field" type="number" min="3" max="6" step="any"
+                                    class="input input-sm w-20" x-bind:value="pixels('--size-field')"
+                                    x-on:input="setLength('--size-field', $event)"
+                                />
+                                <span class="caption">px</span>
+                            </span>
+                        </label>
+                        <label class="flex items-center justify-between gap-3" for="theme-size-selector">
+                            <span class="p-sm">
+                                Sélecteurs <code class="caption block font-mono text-level-7">--size-selector</code>
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <input
+                                    id="theme-size-selector" type="number" min="3" max="6" step="any"
+                                    class="input input-sm w-20" x-bind:value="pixels('--size-selector')"
+                                    x-on:input="setLength('--size-selector', $event)"
+                                />
+                                <span class="caption">px</span>
+                            </span>
+                        </label>
+                        <label class="flex items-center justify-between gap-3" for="theme-border">
+                            <span class="p-sm">
+                                Bordures <code class="caption block font-mono text-level-7">--border</code>
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <input
+                                    id="theme-border" type="number" min="0" max="4" step="any"
+                                    class="input input-sm w-20" x-bind:value="pixels('--border')"
+                                    x-on:input="setLength('--border', $event)"
+                                />
+                                <span class="caption">px</span>
+                            </span>
+                        </label>
+                    </fieldset>
+
+                    <fieldset class="space-y-4 border-t border-level-3 pt-5">
+                        <legend class="label">Effets</legend>
+                        <label class="flex cursor-pointer items-center justify-between gap-3" for="theme-depth">
+                            <span class="p-sm">Relief <code class="caption block font-mono text-level-7">--depth</code></span>
+                            <input
+                                id="theme-depth" type="checkbox" class="checkbox checkbox-primary"
+                                x-bind:checked="values['--depth'] === '1'"
+                                x-on:change="setEffect('--depth', $event.target.checked)"
+                            />
+                        </label>
+                        <label class="flex cursor-pointer items-center justify-between gap-3" for="theme-noise">
+                            <span class="p-sm">Texture <code class="caption block font-mono text-level-7">--noise</code></span>
+                            <input
+                                id="theme-noise" type="checkbox" class="checkbox checkbox-primary"
+                                x-bind:checked="values['--noise'] === '1'"
+                                x-on:change="setEffect('--noise', $event.target.checked)"
+                            />
+                        </label>
+                    </fieldset>
+
+                    <button type="button" class="btn btn-outline btn-sm" x-on:click="reset()">Revenir au thème</button>
+                    <p class="caption text-level-7">Changer de mode recharge ses valeurs. Les essais ne sont pas enregistrés.</p>
+                </div>
+            </aside>
+
+            <!--- Seul ce conteneur reçoit les essais : la racine et les contrôles gardent le thème actif. -->
+            <div id="theme-preview" x-bind:style="values" class="min-w-0 space-y-10">
+                <section aria-labelledby="theme-live-heading">
+                    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                        <h2 id="theme-live-heading" class="label">Aperçu en direct</h2>
+                        <span class="caption text-level-7">Formes et effets du thème actif</span>
+                    </div>
+                    <article class="card card-border border-level-3 bg-base-100 text-base-content">
+                        <div class="card-body gap-6 p-6 sm:p-8">
+                            <div class="flex flex-wrap items-center justify-between gap-4">
+                                <span class="badge badge-primary">Le thème en action</span>
+                                <span class="text-primary-700 dark:text-primary-300" aria-hidden="true">
+                                    <include file="@comp/icon.html" $icon="lucide/layers.svg" $size="28" />
+                                </span>
+                            </div>
+                            <div class="max-w-lg">
+                                <h3 class="h4 mb-4">Une même identité,<br>jusque dans les détails.</h3>
+                                <p class="p text-level-7">La carte, les boutons, le champ et les sélecteurs héritent des variables que vous ajustez.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="badge badge-secondary">Créatif</span>
+                                <span class="badge badge-accent">Personnalisable</span>
+                                <span class="badge badge-outline">Cohérent</span>
+                            </div>
+                            <div class="space-y-2">
+                                <label for="theme-example-input" class="p-sm block">Un champ pour tester le focus</label>
+                                <input id="theme-example-input" type="text" class="input w-full" placeholder="Écrivez quelque chose…" />
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-5">
+                                <label class="p-sm flex cursor-pointer items-center gap-3">
+                                    <input type="checkbox" class="checkbox checkbox-primary" checked />
+                                    Une sélection active
+                                </label>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" class="btn btn-primary">Action principale</button>
+                                    <button type="button" class="btn btn-outline">Alternative</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <section aria-labelledby="theme-radius-heading">
+                    <h2 id="theme-radius-heading" class="h5 mb-3">À chaque forme son arrondi</h2>
+                    <p class="p-sm mb-5 text-level-7">Les familles de rayon restent indépendantes. Aucun arrondi fixe ne remplace celui du thème dans ces exemples.</p>
+                    <div class="grid gap-5 sm:grid-cols-3">
+                        <div class="space-y-3">
+                            <div class="card card-border min-h-28 items-center justify-center border-level-5 bg-level-4 text-level-9 p-4">
+                                <span class="p-sm">Boîte</span>
+                            </div>
+                            <p class="caption text-level-7">Cartes et conteneurs</p>
+                            <code class="caption block font-mono">--radius-box: <span x-text="values['--radius-box']"></span></code>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex min-h-28 items-center">
+                                <input
+                                    type="text" class="input w-full border-level-5 bg-level-4 text-level-9"
+                                    value="Champ de saisie" aria-label="Exemple d'arrondi de champ de saisie"
+                                />
+                            </div>
+                            <p class="caption text-level-7">Champs de saisie</p>
+                            <code class="caption block font-mono">--radius-field: <span x-text="values['--radius-field']"></span></code>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex min-h-28 flex-col items-center justify-center gap-3" role="group" aria-label="Exemple de pagination">
+                                <span class="badge badge-primary" aria-live="polite" aria-atomic="true" x-text="currentPage + '/' + pageCount">1/3</span>
+                                <div class="flex w-full gap-2">
+                                    <button
+                                        type="button" class="btn btn-outline btn-sm min-w-0 flex-1 px-2"
+                                        x-on:click="setPage(currentPage - 1)" x-bind:disabled="currentPage === 1"
+                                    >Précédent</button>
+                                    <button
+                                        type="button" class="btn btn-outline btn-sm min-w-0 flex-1 px-2"
+                                        x-on:click="setPage(currentPage + 1)" x-bind:disabled="currentPage === pageCount"
+                                    >Suivant</button>
+                                </div>
+                            </div>
+                            <p class="caption text-level-7">Badge de pagination</p>
+                            <code class="caption block font-mono">--radius-selector: <span x-text="values['--radius-selector']"></span></code>
+                        </div>
+                    </div>
+                </section>
+
+                <section aria-labelledby="theme-effects-heading" class="space-y-6 border-t border-level-3 pt-8">
+                    <div>
+                        <h2 id="theme-effects-heading" class="h5 mb-3">Relief et matière</h2>
+                        <p class="p-sm text-level-7">Comparez la même surface sans effet et avec vos réglages. Le relief ajoute des ombres et des reflets ; la texture apporte un grain discret.</p>
+                    </div>
+                    <!--- Comparaison du relief seul : neutraliser le bruit dans les deux colonnes. -->
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        <div class="space-y-3" style="--depth: 0; --noise: 0;">
+                            <p class="label">Sans relief</p>
+                            <button type="button" class="btn btn-primary w-full">Une surface plane</button>
+                            <input type="text" class="input w-full" value="Un champ sans relief" aria-label="Champ sans relief" />
+                            <code class="caption font-mono">--depth: 0</code>
+                        </div>
+                        <div class="space-y-3" style="--noise: 0;">
+                            <p class="label">Votre relief</p>
+                            <button type="button" class="btn btn-primary w-full">Une surface en relief</button>
+                            <input type="text" class="input w-full" value="Un champ avec le relief choisi" aria-label="Champ avec le relief choisi" />
+                            <code class="caption font-mono">--depth: <span x-text="values['--depth']"></span></code>
+                        </div>
+                    </div>
+                    <!--- Comparaison du bruit seul : neutraliser le relief dans les deux colonnes. -->
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        <div class="space-y-3" style="--depth: 0; --noise: 0;">
+                            <p class="label">Sans texture</p>
+                            <button type="button" class="btn btn-primary min-h-20 w-full">Surface lisse</button>
+                            <code class="caption font-mono">--noise: 0</code>
+                        </div>
+                        <div class="space-y-3" style="--depth: 0;">
+                            <p class="label">Votre texture</p>
+                            <button type="button" class="btn btn-primary min-h-20 w-full">Surface texturée</button>
+                            <code class="caption font-mono">--noise: <span x-text="values['--noise']"></span></code>
+                        </div>
+                    </div>
+                    <p class="caption text-level-7">Le bruit natif DaisyUI concerne notamment les boutons, badges et cases à cocher. Le fond des cartes reste uni.</p>
+                </section>
+
+                <section aria-labelledby="theme-sizes-heading" class="space-y-5 border-t border-level-3 pt-8">
+                    <div>
+                        <h2 id="theme-sizes-heading" class="h5 mb-3">Le rythme des dimensions</h2>
+                        <p class="p-sm text-level-7">La taille de base est multipliée par DaisyUI selon le format du composant. La bordure se retrouve sur les cartes, boutons, champs et sélecteurs.</p>
+                    </div>
+                    <div class="flex flex-wrap items-end gap-4">
+                        <div class="space-y-2">
+                            <button type="button" class="btn btn-primary btn-sm">Petit</button>
+                            <p class="caption text-level-7">8 × size-field</p>
+                        </div>
+                        <div class="space-y-2">
+                            <button type="button" class="btn btn-primary">Standard</button>
+                            <p class="caption text-level-7">10 × size-field</p>
+                        </div>
+                        <div class="space-y-2">
+                            <button type="button" class="btn btn-primary btn-lg">Grand</button>
+                            <p class="caption text-level-7">12 × size-field</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-5">
+                        <label class="p-sm flex cursor-pointer items-center gap-3">
+                            <input type="checkbox" class="checkbox checkbox-primary" checked />
+                            6 × size-selector
+                        </label>
+                        <span class="badge badge-primary">6 × size-selector</span>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <code class="tech border-level-3">--size-field: <span x-text="values['--size-field']"></span></code>
+                        <code class="tech border-level-3">--size-selector: <span x-text="values['--size-selector']"></span></code>
+                        <code class="tech border-level-3">--border: <span x-text="values['--border']"></span></code>
+                    </div>
+                </section>
+
+                <section aria-labelledby="theme-css-heading" class="space-y-4 border-t border-level-3 pt-8">
+                    <h2 id="theme-css-heading" class="label">Vos variables CSS</h2>
+                    <pre class="overflow-x-auto rounded-box border border-level-3 bg-level-1 p-5 text-level-9" data-lenis-prevent><code class="p-xs font-mono" x-text="declarations"></code></pre>
+                    <p class="p-sm text-level-7">Pour conserver vos réglages, reportez ces déclarations dans <code class="code-inline">src/styles/custom-daisy-ui-theme.css</code>.</p>
+                    <a class="link p-sm" href="https://daisyui.com/docs/themes/#how-to-add-a-new-custom-theme" target="_blank" rel="noopener noreferrer">Documentation des variables DaisyUI ↗</a>
+                </section>
+            </div>
+        </div>
+    </main>
+</include>

@@ -1,0 +1,26 @@
+.side-bar {
+    details {
+        interpolate-size: allow-keywords;
+
+        &::details-content {
+            block-size: 0;
+            opacity: 0;
+            overflow-y: clip;
+            transition:
+                content-visibility 200ms allow-discrete,
+                block-size 200ms ease,
+                opacity 160ms ease;
+        }
+
+        &[open]::details-content {
+            block-size: auto;
+            opacity: 1;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .side-bar details::details-content {
+        transition: none;
+    }
+}

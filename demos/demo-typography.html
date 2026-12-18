@@ -1,0 +1,289 @@
+<!---
+  demo-typography.html — Démonstration des classes typographiques du projet
+-->
+<include file="@layout/raw-layout.html" $title="Démo — Typographie">
+  <main x-data="styleGuidePreview" class="mx-auto max-w-5xl px-4 py-10">
+    <section id="typographie" class="space-y-16">
+        <!-- En-tête -->
+        <header class="mx-auto max-w-3xl px-6 py-20 text-center md:py-28">
+            <div class="rich-text">
+            <p class="label text-primary mb-4">style guide typographique</p>
+            <h1 class="headline mb-6">Typographie</h1>
+            <p class="lead text-level-7 mb-10">Cette page documente les classes CSS de typographie, leur rôle visuel et leurs usages recommandés.</p>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-2">
+                <a class="kbd-inline" href="#titres">Titres</a>
+                <a class="kbd-inline" href="#paragraphes">Paragraphes</a>
+                <a class="kbd-inline" href="#citations">Citations</a>
+                <a class="kbd-inline" href="#technique">Technique</a>
+                <a class="kbd-inline" href="#rich-text">Texte enrichi</a>
+            </nav>
+        </header>
+
+        <!-- ─── Titres ─── -->
+        <section id="titres" class="space-y-4">
+            <div class="rich-text">
+                <h2 class="h2">Titres</h2>
+                <p class="caption">Hiérarchie visuelle de .h1 à .h6 — police de titre, toutes graisses normales.</p>
+            </div>
+
+            <div class="space-y-px shadow-lg">
+                <article class="bg-base-100 px-8 py-10">
+                    <p class="h1">Arctic Monkeys ouvre la scène avec "Do I Wanna Know?"</p>
+                    <span class="code-inline mt-3 block text-base-content/40" x-text="typographyMeta($el, 'h1')"></span>
+                </article>
+                <article class="bg-base-200 px-8 py-10">
+                    <p class="h2">Queen et "Bohemian Rhapsody" en ouverture de set</p>
+                    <span class="code-inline mt-3 block text-base-content/40" x-text="typographyMeta($el, 'h2')"></span>
+                </article>
+                <article class="bg-base-100 px-8 py-10">
+                    <p class="h3">Nirvana passe sur "Smells Like Teen Spirit"</p>
+                    <span class="code-inline mt-3 block text-base-content/40" x-text="typographyMeta($el, 'h3')"></span>
+                </article>
+                <article class="bg-base-200 px-8 py-10">
+                    <p class="h4">The Strokes relancent le tempo avec "Reptilia"</p>
+                    <span class="code-inline mt-3 block text-base-content/40" x-text="typographyMeta($el, 'h4')"></span>
+                </article>
+                <article class="bg-base-100 px-8 py-10">
+                    <p class="h5">Muse monte en tension sur "Hysteria"</p>
+                    <span class="code-inline mt-3 block text-base-content/40" x-text="typographyMeta($el, 'h5')"></span>
+                </article>
+                <article class="bg-base-200 px-8 py-10">
+                    <p class="h6">Foo Fighters termine fort avec "Everlong"</p>
+                    <span class="code-inline mt-3 block text-base-content/40" x-text="typographyMeta($el, 'h6')"></span>
+                </article>
+            </div>
+        </section>
+
+        <!-- ─── Paragraphes ─── -->
+        <section id="paragraphes" class="space-y-4">
+            <div class="rich-text">
+                <h2 class="h2">Paragraphes et légendes</h2>
+                <p class="caption">Classes de corps de texte, introduction et annotations.</p>
+            </div>
+
+            <div class="space-y-px shadow-lg">
+                <article class="bg-base-100 px-8 py-10">
+                    <p class="lead">Dans ce guide, chaque style raconte un moment de live, du premier riff au dernier rappel, pour montrer comment la hiérarchie typographique organise naturellement l'information et guide le regard dans une page riche en contenu.</p>
+                    <span class="code-inline mt-3 block text-base-content/40" x-text="typographyMeta($el, 'lead')"></span>
+                </article>
+                <article class="bg-base-200 px-8 py-10">
+                    <p class="p">Imagine Dragons, Radiohead et The Killers partagent la même affiche dans un récit de concert détaillé : ouverture au coucher du soleil, montée progressive des lumières, puis enchaînement de morceaux qui installent une ambiance dense et collective avant le premier rappel.</p>
+                    <span class="code-inline mt-3 block text-base-content/40" x-text="typographyMeta($el, 'p')"></span>
+                </article>
+                <article class="bg-base-100 px-8 py-10">
+                    <p class="p-lg">Le public reprend les refrains de "Mr. Brightside" pendant que la scénographie passe en mode néon, avec un mur de lumière bleu-violet qui accompagne les guitares.</p>
+                    <span class="code-inline mt-3 block text-base-content/40" x-text="typographyMeta($el, 'p-lg')"></span>
+                </article>
+                <article class="bg-base-200 px-8 py-10">
+                    <p class="p-sm">Note rapide : balance lumière finalisée, batterie vérifiée, micros testés une dernière fois, et rappel prévu après "Uprising" si le timing de scène reste conforme.</p>
+                    <span class="code-inline mt-3 block text-base-content/40" x-text="typographyMeta($el, 'p-sm')"></span>
+                </article>
+                <article class="bg-base-100 px-8 py-10">
+                    <p class="caption">Légende : "Stairway to Heaven" sert ici de référence visuelle pour la hero banner.</p>
+                    <span class="code-inline mt-3 block text-base-content/40" x-text="typographyMeta($el, 'caption')"></span>
+                </article>
+                <article class="bg-base-200 px-8 py-10">
+                    <p class="label">setlist du soir</p>
+                    <span class="code-inline mt-3 block text-base-content/40" x-text="typographyMeta($el, 'label')"></span>
+                </article>
+            </div>
+        </section>
+
+        <!-- ─── Citations ─── -->
+        <section id="citations" class="space-y-4">
+            <div class="rich-text">
+                <h2 class="h2">Citations</h2>
+                <p class="caption">Classe .quote pour les citations éditoriales visuellement marquantes.</p>
+            </div>
+
+            <div class="space-y-px shadow-lg">
+                <article class="bg-base-100 px-8 py-12">
+                    <blockquote class="quote">« Sous les néons Y2K et les paillettes, la scène devient un manifeste de confiance : chaque pas affirme une liberté retrouvée. »</blockquote>
+                    <span class="code-inline mt-4 block text-base-content/40" x-text="typographyMeta($el, 'quote')"></span>
+                </article>
+                <article class="bg-base-200 px-8 py-10">
+                    <blockquote class="blockquote">Le silence après le dernier accord est la plus longue ovation.</blockquote>
+                    <span class="code-inline mt-4 block text-base-content/40" x-text="typographyMeta($el, 'blockquote')"></span>
+                </article>
+            </div>
+        </section>
+
+        <!-- ─── Technique ─── -->
+        <section id="technique" class="space-y-4">
+            <div class="rich-text">
+                <h2 class="h2">Texte technique et inline</h2>
+                <p class="caption">Classes pour le code, les raccourcis clavier et les annotations techniques.</p>
+            </div>
+
+            <div class="space-y-px shadow-lg">
+                <article class="bg-base-100 px-8 py-10 space-y-4">
+                    <p class="tech">setlist v2.4.1 | stage A | intro: "Seven Nation Army" | outro: "Paranoid"</p>
+                    <span class="code-inline block text-base-content/40" x-text="typographyMeta($el, 'tech')"></span>
+                </article>
+                <article class="bg-base-200 px-8 py-10 space-y-3">
+                    <p class="p">Pour tester la page, lance <span class="code-inline">npm run build</span>, puis vérifie le rendu dans la prévisualisation locale.</p>
+                    <p class="caption">Usage : fragments de commandes, noms de variables, morceaux de code courts.</p>
+                    <span class="code-inline block text-base-content/40" x-text="typographyMeta($el, 'code-inline')"></span>
+                </article>
+                <article class="bg-base-100 px-8 py-10 space-y-3">
+                    <p class="p-sm">Raccourcis utiles : <span class="kbd-inline">Ctrl+S</span> pour sauvegarder, <span class="kbd-inline">Ctrl+F</span> pour rechercher.</p>
+                    <p class="caption">Usage : touches clavier, séquences d'actions utilisateur.</p>
+                    <span class="code-inline block text-base-content/40" x-text="typographyMeta($el, 'kbd-inline')"></span>
+                </article>
+            </div>
+        </section>
+
+        <!-- ─── Texte enrichi ─── -->
+        <section id="rich-text" class="space-y-4">
+            <div class="rich-text">
+                <h2 class="h2">Texte enrichi <span class="code-inline">.rich-text</span></h2>
+                <p class="caption">Conteneur pour du HTML généré par un CMS via <span class="code-inline">ty-html</span>. Aucune classe à ajouter sur les balises enfants.</p>
+            </div>
+
+            <!-- Démo complète -->
+            <div class="bg-base-100 shadow-lg px-8 py-12">
+                <article class="rich-text max-w-3xl">
+                    <h1>Le guide complet du concert : organisation, setlist et scénographie</h1>
+
+                    <p>Préparer un concert de grande envergure demande des mois de travail en amont : réservation des salles, gestion des équipes techniques, coordination avec les artistes et communication auprès du public. Ce guide synthétise les étapes clés d'une production réussie.</p>
+
+                    <h2>1. Pré-production</h2>
+
+                    <p>La phase de pré-production couvre tout ce qui se passe avant le jour J. Elle détermine la qualité de l'événement final. Voir aussi <a href="#">notre checklist complète de pré-production</a>.</p>
+
+                    <h3>Réservation et logistique</h3>
+
+                    <p>Commencez par confirmer la salle au moins <strong>six mois à l'avance</strong>. Une fois le contrat signé, vous pouvez lancer les démarches auprès des prestataires son et lumière.</p>
+
+                    <ul>
+                        <li>Réserver la salle et signer le contrat</li>
+                        <li>Contacter le régisseur son et lumière</li>
+                        <li>Planifier les répétitions et balances</li>
+                        <li>Prévoir les loges et l'accueil technique
+                            <ul>
+                                <li>Rider artiste</li>
+                                <li>Accès scène et backstage</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h3>Budget prévisionnel</h3>
+
+                    <p>Le budget doit être établi dès le début. Voici un exemple de répartition type :</p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Poste</th>
+                                <th>Estimation</th>
+                                <th>% du total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Location salle</td>
+                                <td>8 000 €</td>
+                                <td>32 %</td>
+                            </tr>
+                            <tr>
+                                <td>Son & lumière</td>
+                                <td>6 500 €</td>
+                                <td>26 %</td>
+                            </tr>
+                            <tr>
+                                <td>Caches artistes</td>
+                                <td>7 500 €</td>
+                                <td>30 %</td>
+                            </tr>
+                            <tr>
+                                <td>Communication</td>
+                                <td>3 000 €</td>
+                                <td>12 %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2>2. La setlist</h2>
+
+                    <p>La setlist définit l'énergie du concert. Elle s'organise généralement en trois actes : <em>montée en tension</em>, <em>apogée</em>, et <em>descente maîtrisée</em> avant le rappel.</p>
+
+                    <blockquote>
+                        Une bonne setlist, c'est un voyage émotionnel — pas une simple suite de morceaux.
+                    </blockquote>
+
+                    <p>Pour construire la setlist, on utilise un fichier JSON chargé dynamiquement. Exemple de structure :</p>
+
+<pre><code>{
+  "setlist": [
+    { "titre": "Do I Wanna Know?", "duree": "4:32" },
+    { "titre": "R U Mine?",        "duree": "3:21" },
+    { "titre": "505",              "duree": "4:13" }
+  ]
+}</code></pre>
+
+                    <p>La durée totale est calculée côté client via la fonction <code>computeTotalDuration(setlist)</code>. Le résultat est injecté dans la page avec <code>ty-text="totalDuration"</code>.</p>
+
+                    <h2>3. Scénographie</h2>
+
+                    <p>La direction artistique de la scène doit être validée <strong>au moins huit semaines avant</strong> le concert. Les plans 3D sont transmis au régisseur lumière pour préprogrammer les séquences.</p>
+
+                    <ol>
+                        <li>Validation du plan de scène par l'artiste</li>
+                        <li>Transmission des fichiers 3D au régisseur</li>
+                        <li>Répétition technique à blanc (sans public)</li>
+                        <li>Ajustements et run final</li>
+                    </ol>
+
+                    <img src="https://picsum.photos/id/160/1200/600.webp" alt="Vue de scène en plein feu, lumières bleues et fond de scène" />
+
+                    <hr />
+
+                    <h2>Conclusion</h2>
+
+                    <p>Un concert réussi est le résultat d'une préparation rigoureuse et d'une collaboration fluide entre toutes les équipes. Consultez <a href="#">notre guide de post-production</a> pour gérer les bilans après l'événement.</p>
+
+                </article>
+            </div>
+
+            <!-- Démo fond sombre -->
+            <div>
+                <p class="label mb-3">Variante sur fond sombre</p>
+                <div class="bg-neutral text-neutral-content shadow-lg px-8 py-12">
+                <article class="rich-text max-w-3xl">
+
+                    <!--- Démo paragraphes vides (sauts de ligne CMS) -->
+                    <p class="label text-base-content/40 mb-2">↓ paragraphes vides générés par le CMS</p>
+                    <p>Premier bloc de texte.</p>
+                    <p></p>
+                    <p>Deuxième bloc après un saut de ligne vide.</p>
+                    <p></p>
+                    <p></p>
+                    <p>Troisième bloc après deux sauts de ligne vides.</p>
+
+                    <hr />
+
+                    <h1>Le guide complet du concert</h1>
+
+                        <p>La setlist a été finalisée ce matin après concertation avec l'équipe artistique. Les ajustements de dernière minute portent sur l'ordre des deux premiers rappels.</p>
+
+                        <ul>
+                            <li><strong>Ouverture</strong> — "Seven Nation Army"</li>
+                            <li><strong>Milieu de set</strong> — "Mr. Brightside"</li>
+                            <li><strong>Final</strong> — "Bohemian Rhapsody"</li>
+                        </ul>
+
+                        <blockquote>
+                            « La scène appartient à ceux qui s'y préparent le mieux. »
+                        </blockquote>
+
+                        <p>Temps de scène estimé : <code>1h42 + rappel</code>. Compte tenu des contraintes sonores, le couvre-feu technique est fixé à <strong>23 h 30</strong>.</p>
+
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </section>
+  </main>
+</include>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Side Bar — Navigation secondaire</title>
+    <link rel="stylesheet" href="/src/styles/tailwind.css" />
+    <link rel="stylesheet" href="/src/styles/main.scss" />
+  </head>
+
+  <body class="min-h-svh bg-level-1 text-level-9">
+    <include file="@org/navs/megamenu/mega-menu.html" />
+
+    <include file="@org/navs/sidebar/side-bar.html">
+      <main class="min-w-0">
+        <section class="border-b border-level-2 bg-level-0 px-6 py-20 lg:px-12 lg:py-28">
+          <div class="mx-auto max-w-4xl space-y-6">
+            <p class="label text-primary-400">Documentation</p>
+            <h1 class="h2">Une navigation secondaire claire à chaque niveau</h1>
+            <p class="lead max-w-3xl text-level-7">La sidebar reste visible sur grand écran et devient un drawer accessible sur mobile.</p>
+          </div>
+        </section>
+
+        <section id="templates" class="px-6 py-20 lg:px-12">
+          <div class="mx-auto max-w-4xl space-y-6">
+            <p class="label text-primary-400">Templates</p>
+            <h2 class="h4">Organiser le contenu</h2>
+            <p class="p text-level-7">Chaque entrée peut être administrée depuis une liste Tilty et conserver une profondeur de navigation lisible.</p>
+          </div>
+        </section>
+
+        <section id="overview" class="bg-primary-2 px-6 py-20 lg:px-12">
+          <div class="mx-auto max-w-4xl space-y-6">
+            <p class="label text-primary-400">Attributs</p>
+            <h2 class="h4">Présentation</h2>
+            <p class="p text-level-7">Les catégories se déplient indépendamment et les liens referment automatiquement le drawer mobile.</p>
+          </div>
+        </section>
+
+        <section id="text-simple" class="px-6 py-20 lg:px-12">
+          <div class="mx-auto max-w-4xl space-y-6">
+            <p class="label text-primary-400">Text</p>
+            <h2 class="h4">Text simple</h2>
+            <p class="p text-level-7">Les sous-catégories permettent d’atteindre un troisième niveau sans masquer le contexte parent.</p>
+          </div>
+        </section>
+
+        <section id="richtext" class="border-y border-level-2 bg-level-0 px-6 py-20 lg:px-12">
+          <div class="mx-auto max-w-4xl space-y-6">
+            <p class="label text-primary-400">Text</p>
+            <h2 class="h4">Richtext</h2>
+            <div class="rich-text text-level-7">
+              <p>Le contenu de démonstration met en évidence le scroll indépendant du panneau et le comportement sticky de la navigation.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="configuration" class="px-6 py-20 lg:px-12">
+          <div class="mx-auto max-w-4xl space-y-6">
+            <p class="label text-primary-400">Configuration</p>
+            <h2 class="h4">Prête pour vos pages</h2>
+            <p class="p text-level-7">Le slot principal réserve automatiquement la largeur nécessaire à la sidebar en desktop.</p>
+          </div>
+        </section>
+      </main>
+    </include>
+
+    <include file="@layout/drawer-organisms-catalog.html" />
+    <include file="@layout/drawer-pages-catalog.html" />
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

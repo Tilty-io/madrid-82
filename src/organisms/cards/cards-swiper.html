@@ -1,0 +1,72 @@
+<!---
+  cards-swiper.html — Cartes extensibles jusqu'à quatre items, puis carrousel
+  Variables : items
+-->
+<section title="features">
+    <div class="container-c px-4 pt-10 md:pt-16 xl:pt-20">
+        <div
+                x-cloak
+                x-data="conditionalSwiper({
+                loop: false,
+                rewind: true,
+                slidesPerView: 1,
+                spaceBetween: 24,
+                watchOverflow: true,
+                navigation: { nextEl: '.swiper-button-next', addIcons: false },
+                pagination: { el: '.swiper-pagination', clickable: true },
+                breakpoints: {
+                    768: { slidesPerView: 2 },
+                    1024: { slidesPerView: 3 },
+                    1280: { slidesPerView: 4 }
+                }
+            }, 5)"
+                x-bind:class="{ 'swiper !overflow-visible [clip-path:inset(0_-20px_0_0)]': isCarousel }"
+        >
+            <div
+                x-bind:class="isCarousel
+                    ? 'swiper-wrapper items-stretch'
+                    : 'flex flex-wrap items-stretch justify-center gap-6 [&>*]:flex-1'"
+                ty-list="items"
+            >
+                <div
+                        class="!flex !h-auto [&>article]:w-full [&>article]:flex-1"
+                        x-bind:class="{ 'swiper-slide': isCarousel }"
+                        data-conditional-swiper-item
+                        ty-list-item="item" ty-wy-direction="x" ty-wy-align="middle right"
+                >
+                    <include file="@mol/card/card-feature.html"/>
+                </div>
+
+                <div class="!flex !h-auto [&>article]:w-full [&>article]:flex-1" x-bind:class="{ 'swiper-slide': isCarousel }" data-conditional-swiper-item
+                     ty-list-item="ignore">
+                    <include file="@mol/card/card-feature.html"/>
+                </div>
+
+                <div class="!flex !h-auto [&>article]:w-full [&>article]:flex-1" x-bind:class="{ 'swiper-slide': isCarousel }" data-conditional-swiper-item
+                     ty-list-item="ignore">
+                    <include file="@mol/card/card-feature.html"/>
+                </div>
+
+                <div class="!flex !h-auto [&>article]:w-full [&>article]:flex-1" x-bind:class="{ 'swiper-slide': isCarousel }" data-conditional-swiper-item
+                     ty-list-item="ignore">
+                    <include file="@mol/card/card-feature.html"/>
+                </div>
+
+                <div class="!flex !h-auto [&>article]:w-full [&>article]:flex-1" x-bind:class="{ 'swiper-slide': isCarousel }" data-conditional-swiper-item
+                     ty-list-item="ignore">
+                    <include file="@mol/card/card-feature.html"/>
+                </div>
+            </div>
+
+            <button
+                    type="button"
+                    class="btn btn-circle border-0 bg-base-100 text-base-content shadow-md swiper-button-next !-right-5 !top-1/2 !-mt-12 !h-11 !w-11 transition-transform duration-200 hover:scale-95 hover:!bg-base-200 hover:!opacity-100 [&_svg]:!h-5 [&_svg]:!w-5"
+                    aria-label="Afficher les fonctionnalités suivantes"
+                    x-show="isCarousel"
+            >
+                <include file="@comp/icon.html" $icon="lucide/chevron-right.svg" $size="20" />
+            </button>
+            <div class="swiper-pagination !static mt-8" x-show="isCarousel"></div>
+        </div>
+    </div>
+</section>

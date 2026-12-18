@@ -1,0 +1,18 @@
+/* ── Preset : star-wars-w2e — wipe gauche → droite ─────────────────────────── */
+@use './shared';
+@use './star-wars-pre-transition' as pre;
+
+@keyframes vt-sw-w2e-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+@include pre.curtain('star-wars-w2e', 'vt-pre-sw-w2e');
+
+::view-transition-old(root) {
+  animation: vt-darken var(--vt-duration) linear forwards;
+}
+::view-transition-new(root) {
+  animation: vt-sw-w2e-wipe var(--vt-duration) linear;
+}
+

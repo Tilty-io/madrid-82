@@ -1,0 +1,17 @@
+<!---
+  pricing.html — Carte tarifaire avec bénéfices et CTA pleine largeur
+  Variables : kicker, titleH4, textSm, url, label, features
+  Usage : <include file="@mol/card/pricing.html" />
+-->
+<article title="pricing" class="card space-padding space-y-text relative flex min-h-[600px] w-full flex-col overflow-hidden rounded-box border border-level-3 bg-level-1 text-level-9 shadow-xl transition duration-300 hover:-translate-y-1 hover:border-primary-400 hover:shadow-2xl">
+  <include file="@at/text/kicker.html" ty-add-class="style" />
+
+  <div class="flex flex-wrap items-baseline gap-4">
+    <include file="@at/text/h2.html"/>
+    <include file="@at/text/p-sm.html"/>
+  </div>
+
+  <include file="@at/separator/divider.html" />
+  <include file="@mol/list/features.html" />
+  <include file="@at/button/btn.html" class="btn-primary mt-auto w-full text-center"/>
+</article>

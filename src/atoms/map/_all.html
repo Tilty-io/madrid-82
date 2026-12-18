@@ -1,0 +1,61 @@
+<!---
+  Catalogue des exemples de carte.
+  Usage : <include file="@at/map/_all.html" />
+-->
+
+<section id="map-capacites" class="mb-16">
+  <div class="container-c mb-6 max-w-2xl">
+    <p class="label text-accent mb-3">recette</p>
+    <h2 class="h2 mb-3">GeoJSON de test pédagogique</h2>
+    <p class="p text-base-content/70">Le GeoJSON pédagogique illustre les géométries, libellés, catégories, couleurs, champs formatés, liens et fenêtre iframe.</p>
+  </div>
+
+  <include file="@comp/map/map.html" $mode="section" $centerLng="2.952" $centerLat="42.846" $zoom="12.2">
+    <div data-map-layer data-id="demo-capacites-gis" data-url="data/demo-capacites-gis.geojson" data-file-size-bytes="7329" data-default-visible="true">
+      <h3 data-map-layer-title>Démo capacités GIS</h3>
+      <p data-map-layer-description>Fichier pédagogique avec points, lignes, polygones, texte HTML enrichi, remplissages transparents et contours visibles.</p>
+    </div>
+  </include>
+</section>
+
+<section id="map-section" class="mb-16">
+  <div class="container-c mb-6 max-w-2xl">
+    <p class="label text-primary mb-3">section</p>
+    <h2 class="h2 mb-3">Carte intégrée dans une page</h2>
+    <p class="p text-base-content/70">Le centre, le zoom et les couches sont déclarés directement dans le HTML de l’atom.</p>
+  </div>
+
+  <include file="@comp/map/map.html" $mode="section" $centerLng="2.9963" $centerLat="42.8477" $zoom="11.7">
+    <div data-map-layer-group>Périmètres et activités</div>
+
+    <div data-map-layer data-id="pmmcu-demo" data-url="data/pmmcu.geojson" data-file-size-bytes="268088" data-default-visible="true">
+      <h3 data-map-layer-title>PMMCU</h3>
+      <p data-map-layer-description>Périmètre communautaire</p>
+    </div>
+
+    <div data-map-layer data-id="piscicultures-demo" data-url="data/piscicultures.geojson" data-file-size-bytes="482">
+      <h3 data-map-layer-title>Piscicultures</h3>
+      <p data-map-layer-description>Points de pisciculture avec libellés</p>
+    </div>
+  </include>
+</section>
+
+<section id="map-near">
+  <div class="container-c mb-6 max-w-2xl">
+    <p class="label text-secondary mb-3">zoom</p>
+    <h2 class="h2 mb-3">Carte avec ses propres couches</h2>
+    <p class="p text-base-content/70">Cette instance garde son état, ses menus et ses couches indépendants de la carte précédente.</p>
+  </div>
+
+  <include file="@comp/map/map.html" $mode="section" $centerLng="2.96" $centerLat="42.84" $zoom="12.6" $basemap="terrain">
+    <div data-map-layer data-id="herbiers-demo" data-url="data/herbiers-2022-simplifie.geojson" data-file-size-bytes="1630774" data-default-visible="true">
+      <h3 data-map-layer-title>Herbiers 2022 simplifiés</h3>
+      <p data-map-layer-description>Typologie simplifiée des herbiers de la lagune</p>
+    </div>
+
+    <div data-map-layer data-id="pmmcu-demo-near" data-url="data/pmmcu.geojson" data-file-size-bytes="268088">
+      <h3 data-map-layer-title>PMMCU</h3>
+      <p data-map-layer-description>Périmètre communautaire</p>
+    </div>
+  </include>
+</section>

@@ -1,0 +1,62 @@
+<!---
+  _all.html — Showcase de tous les organisms navs
+  ───────────────────────────────────────────────────
+  Usage : <include file="@org/navs/_all.html" />
+-->
+
+<!--- side-bar -->
+<section id="side-bar" class="space-y-4">
+  <div class="container mx-auto my-8 rounded-box bg-base-200 p-8">
+    <span class="kbd-inline">side-bar</span>
+    <div class="p-sm mt-1 text-level-7">Sidebar desktop et drawer mobile · <code class="label">@org/navs/sidebar/side-bar.html</code></div>
+  </div>
+  <include file="@org/navs/sidebar/side-bar.html">
+    <div class="flex min-h-svh items-center justify-center bg-level-1 px-6 py-20">
+      <div class="max-w-2xl space-y-4">
+        <p class="label text-primary-400">Side Bar</p>
+        <h2 class="h4">Contenu principal</h2>
+        <p class="p text-level-7">La navigation réserve sa colonne en desktop et devient un drawer sur les écrans plus étroits.</p>
+      </div>
+    </div>
+  </include>
+</section>
+
+<div class="container mx-auto p-8 my-8 bg-base-200 rounded-box">
+  <span class="kbd-inline">nav-transparent</span>
+  <div class="p-sm mt-1 text-level-7">Navigation transparente · <code class="label">@org/navs/nav-transparent.html</code></div>
+</div>
+<include file="@org/navs/nav-transparent.html" />
+
+<!-- Espace pour simuler un peu de contenu -->
+<div class="container mx-auto p-8 my-8 bg-base-200 rounded-box">
+  <span class="kbd-inline">nav-logo-center</span>
+  <div class="p-sm mt-1 text-level-7">Logo centré, navigation desktop et rideau plein écran · <code class="label">@org/navs/nav-logo-center.html</code></div>
+</div>
+<include file="@org/navs/nav-logo-center.html" />
+
+
+<!-- Espace -->
+<div class="container mx-auto p-8 my-8 bg-base-200 rounded-box">
+  <span class="kbd-inline">nav-hardest-button</span>
+  <div class="p-sm mt-1 text-level-7">Transparente puis opaque au scroll · <code class="label">@org/navs/nav-hardest-button.html</code></div>
+</div>
+
+<!-- On simule un hero en dessous de la navbar transparente -->
+<div class="relative min-h-[500px] flex items-center justify-center bg-primary text-primary-content">
+  <include file="@org/navs/nav-hardest-button.html" />
+  <div class="h1 text-center font-bold">Le Festival commence !<br>Scrollez pour voir la navbar transiter.</div>
+</div>
+
+<div class="container mx-auto p-8 my-8 bg-base-200 rounded-box">
+  <span class="kbd-inline">nav-fell-in-love</span>
+  <div class="p-sm mt-1 text-level-7">Barre latérale avec drawer · <code class="label">@org/navs/nav-fell-in-love.html</code></div>
+</div>
+<include file="@org/navs/nav-fell-in-love.html" />
+
+<div class="container mx-auto p-8 my-8 bg-base-200 rounded-box">
+  <span class="kbd-inline">nav-dead-leaves</span>
+  <div class="p-sm mt-1 text-level-7">Recherche intégrée à la barre · <code class="label">@org/navs/nav-dead-leaves.html</code></div>
+</div>
+<include file="@org/navs/nav-dead-leaves.html" />
+
+<!-- Espace supplémentaire pour scroller -->

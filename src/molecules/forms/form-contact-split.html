@@ -1,0 +1,91 @@
+<!---
+  form-contact-split.html — Formulaire de contact avec informations latérales (split)
+-->
+<section title="form-contact-split" id="form-contact-split" class="container-c py-16 md:py-24 max-w-6xl">
+    <div class="grid gap-12 md:grid-cols-3">
+        <!-- Informations de contact -->
+        <aside class="space-y-8 md:col-span-1 md:order-1">
+            <div class="space-y-4">
+                <h2 class="h2">Restons en contact</h2>
+                <p class="p-sm">Remplissez le formulaire ci-contre et nous vous recontacterons dans les meilleurs délais.</p>
+            </div>
+            <div class="space-y-1">
+                <p class="label">Adresse</p>
+                <p class="p-sm">12 rue de l'Innovation<br>75011 Paris</p>
+            </div>
+            <div class="space-y-1">
+                <p class="label">Téléphone</p>
+                <a class="p-sm link link-hover" href="tel:+33123456789">+33 1 23 45 67 89</a>
+            </div>
+            <div class="space-y-1">
+                <p class="label">E-mail</p>
+                <a class="p-sm link link-hover" href="mailto:contact@exemple.fr">contact@exemple.fr</a>
+            </div>
+        </aside>
+
+        <!-- Formulaire -->
+        <div class="md:col-span-2 md:order-2 bg-base-200 p-6 md:p-10 rounded-2xl">
+            <form x-data="web3Forms" class="space-y-4" novalidate action="https://api.web3forms.com/submit" method="POST" x-on:submit="handleSubmit">
+                <input type="hidden" name="access_key" x-bind:value="accessKey">
+
+                <div role="alert" class="alert alert-error" x-show="keyMissing" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
+                    <span class="p-sm">Une erreur est survenue. <code x-text="keyErrorCode"></code></span>
+                </div>
+                <div role="alert" class="alert alert-success" x-show="success" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-check-big.svg" $size="24" $color="currentColor" />
+                    <span class="p-sm">Votre message a bien été envoyé. Nous vous contacterons rapidement.</span>
+                </div>
+                <div role="alert" class="alert alert-error" x-show="submitError" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
+                    <span class="p-sm">Une erreur est survenue lors de l'envoi. <code x-text="submitError"></code></span>
+                </div>
+
+                <div x-show="!success" class="space-y-4">
+                    <div class="form-control w-full">
+                        <span class="label-text p-sm font-medium mb-1">Nom complet *</span>
+                        <input class="input input-bordered w-full validator" type="text" name="nom" placeholder="Jean Dupont" required />
+                        <p class="validator-hint">Le nom est obligatoire.</p>
+                    </div>
+
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div class="form-control w-full">
+                            <span class="label-text p-sm font-medium mb-1">E-mail *</span>
+                            <input class="input input-bordered w-full validator" type="email" name="email" placeholder="jean@email.com" required />
+                            <p class="validator-hint">Saisissez un e-mail valide.</p>
+                        </div>
+                        <div class="form-control w-full">
+                            <span class="label-text p-sm font-medium mb-1">Téléphone</span>
+                            <input class="input input-bordered w-full" type="tel" name="telephone" placeholder="06 12 34 56 78" />
+                        </div>
+                    </div>
+
+                    <div class="form-control w-full">
+                        <span class="label-text p-sm font-medium mb-1">Message *</span>
+                        <textarea class="textarea textarea-bordered min-h-32 w-full validator" name="message" placeholder="Décrivez votre besoin..." required></textarea>
+                        <p class="validator-hint">Le message est obligatoire.</p>
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label cursor-pointer justify-start gap-4">
+                            <input class="checkbox checkbox-primary validator" type="checkbox" name="consentement" required />
+                            <span class="label-text p-sm">J'accepte d'être recontacté(e) et que mes données soient conservées.</span>
+                        </label>
+                        <p class="validator-hint">Le consentement est requis.</p>
+                    </div>
+
+                    <div class="pt-4">
+                        <button class="btn btn-neutral w-full md:w-auto md:px-12" type="submit" x-bind:disabled="loading">
+                            <span class="loading loading-spinner loading-sm" x-show="loading" x-cloak></span>
+                            <span x-show="!loading">Envoyer la demande</span>
+                            <span x-show="loading" x-cloak>Envoi...</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+

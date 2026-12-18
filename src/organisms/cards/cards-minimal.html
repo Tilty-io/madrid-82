@@ -1,0 +1,50 @@
+<!---
+  cards-minimal.html — Carrousel de cartes minimales à image portrait
+  Variables : selections
+-->
+<div
+  x-cloak
+  x-data="swiper({ loop: true, slidesPerView: 'auto', spaceBetween: 0, navigation: true, pagination: { el: '.swiper-pagination', clickable: true }, centerInsufficientSlides: true })"
+  class="cards-minimal swiper pb-10">
+  <div
+    class="swiper-wrapper"
+    ty-list="selections"
+    ty-wy-direction="x"
+    ty-wy-align="bottom center"
+    ty-wy-offset="0 20"
+    data-reveal="stagger"
+    data-reveal-preset="maskDown"
+    data-reveal-stagger="0.1"
+    data-reveal-duration="0.5"
+    data-reveal-selector=".swiper-slide, img, .h3, .p-lg">
+    <div class="swiper-slide pb-14" ty-list-item="selection">
+      <include file="@mol/card/card-minimal.html" />
+    </div>
+
+    <div class="swiper-slide pb-14" ty-list-item="ignore">
+      <include file="@mol/card/card-minimal.html" />
+    </div>
+
+    <div class="swiper-slide pb-14" ty-list-item="ignore">
+      <include file="@mol/card/card-minimal.html" />
+    </div>
+
+    <div class="swiper-slide pb-14" ty-list-item="ignore">
+      <include file="@mol/card/card-minimal.html" />
+    </div>
+
+    <div class="swiper-slide pb-14" ty-list-item="ignore">
+      <include file="@mol/card/card-minimal.html" />
+    </div>
+  </div>
+
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+  <div class="swiper-pagination"></div>
+</div>
+
+<style>
+  .cards-minimal .swiper-slide {
+    width: clamp(300px, 30vw, 520px);
+  }
+</style>

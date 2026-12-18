@@ -1,0 +1,46 @@
+<!---
+  paragraph.html — section éditoriale bicolonne
+  Variables : kicker, titleH2, text, images
+  Usage : <include file="@mol/paragraph/paragraph.html" />
+-->
+<section title="paragraph"
+         class="container-c relative flex flex-wrap justify-between px-4 pt-10 md:pt-16 xl:pt-20 gap-6 md:gap-8 lg:gap-12 [&>*]:w-full lg:[&>*]:max-w-[calc((100%_-_2rem)_/_2)] xl:[&>*]:max-w-[calc((100%_-_3rem)_/_2)]">
+
+    <div class="w-full min-w-0 max-w-3xl flex-none space-y-text sm:min-w-sm sm:flex-1">
+        <include file="@icons/decorative/wave.svg" />
+        <include file="@mol/paragraph/content-h2.html"/>
+        <include file="@mol/list/features.html"/>
+        <include file="@at/button/btn.html"  class="btn-primary btn-lg"/>
+
+    </div>
+
+    <div ty-list="right" class="space-y-text md:ml-auto">
+
+        <!--- carousel -->
+        <div ty-list-item="medias">
+            <include file="@mol/swiper/swiper-caroussel.html"/>
+        </div>
+
+        <!--- content-h2 -->
+        <div ty-list-item="text" class="lg:first:mt-[88px]">
+            <include file="@mol/paragraph/content-h2.html"/>
+        </div>
+
+        <!--- faq -->
+        <div ty-list-item="faq" class="lg:first:mt-[88px]">
+            <include file="@mol/accordions/accordion-B.html"/>
+        </div>
+
+        <!--- download -->
+        <div ty-list-item="download"
+             class="space-y-text lg:first:mt-[88px] [&>details:nth-child(odd)]:bg-primary/25 [&>details:nth-child(even)]:bg-secondary [&>details:nth-child(even)_[data-download-group-icon]]:bg-secondary-content [&>details:nth-child(even)_[data-download-group-icon]]:text-secondary">
+            <include file="@mol/accordions/download.html"/>
+        </div>
+
+        <div ty-list-item="video">
+            <include file="@at/embed/video-4-3.html"/>
+        </div>
+
+    </div>
+
+</section>

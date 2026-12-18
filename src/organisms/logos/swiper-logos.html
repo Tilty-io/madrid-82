@@ -1,0 +1,47 @@
+﻿<!---
+  swiper-logos.html — Ticker de logos continu, N&B -> Couleur au hover
+  Variables : logos (logo, lien)
+-->
+<div title="swiper-logos"
+     x-data="ticker({ pixelsPerSecond: 45, pauseOnMouseEnter: true })"
+     class="h-48 overflow-hidden bg-base-100">
+  <div class="flex h-full w-max items-center gap-16 will-change-transform"
+       data-ticker-track
+       ty-list="logos"
+       ty-wy-direction="x"
+       ty-wy-align="middle center">
+    <slot name="slides">
+      <div class="flex h-full shrink-0 items-center justify-center" data-ticker-item ty-list-item="logoPartenaire">
+        <a href="#"
+           ty-href="lien"
+           class="flex items-center justify-center opacity-90 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0">
+          <img class="h-16 w-auto object-contain md:h-18"
+               src="https://media-gone-wild.tilty.io/logo?seed=logo-1"
+               ty-src="logo"
+               ty-alt="logo.description"
+               alt="Logo partenaire 1"
+               loading="lazy"
+               decoding="async" />
+        </a>
+      </div>
+      <div class="flex h-full shrink-0 items-center justify-center" data-ticker-item ty-list-item="ignore">
+        <a href="#" class="flex items-center justify-center opacity-90 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0">
+          <img class="h-16 w-auto object-contain md:h-18"
+               src="https://media-gone-wild.tilty.io/logo?seed=logo-2"
+               alt="Logo partenaire 2"
+               loading="lazy"
+               decoding="async" />
+        </a>
+      </div>
+      <div class="flex h-full shrink-0 items-center justify-center" data-ticker-item ty-list-item="ignore">
+        <a href="#" class="flex items-center justify-center opacity-90 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0">
+          <img class="h-16 w-auto object-contain md:h-18"
+               src="https://media-gone-wild.tilty.io/logo?seed=logo-3"
+               alt="Logo partenaire 3"
+               loading="lazy"
+               decoding="async" />
+        </a>
+      </div>
+    </slot>
+  </div>
+</div>

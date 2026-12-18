@@ -1,0 +1,30 @@
+.floating {
+  --floating-distance: 0.35rem;
+  --floating-duration: 5s;
+  --floating-delay: 0s;
+  --floating-easing: ease-in-out;
+
+  animation: floating-bob var(--floating-duration) var(--floating-easing) var(--floating-delay) infinite;
+  will-change: translate;
+}
+
+.floating--delayed {
+  --floating-delay: -2.5s;
+}
+
+@keyframes floating-bob {
+  0%, 100% {
+    translate: 0 calc(var(--floating-distance) * -2);
+  }
+
+  50% {
+    translate: 0 var(--floating-distance);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating {
+    animation: none;
+    translate: none;
+  }
+}

@@ -1,0 +1,203 @@
+<!---
+  hero-slider-info.html - Hero plein écran avec vidéo de fond et slider vertical d'informations
+  Variables : backgroundVideo, backgroundPoster, eyebrow, title, subtitle, ctaLabel, ctaHref, slides (header.logo, header.soustitre, header.titre, header.date, header.lieu, meta.href)
+  Usage : hero immersif avec fond vidéo, bouton classique et swiper vertical cliquable vers les pages liées.
+-->
+<section
+        title="hero-slider-info"
+        id="hero-slider-info"
+        class="is-top-hero relative isolate min-h-svh overflow-hidden bg-base-content text-base-100" ty-scope="hero">
+
+    <div data-speed="0.25" class="absolute inset-0 z-0 h-[120%] -top-[10%] w-full">
+        <video
+                class="absolute inset-0 h-full w-full object-cover"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="https://picsum.photos/id/1033/1920/1080.webp"
+                ty-bind:poster="backgroundPoster.resize(1920,1080)"
+                aria-hidden="true">
+            <source
+                    src="https://media-gone-wild.tilty.io/video?seed=rivage-info"
+                    ty-src="backgroundVideo"
+                    type="video/mp4"/>
+            <img
+                    src="https://picsum.photos/id/1033/1920/1080.webp"
+                    ty-src="backgroundPoster.resize(1920,1080)"
+                    alt=""
+                    aria-hidden="true"
+                    class="absolute inset-0 h-full w-full object-cover"/>
+        </video>
+    </div>
+
+    <div class="container-c relative z-10 flex min-h-svh items-center px-4 py-16 md:py-20 xl:py-24">
+        <div class="grid w-full items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(22rem,0.85fr)] xl:gap-16">
+            <div class="max-w-4xl space-y-8">
+                <div class="">
+                    <p class="caption text-base-100" ty-text="eyebrow">Syndicat mixte</p>
+
+                    <div class="">
+                        <div class="flex flex-wrap items-end gap-5">
+                            <h1 class="headline uppercase" ty-text="title">RIVAGE</h1>
+                            <span class="lead pb-2 text-base-100/90" aria-hidden="true">&amp;</span>
+                        </div>
+                        <p class="h1 max-w-3xl text-base-100 pt-6" ty-text="subtitle">La Maison de l'étang</p>
+                    </div>
+                </div>
+
+                <a href="#musee" ty-href="ctaHref" class="btn btn-primary btn-lg gap-2">
+                    <span ty-text="ctaLabel">Le musée</span>
+                    <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="20" $color="currentColor"/>
+                </a>
+            </div>
+
+            <div class="relative min-w-0 lg:border-l lg:border-base-100/35 lg:pl-12 xl:pl-16">
+                <div
+                        x-data="swiper({
+            direction: 'vertical',
+            loop: true,
+            slidesPerView: 1,
+            spaceBetween: 24,
+            speed: 750,
+            autoplay: {
+              delay: 4300,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true
+            },
+            on: {
+              init(swiper) {
+                swiper.slides.forEach((slide, index) => {
+                  const isActive = index === swiper.activeIndex;
+                  slide.tabIndex = isActive ? 0 : -1;
+                  slide.setAttribute('aria-hidden', String(!isActive));
+                });
+              },
+              slideChange(swiper) {
+                swiper.slides.forEach((slide, index) => {
+                  const isActive = index === swiper.activeIndex;
+                  slide.tabIndex = isActive ? 0 : -1;
+                  slide.setAttribute('aria-hidden', String(!isActive));
+                });
+              }
+            }
+          })"
+                        x-on:focusin="swiper?.autoplay?.stop()"
+                        x-on:focusout="if (!$el.contains($event.relatedTarget)) swiper?.autoplay?.start()"
+                        class="swiper h-[22rem] overflow-hidden md:h-[24rem] xl:h-[26rem]">
+                    <div class="swiper-wrapper" ty-list="slides">
+                        <a
+                                href="page-article.html"
+                                ty-list-item="slide"
+                                ty-href="meta.href"
+                                ty-bind:aria-label="'Découvrir : ' + header.titre"
+                                aria-label="Découvrir : Le printemps des garrigues"
+                                class="swiper-slide group flex !h-full flex-col justify-center gap-5 text-base-100 outline-none transition-colors hover:text-primary focus-visible:text-primary">
+
+
+                            <div class="flex h-full flex-col justify-center gap-4">
+                                <img
+                                        src="https://media-gone-wild.tilty.io/logo?seed=maison-etang"
+                                        ty-src="header.logo.resize(240,240)"
+                                        ty-alt="header.logo.description"
+                                        ty-if="header.logo"
+                                        alt="Logo"
+                                        class="h-auto w-16 object-contain brightness-0 invert md:w-20"
+                                        loading="lazy"
+                                        decoding="async"/>
+                                <p class="caption text-base-100/80" ty-text="header.soustitre">Ballade nature</p>
+                                <h2 class="h2 max-w-md text-base-100" ty-html="header.titre">Le printemps des
+                                    garrigues</h2>
+                                <div class="flex flex-wrap gap-5 text-base-100/85">
+                                    <div class="inline-flex items-center gap-2" ty-if="header.date">
+                                        <include file="@comp/icon.html" $icon="lucide/calendar.svg" $size="20"
+                                                 $color="currentColor"/>
+                                        <span class="caption text-base-100/80" ty-text="header.date">17 mai</span>
+                                    </div>
+                                    <div class="inline-flex items-center gap-2" ty-if="header.lieu">
+                                        <include file="@comp/icon.html" $icon="lucide/map-pin.svg" $size="20"
+                                                 $color="currentColor"/>
+                                        <span class="caption text-base-100/80" ty-text="header.lieu">Ouziol</span>
+                                    </div>
+                                </div>
+                                <span class="mt-2 flex h-12 w-12 items-center justify-center rounded-full border border-base-100/35 text-base-100 transition-colors group-hover:border-primary group-hover:text-primary group-focus-visible:border-primary group-focus-visible:text-primary"
+                                      aria-hidden="true">
+                                    <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="24" $color="currentColor"/>
+                                </span>
+                            </div>
+
+
+                        </a>
+
+                        <a
+                                href="#sentier-lagune"
+                                ty-list-item="ignore"
+                                aria-label="Découvrir : Le sentier de la lagune"
+                                class="swiper-slide group flex !h-full flex-col justify-center gap-5 text-base-100 outline-none transition-colors hover:text-primary focus-visible:text-primary">
+                            <div class="flex h-full flex-col justify-center gap-4">
+                                <img
+                                        src="https://media-gone-wild.tilty.io/logo?seed=sentier-lagune"
+                                        alt="Logo"
+                                        class="h-auto w-16 object-contain brightness-0 invert md:w-20"
+                                        loading="lazy"
+                                        decoding="async"/>
+                                <p class="caption text-base-100/80">Visite guidée</p>
+                                <h2 class="h2 max-w-md text-base-100">Le sentier de la lagune</h2>
+                                <div class="flex flex-wrap gap-5 text-base-100/85">
+                                    <div class="inline-flex items-center gap-2">
+                                        <include file="@comp/icon.html" $icon="lucide/calendar.svg" $size="20"
+                                                 $color="currentColor"/>
+                                        <span class="caption text-base-100/80">24 mai</span>
+                                    </div>
+                                    <div class="inline-flex items-center gap-2">
+                                        <include file="@comp/icon.html" $icon="lucide/map-pin.svg" $size="20"
+                                                 $color="currentColor"/>
+                                        <span class="caption text-base-100/80">Maison de l'étang</span>
+                                    </div>
+                                </div>
+                                <span class="mt-2 flex h-12 w-12 items-center justify-center rounded-full border border-base-100/35 text-base-100 transition-colors group-hover:border-primary group-hover:text-primary group-focus-visible:border-primary group-focus-visible:text-primary"
+                                      aria-hidden="true">
+                                    <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="24" $color="currentColor"/>
+                                </span>
+                            </div>
+                        </a>
+
+                        <a
+                                href="#oiseaux-rivage"
+                                ty-list-item="ignore"
+                                aria-label="Découvrir : Les oiseaux du rivage"
+                                class="swiper-slide group flex !h-full flex-col justify-center gap-5 text-base-100 outline-none transition-colors hover:text-primary focus-visible:text-primary">
+                            <div class="flex h-full flex-col justify-center gap-4">
+                                <img
+                                        src="https://media-gone-wild.tilty.io/logo?seed=oiseaux-rivage"
+                                        alt="Logo"
+                                        class="h-auto w-16 object-contain brightness-0 invert md:w-20"
+                                        loading="lazy"
+                                        decoding="async"/>
+                                <p class="caption text-base-100/80">Observation</p>
+                                <h2 class="h2 max-w-md text-base-100">Les oiseaux du rivage</h2>
+                                <div class="flex flex-wrap gap-5 text-base-100/85">
+                                    <div class="inline-flex items-center gap-2">
+                                        <include file="@comp/icon.html" $icon="lucide/calendar.svg" $size="20"
+                                                 $color="currentColor"/>
+                                        <span class="caption text-base-100/80">7 juin</span>
+                                    </div>
+                                    <div class="inline-flex items-center gap-2">
+                                        <include file="@comp/icon.html" $icon="lucide/map-pin.svg" $size="20"
+                                                 $color="currentColor"/>
+                                        <span class="caption text-base-100/80">Étang de l'Or</span>
+                                    </div>
+                                </div>
+                                <span class="mt-2 flex h-12 w-12 items-center justify-center rounded-full border border-base-100/35 text-base-100 transition-colors group-hover:border-primary group-hover:text-primary group-focus-visible:border-primary group-focus-visible:text-primary"
+                                      aria-hidden="true">
+                                    <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="24" $color="currentColor"/>
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

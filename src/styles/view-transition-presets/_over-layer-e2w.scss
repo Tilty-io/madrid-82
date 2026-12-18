@@ -1,0 +1,23 @@
+/* ── Preset : over-layer-e2w — volet coloré est → ouest ────────────────────── */
+@use './shared';
+
+::view-transition { background-color: var(--color-neutral-0); }
+
+@keyframes vt-over-e2w-old {
+  from { clip-path: inset(0 0% 0 0); }
+  to   { clip-path: inset(0 0% 0 100%); }
+}
+@keyframes vt-over-e2w-new {
+  from { clip-path: inset(0 100% 0 0%); }
+  to   { clip-path: inset(0 0% 0 0%); }
+}
+
+::view-transition-old(root) {
+  animation: vt-over-e2w-old var(--vt-duration) ease-in forwards,
+             vt-darken         var(--vt-duration) ease-in forwards;
+}
+::view-transition-new(root) {
+  animation: vt-over-e2w-new var(--vt-duration) ease-out both;
+  animation-delay: calc(var(--vt-duration) + var(--vt-pause-duration));
+}
+

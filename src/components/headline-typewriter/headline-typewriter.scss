@@ -1,0 +1,68 @@
+.headline-typewriter {
+  overflow: visible;
+}
+
+.headline-typewriter__title {
+  margin: 0;
+}
+
+.headline-typewriter__accent {
+  display: block;
+  inline-size: clamp(9rem, 20vw, 19rem);
+  margin-block-start: .25em;
+  margin-inline: auto;
+}
+
+.headline-typewriter__accent svg {
+  display: block;
+  inline-size: 100%;
+}
+
+.headline-typewriter__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.headline-typewriter__line--primary {
+  display: block;
+}
+
+.headline-typewriter__primary-copy {
+  white-space: nowrap;
+}
+
+.headline-typewriter__field {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  block-size: calc(1lh + .1em);
+  min-inline-size: .85em;
+  align-items: stretch;
+  margin-block: -.04em;
+  padding-inline: .04em;
+  padding-block-start: .04em;
+  padding-block-end: .14em;
+  vertical-align: top;
+  background:
+    repeating-linear-gradient(to right, var(--color-level-5) 0 .5rem, transparent .5rem .75rem) top / 100% .0625rem no-repeat,
+    repeating-linear-gradient(to right, var(--color-level-5) 0 .5rem, transparent .5rem .75rem) bottom / 100% .0625rem no-repeat,
+    repeating-linear-gradient(to bottom, var(--color-level-5) 0 .5rem, transparent .5rem .75rem) left / .0625rem 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--color-level-5) 0 .5rem, transparent .5rem .75rem) right / .0625rem 100% no-repeat;
+}
+
+.headline-typewriter__cursor {
+  align-self: flex-end;
+  block-size: calc(1lh - .16em);
+  display: inline-block;
+  inline-size: .016em;
+  margin-inline-start: .07em;
+  transform: translateY(.03em);
+}
+
+.headline-typewriter__menu {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 .75rem 2.5rem color-mix(in srgb, var(--color-neutral-900) 45%, transparent);
+}

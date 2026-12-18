@@ -1,0 +1,55 @@
+<!---
+  sticky-aside.html — Wrapper avec navigation latérale sticky et contenu défilant
+  Usage : <include file="@org/stickies/sticky-aside.html" />
+-->
+
+<section class="grid items-start gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.5fr)]">
+    <aside class="lg:sticky lg:top-8">
+        <div class="card bg-base-200 shadow-sm">
+            <div class="card-body">
+                <p class="label">Sommaire</p>
+                <h2 class="h5">Explorer le contenu</h2>
+                <nav class="flex flex-col gap-1" aria-label="Sommaire de la démonstration sticky">
+                    <a class="btn btn-ghost btn-sm justify-start font-normal" href="#sticky-introduction">Introduction</a>
+                    <a class="btn btn-ghost btn-sm justify-start font-normal" href="#sticky-approach">Approche</a>
+                    <a class="btn btn-ghost btn-sm justify-start font-normal" href="#sticky-details">Détails</a>
+                    <a class="btn btn-ghost btn-sm justify-start font-normal" href="#sticky-conclusion">Conclusion</a>
+                </nav>
+            </div>
+        </div>
+    </aside>
+
+    <div class="space-y-8">
+        <article id="sticky-introduction" class="card min-h-80 scroll-mt-8 border border-base-300 bg-base-100">
+            <div class="card-body justify-center">
+                <p class="label text-primary">Introduction</p>
+                <h3 class="h4">Un repère qui accompagne la lecture</h3>
+                <p class="p">Le sommaire reste accessible pendant que le contenu principal défile. La navigation conserve ainsi son contexte sans masquer les informations importantes.</p>
+            </div>
+        </article>
+
+        <article id="sticky-approach" class="card min-h-80 scroll-mt-8 border border-base-300 bg-base-100">
+            <div class="card-body justify-center">
+                <p class="label text-primary">Approche</p>
+                <h3 class="h4">Une structure adaptée aux contenus longs</h3>
+                <p class="p">La colonne latérale utilise le positionnement sticky à partir des grands écrans. Sur mobile, elle reprend naturellement sa place dans le flux de la page.</p>
+            </div>
+        </article>
+
+        <article id="sticky-details" class="card min-h-80 scroll-mt-8 border border-base-300 bg-base-100">
+            <div class="card-body justify-center">
+                <p class="label text-primary">Détails</p>
+                <h3 class="h4">Des ancres pour naviguer rapidement</h3>
+                <p class="p">Chaque entrée du sommaire mène directement à une zone du contenu. Le décalage de défilement préserve une marge confortable au-dessus de la section ciblée.</p>
+            </div>
+        </article>
+
+        <article id="sticky-conclusion" class="card min-h-80 scroll-mt-8 border border-base-300 bg-base-100">
+            <div class="card-body justify-center">
+                <p class="label text-primary">Conclusion</p>
+                <h3 class="h4">Un wrapper simple à réutiliser</h3>
+                <p class="p">Cette composition convient aux articles, documentations, fiches détaillées et pages éditoriales qui nécessitent un accès permanent à leur navigation interne.</p>
+            </div>
+        </article>
+    </div>
+</section>

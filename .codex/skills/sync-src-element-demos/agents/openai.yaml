@@ -1,0 +1,4 @@
+interface:
+  display_name: "Synchroniser les démos"
+  short_description: "Synchronise élément, catalogue et page de démo"
+  default_prompt: "Use $sync-src-element-demos pour ajouter un élément HTML dans src et synchroniser son catalogue _all.html et sa page de démo."

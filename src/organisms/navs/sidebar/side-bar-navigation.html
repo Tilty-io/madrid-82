@@ -1,0 +1,121 @@
+<!-- Navigation partagée : liste Tilty polymorphe avec catégories imbriquées. -->
+<nav class="w-full" aria-label="Sommaire">
+    <ul class="flex flex-col gap-1" ty-list="items" ty-wy-direction="y" ty-wy-align="top right">
+        <li class="label pb-2 pt-5 first:pt-0"
+            ty-list-item="title"
+            ty-text="this">Quick Start</li>
+
+        <li ty-list-item="link" ty-wy-ignore="children">
+            <a href="#templates"
+               ty-href="page.meta.href"
+               x-on:click="closeMobileDrawer()"
+               class="group -mx-4 flex min-h-11 items-center gap-3 px-4 py-2 text-level-8 transition-colors hover:bg-primary-2 hover:text-primary-400">
+                <img ty-if="image"
+                     ty-src="image.resize(24,24)"
+                     ty-alt="image.description"
+                     src="https://media-gone-wild.tilty.io/logo?seed=side-bar-template"
+                     alt="Icône Templates"
+                     width="24"
+                     height="24"
+                     class="size-6 shrink-0 object-contain" />
+                <span class="p-sm" ty-text="page.meta.name">Templates</span>
+            </a>
+        </li>
+
+        <li ty-list-item="category">
+            <details class="group/category">
+                <summary class="-mx-4 flex min-h-11 cursor-pointer list-none items-center gap-3 border-l-4 border-transparent py-2 pl-3 pr-4 text-level-8 transition-colors hover:bg-primary-2 hover:text-primary-400 group-open/category:border-primary-400 group-open/category:text-primary-400 [&::-webkit-details-marker]:hidden">
+                    <img ty-if="image"
+                         ty-src="image.resize(24,24)"
+                         ty-alt="image.description"
+                         src="https://media-gone-wild.tilty.io/logo?seed=side-bar-attributes"
+                         alt="Icône Attributs"
+                         width="24"
+                         height="24"
+                         class="size-6 shrink-0 object-contain" />
+                    <span class="p-sm" ty-text="label">Attributs</span>
+                    <span class="ml-auto transition-transform duration-200 group-open/category:rotate-90" aria-hidden="true">
+                        <include file="@comp/icon.html" $icon="lucide/chevron-right.svg" $size="18" $color="currentColor" />
+                    </span>
+                </summary>
+
+                <div class="ml-6">
+                    <ul class="flex flex-col gap-1 py-1" ty-list="items" ty-wy-direction="y" ty-wy-align="top right">
+                        <li ty-list-item="link" ty-wy-ignore="children">
+                            <a href="#overview"
+                               ty-href="page.meta.href"
+                               x-on:click="closeMobileDrawer()"
+                               class="-ml-6 flex min-h-10 items-center gap-3 py-2 pl-6 text-level-8 transition-colors hover:bg-primary-2 hover:text-primary-400">
+                                <img ty-if="image"
+                                     ty-src="image.resize(20,20)"
+                                     ty-alt="image.description"
+                                     src="https://media-gone-wild.tilty.io/logo?seed=side-bar-overview"
+                                     alt="Icône Présentation"
+                                     width="20"
+                                     height="20"
+                                     class="size-5 shrink-0 object-contain" />
+                                <span class="p-xs" ty-text="page.meta.name">Présentation</span>
+                            </a>
+                        </li>
+
+                        <li ty-list-item="subCategory">
+                            <details class="group/sub-category">
+                                <summary class="-ml-6 flex min-h-10 cursor-pointer list-none items-center gap-3 py-2 pl-6 text-level-8 transition-colors hover:bg-primary-2 hover:text-primary-400 group-open/sub-category:text-primary-400 [&::-webkit-details-marker]:hidden">
+                                    <img ty-if="image"
+                                         ty-src="image.resize(20,20)"
+                                         ty-alt="image.description"
+                                         src="https://media-gone-wild.tilty.io/logo?seed=side-bar-text"
+                                         alt="Icône Texte"
+                                         width="20"
+                                         height="20"
+                                         class="size-5 shrink-0 object-contain" />
+                                    <span class="p-xs" ty-text="label">Text</span>
+                                    <span class="ml-auto transition-transform duration-200 group-open/sub-category:rotate-90" aria-hidden="true">
+                                        <include file="@comp/icon.html" $icon="lucide/chevron-right.svg" $size="16" $color="currentColor" />
+                                    </span>
+                                </summary>
+
+                                <div class="ml-2 border-l border-level-4 pl-3">
+                                    <ul class="flex flex-col gap-1 py-1" ty-list="links" ty-wy-direction="y" ty-wy-align="top right">
+                                        <li ty-list-item="link" ty-wy-ignore="children">
+                                            <a href="#text-simple"
+                                               ty-href="page.meta.href"
+                                               x-on:click="closeMobileDrawer()"
+                                               class="-ml-3 flex min-h-10 items-center gap-3 py-2 pl-3 text-level-8 transition-colors hover:bg-primary-2 hover:text-primary-400">
+                                                <img ty-if="image"
+                                                     ty-src="image.resize(18,18)"
+                                                     ty-alt="image.description"
+                                                     src="https://media-gone-wild.tilty.io/logo?seed=side-bar-text-simple"
+                                                     alt="Icône Texte simple"
+                                                     width="18"
+                                                     height="18"
+                                                     class="size-[1.125rem] shrink-0 object-contain" />
+                                                <span class="p-xs" ty-text="page.meta.name">Text simple</span>
+                                            </a>
+                                        </li>
+                                        <li ty-list-item="ignore">
+                                            <a href="#richtext"
+                                               x-on:click="closeMobileDrawer()"
+                                               class="-ml-3 flex min-h-10 items-center py-2 pl-3 text-primary-400 transition-colors hover:bg-primary-2">
+                                                <span class="p-xs">Richtext</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </details>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+        </li>
+
+        <li ty-list-item="ignore">
+            <a href="#configuration"
+               x-on:click="closeMobileDrawer()"
+               class="-mx-4 flex min-h-11 items-center gap-3 px-4 py-2 text-level-8 transition-colors hover:bg-primary-2 hover:text-primary-400">
+                <include file="@comp/icon.html" $icon="lucide/layout-template.svg" $size="24" $color="currentColor" />
+                <span class="p-sm">Configuration</span>
+            </a>
+        </li>
+    </ul>
+</nav>

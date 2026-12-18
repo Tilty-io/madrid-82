@@ -1,0 +1,29 @@
+<!---
+  mega-menu-actions.html — Actions responsive partagées des navigations à méga menu
+  Variables Tilty : globals.nav.cta
+  Slot : contrôle d’ouverture du menu mobile
+-->
+<div class="navbar-end ml-auto w-auto flex-none gap-2" ty-scope="cta" ty-wy-ignore="children">
+    <div class="contents">
+        <div class="hidden lg:contents">
+            <a href="#"
+               class="btn btn-outline btn-lg gap-2"
+               aria-label="Contact"
+               ty-href="link"
+               ty-bind:aria-label="label">
+                <include file="@comp/icon.html" $icon="lucide/message-circle.svg" $size="22" />
+                <span ty-text="label">Contact</span>
+
+            </a>
+        </div>
+        <a href="#"
+           class="btn btn-ghost btn-circle lg:hidden"
+           aria-label="Contact"
+           ty-href="link"
+           ty-bind:aria-label="label">
+            <include file="@comp/icon.html" $icon="lucide/message-circle.svg" $size="22" />
+        </a>
+    </div>
+
+    <slot />
+</div>

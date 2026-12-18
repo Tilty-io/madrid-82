@@ -1,0 +1,102 @@
+<!---
+  nav-links-logo.html — Navbar 2 lignes desktop / 1 ligne mobile, burger mobile uniquement
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Usage : copier ce bloc en haut de page, remplacer les liens.
+  Requiert : composant Alpine.js `navScrolled` (enregistré dans main.js).
+  Desktop : ligne 1 = nav centrée (sans burger) | ligne 2 = logo grand centré.
+  Mobile  : fixed, disparaît au scroll bas, réapparaît au scroll haut. Burger visible + rideau plein écran.
+-->
+<div title="nav-links-logo"
+     ty-scope="globals.nav"
+     x-data="navScrolled" class="is-fixed-nav"
+     x-effect="document.body.classList.toggle('overflow-hidden', drawerOpen === true)">
+
+    <header class="fixed top-0 left-0 w-full z-50 bg-base-100 transition-all duration-300 ease-in-out"
+            x-bind:class="{ '-translate-y-full': isHidden }">
+        <div class="container-c">
+
+            <!--- Desktop ligne 1 : nav centrée -->
+            <div class="hidden lg:flex items-center justify-center py-2">
+                <nav>
+                    <ul class="menu menu-horizontal gap-1 px-0" ty-list="mainNav" ty-wy-direction="x" ty-wy-align="bottom center" ty-wy-offset="0 20">
+                        <li ty-list-item="link" ty-wy-ignore="children" >
+                            <a href="#" class="p-sm rounded-btn font-medium hover:underline underline-offset-4 hover:bg-transparent hover:text-inherit"
+                               ty-href="link"
+                               ty-text="label"
+                            >Programme</a>
+                        </li>
+                        <li ty-list-item="ignore"><a href="#" class="p-sm rounded-btn font-medium hover:underline underline-offset-4 hover:bg-transparent hover:text-inherit">Artistes</a></li>
+                        <li ty-list-item="ignore"><a href="#" class="p-sm rounded-btn font-medium hover:underline underline-offset-4 hover:bg-transparent hover:text-inherit">Infos pratiques</a></li>
+                        <li ty-list-item="ignore"><a href="#" class="p-sm rounded-btn font-medium hover:underline underline-offset-4 hover:bg-transparent hover:text-inherit">Actualités</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!--- Desktop ligne 2 : logo grand centré -->
+            <div class="hidden lg:flex justify-center py-6" ty-scope="logo" ty-wy-ignore="children">
+                <a href="#" ty-href="link" class="hover:opacity-80 transition-opacity">
+                    <img ty-src="image" src="https://media-gone-wild.tilty.io/logo?id=716bd7c908c5" alt="logo" class="h-20 w-auto" />
+                </a>
+            </div>
+
+            <!--- Mobile : logo centré + burger à droite -->
+            <div class="flex lg:hidden items-center py-3 px-3">
+
+                <!--- Colonne centre : logo parfaitement centré -->
+                <div class="flex justify-center w-full">
+                    <a ty-href="logo.link" href="#" class="hover:opacity-80 transition-opacity">
+                        <img ty-src="logo.image" src="https://media-gone-wild.tilty.io/logo?id=716bd7c908c5" alt="logo"
+                             class="h-10 w-auto max-w-full object-contain" />
+                    </a>
+                </div>
+                <!--- Colonne droite : burger -->
+                <div class="flex justify-end items-center gap-1">
+                    <include file="@at/snippet/burger-swing-circle.html"
+                             x-bind:class="{ 'is-opened': drawerOpen === true, 'is-closed': drawerOpen === false }"
+                             x-on:click="toggleDrawer()" />
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!--- Rideau plein écran — glisse depuis le haut -->
+    <div class="fixed inset-0 z-40 bg-base-100 text-base-content overflow-y-auto" data-lenis-prevent
+         x-show="drawerOpen === true"
+         x-effect="!drawerOpen && ($el.scrollTop = 0)"
+         x-transition:enter="transition-[clip-path] duration-700 ease-in-out"
+         x-transition:enter-start="[clip-path:inset(0_0_100%_0)]"
+         x-transition:enter-end="[clip-path:inset(0_0_0%_0)]"
+         x-transition:leave="transition-[clip-path] duration-500 ease-in-out"
+         x-transition:leave-start="[clip-path:inset(0_0_0%_0)]"
+         x-transition:leave-end="[clip-path:inset(0_0_100%_0)]"
+         x-cloak>
+        <div class="container mx-auto px-6 pt-28 pb-8 min-h-full flex flex-col">
+
+            <div class="flex-1 flex flex-col justify-center gap-3">
+
+                <!-- Reprise des liens desktop dans le rideau -->
+                <ul class="flex-1 flex flex-col items-center justify-center gap-3 lg:hidden"
+                    data-reveal="stagger.random"
+                    data-reveal-preset="fadeBlur"
+                    data-reveal-stagger="0.1"
+                    data-reveal-delay="0.25"
+                    data-reveal-duration="0.5"
+                    ty-list="mainNav">
+                    <li ty-list-item="link" ty-wy-ignore="children">
+                        <a href="#" class="h1 hover:text-primary transition-colors"
+                           ty-href="link"
+                           ty-text="label"
+                        >Programme</a>
+                    </li>
+                    <li ty-list-item="ignore"><a href="#" class="h1 hover:text-primary transition-colors">Artistes</a></li>
+                    <li ty-list-item="ignore"><a href="#" class="h1 hover:text-primary transition-colors">Infos pratiques</a></li>
+                    <li ty-list-item="ignore"><a href="#" class="h1 hover:text-primary transition-colors">Actualités</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+

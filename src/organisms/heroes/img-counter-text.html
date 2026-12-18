@@ -1,0 +1,28 @@
+<!---
+  img-counter-text.html — Bloc de contenu avec image, compteur, texte et actions
+  Usage : <include file="@org/heroes/img-counter-text.html" />
+-->
+<div class="bg-base-200">
+    <section title="img-counter-text" id="img-counter-text" class="container-c py-16 md:py-32">
+        <div class="flex flex-col items-center gap-12 lg:flex-row lg:gap-24">
+            <div class="relative lg:w-1/2">
+                <img src="https://picsum.photos/id/64/800/1000.webp" alt="Portrait de l'artiste" class="aspect-4/5 w-full rounded-2xl object-cover shadow-xl">
+                <div class="absolute -right-6 -bottom-6 hidden max-w-[200px] rounded-xl bg-primary p-6 text-primary-content shadow-lg md:block">
+                    <p class="h5">15+</p>
+                    <p class="p-sm font-medium">Années d'expérience</p>
+                </div>
+            </div>
+
+            <div class="space-y-6 lg:w-1/2">
+                <div class="caption mb-2 inline-block rounded-full bg-base-300 px-4 py-1.5">Photographe</div>
+                <h1 class="h1">Sarah Jenkins</h1>
+                <p class="lead text-base-content/80">Spécialisée dans la photographie argentique, Sarah capture l'essence brute des paysages urbains à travers le monde.</p>
+                <p class="p">Son travail a été exposé dans plus de 20 galeries internationales, remportant plusieurs prix prestigieux. Elle explore la relation entre l'architecture brutaliste et la nature qui tente de reprendre ses droits au sein de ces structures de béton.</p>
+
+                <div class="flex gap-4 pt-6">
+                    <a href="#portfolio" class="btn btn-primary">Voir le portfolio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

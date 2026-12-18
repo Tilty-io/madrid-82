@@ -1,0 +1,52 @@
+<!---
+  parallax-2-imgs.html — Duo d'images décalées verticalement avec légende
+  Usage : <include file="@org/grids/parallax-2-imgs.html" />
+  ─────────────────────────────────────────────────────────────────────────
+  Composition : 2 images portrait, la droite décalée vers le bas. Remplacer les URLs, alt et légendes.
+  Variables : image gauche, image droite, légende gauche, légende droite.
+-->
+<div title="parallax-2-imgs" class="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10 mx-auto">
+
+  <!-- Image gauche — ratio libre, dépend des dimensions du média -->
+  <figure class="flex flex-col gap-3" data-reveal="zoomIn">
+    <a href="https://picsum.photos/id/500/2000/2000.webp" class="lightbox block overflow-hidden rounded-2xl md:rounded-box bg-neutral" data-gallery="parallax-2-imgs">
+      <!-- div parallaxe : pas de ratio imposé, l'image définit la hauteur -->
+      <div data-speed="0.5" class="w-full">
+        <!-- img hover : transform indépendant du parallaxe -->
+        <img
+          src="https://picsum.photos/id/500/500/500.webp"
+          alt="Château rose — vue d'ensemble"
+          class="w-full h-auto transition duration-500 scale-130 -top-[15%] hover:scale-120"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </a>
+    <figcaption class="caption text-base-content/60">Château rose — huile sur toile — 105×88cm — 2023</figcaption>
+  </figure>
+
+
+  <!-- Image droite — ratio libre, dépend des dimensions du média -->
+  <figure class="flex flex-col gap-3 mt-16 md:mt-24" data-reveal="zoomIn">
+    <a href="https://picsum.photos/id/600/2000/2000.webp" class="lightbox block overflow-hidden rounded-2xl md:rounded-box bg-neutral" data-gallery="parallax-2-imgs">
+      <!-- div parallaxe : pas de ratio imposé, l'image définit la hauteur -->
+      <div data-speed="0.5" class="w-full">
+        <!-- img hover : transform indépendant du parallaxe -->
+        <img
+                src="https://picsum.photos/id/600/300/500.webp"
+                alt="Château rose — vue d'ensemble"
+                class="w-full h-auto transition duration-500 scale-130 -top-[15%] hover:scale-120"
+                loading="lazy"
+                decoding="async"
+        />
+      </div>
+    </a>
+    <figcaption class="caption text-base-content/60">Château rose — huile sur toile — 105×88cm — 2023</figcaption>
+  </figure>
+
+
+
+
+
+
+</div>

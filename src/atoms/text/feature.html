@@ -1,0 +1,12 @@
+<!---
+  feature.html — Élément d’une liste de caractéristiques
+  Usage : <include file="@at/text/feature.html" />
+  Variables : $color (défaut : var(--color-primary))
+-->
+
+<div class="flex items-center gap-3">
+    <div class="shrink-0">
+        <include file="@comp/icon.html" $icon="lucide/circle-check-big.svg" $size="18"  $color="{{$color=var(--color-primary)}}"/>
+    </div>
+    <div class="p" ty-html="feature">Lorem ipsum dolor sit amet</div>
+</div>

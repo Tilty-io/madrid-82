@@ -1,0 +1,32 @@
+<!---
+  footer-project.html — Appel à projet Tilty, dévoilé sous le contenu au défilement.
+  Le lien et son libellé reprennent globals.nav.cta, comme la navigation principale.
+  Sans JavaScript, en mode Édition ou avec mouvements réduits, le footer reste dans le flux.
+-->
+<footer class="footer-project" x-data="footerReveal" x-on:focusin="revealFocusedLink()">
+    <div class="footer-project__panel" x-ref="panel">
+        <div class="container-c py-6 md:py-10">
+            <a href="https://futur.tilty.app/tilty-134-n941p78q/fr/contact.ty31.html?tyHtmlContext=preview&amp;tyIncludeDrafts=0"
+               ty-href="globals.nav.cta.link"
+               class="footer-project__card"
+               aria-label="Parlons de votre projet — Demander une démo">
+                <div class="flex items-center justify-between gap-6">
+                    <span class="label">Un site à votre image, un CMS sur-mesure.</span>
+                    <span class="footer-project__arrow" aria-hidden="true">
+                        <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="32" />
+                    </span>
+                </div>
+
+                <div class="footer-project__content">
+                    <h2 class="headline">Parlons de<br />votre projet<span class="footer-project__dot">.</span></h2>
+                    <span class="footer-project__cta p">
+                        <span ty-text="globals.nav.cta.label">Demander une démo</span>
+                        <span aria-hidden="true">
+                            <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="24" />
+                        </span>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </div>
+</footer>

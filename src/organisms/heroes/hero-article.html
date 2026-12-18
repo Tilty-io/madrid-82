@@ -1,0 +1,68 @@
+<!---
+hero-article.html — Hero visuel avec panneau titre en chevauchement
+  ───────────────────────────────────────────────────────────────
+  Variables : image (avec description), soustitre, titre, date, lieu
+  Usage : idéal en tête de page article avec un visuel fort et un titre éditorial.
+-->
+<section title="hero-article" id="hero-e" class="bg-base-100 relative">
+    <div class="relative overflow-hidden pb-16 pt-8 sm:pt-10 md:pb-24 md:pt-12">
+
+
+        <div class="container-c relative z-10">
+            <figure class="relative mx-auto aspect-[1284/772] w-full max-w-[80.25rem] overflow-hidden rounded-tr-[4rem] bg-base-200">
+                <img src="https://picsum.photos/id/219/1600/960.webp"
+                     ty-src="image.resize(1600,960)"
+                     ty-alt="image.description"
+                     alt="Visuel de la page"
+                     class="h-full w-full object-cover"
+                     loading="lazy"
+                     decoding="async"/>
+
+            </figure>
+        </div>
+
+        <div class="container-b -mt-14 sm:-mt-16 md:-mt-24 relative z-10" >
+            <figcaption
+                    ty-if="image.description"
+                    ty-text="image.description"
+                    class=" absolute top-[-32px] z-10 px-4 text-primary-content [text-shadow:0_1px_3px_var(--color-base-content)] sm:bottom-24 md:bottom-28">
+                Légende du visuel
+            </figcaption>
+            <div class="bg-base-100 rounded-tr-[4rem] px-4 pt-10 sm:pt-20 md:pt-30">
+
+                <div class="container-a space-y-text" ty-scope="header">
+
+                    <div class="flex items-start justify-between gap-6">
+
+                        <div class="space-y-5">
+
+                            <h2 class="h2 min-w-0 text-primary" ty-html="soustitre">Le soustitre de la page</h2>
+                            <h1 class="headline" ty-html="titre">Le titre de la page</h1>
+                        </div>
+                        <img
+                                src="https://media-gone-wild.tilty.io/logo?seed=maison-etang"
+                                ty-src="logo.resize(240,240)"
+                                ty-alt="logo.description"
+                                ty-if="logo"
+                                alt="Logo"
+                                class="h-auto w-16 shrink-0 object-contain md:w-20"
+                                loading="lazy"
+                                decoding="async"/>
+                    </div>
+
+                    <div class="flex gap-4 mt-3">
+                        <div class="flex gap-2" ty-if="date">
+                            <include file="@comp/icon.html" $icon="lucide/calendar.svg" $size="24"
+                                     $color="currentColor"/>
+                            <h3 class="lead" ty-text="date">Date</h3>
+                        </div>
+                        <div class="flex gap-2" ty-if="lieu">
+                            <include file="@comp/icon.html" $icon="lucide/map-pin.svg" $size="24"
+                                     $color="currentColor"/>
+                            <h3 class="lead" ty-text="lieu">Lieu</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>

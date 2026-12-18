@@ -1,0 +1,15 @@
+<!---
+  burger-cross.html — Burger → X avec rotation du bouton + cercle SVG qui se dessine
+  Source : https://grafikart.fr/demo/CSS3/hamburger/index.html (menu-icon-cross)
+  Usage : placer dans un conteneur coloré. Hérite de currentColor pour les barres et le trait SVG.
+-->
+<div title="burger-cross" class="burger-button menu-icon-cross"
+     x-data="{ open: null }"
+     x-on:click="open = open === null ? true : !open"
+     x-bind:class="{ 'is-opened': open === true, 'is-closed': open === false }"
+     role="button"
+     aria-label="Menu">
+  <span></span>
+  <include file="@icons/snippet/burger-circle.svg" />
+</div>
+

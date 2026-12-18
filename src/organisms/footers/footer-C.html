@@ -1,0 +1,104 @@
+<!---
+  footer-C.html — Footer éditorial : CTA newsletter + colonnes liens + bande copyright
+  ──────────────────────────────────────────────────────────────────────────────────────
+  Usage : remplacer le texte de l'accroche newsletter, les colonnes de liens et le nom.
+  Le formulaire newsletter est purement HTML — à brancher sur votre service d'emailing.
+-->
+<footer title="footer-C" class="bg-neutral text-neutral-content">
+
+  <!-- Bloc newsletter -->
+  <div class="border-b border-neutral-content/10">
+    <div class="container mx-auto px-6 py-12 flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-16">
+
+      <div class="flex-1 space-y-2 text-center md:text-left">
+        <h2 class="h4" data-reveal="maskUp" data-reveal-duration="0.7">Restez dans la boucle</h2>
+        <p class="p-sm text-neutral-content/70 max-w-md" data-reveal="fadeUp" data-reveal-delay="0.1">
+          Recevez nos dernières actualités, offres et inspirations directement dans votre boîte mail.
+        </p>
+      </div>
+
+      <!-- Formulaire newsletter -->
+      <form class="flex w-full max-w-md gap-2" action="#" method="POST"
+        data-reveal="fadeLeft" data-reveal-delay="0.15" data-reveal-duration="0.7">
+        <label class="sr-only" for="newsletter-email-c">Votre adresse e-mail</label>
+        <input
+          id="newsletter-email-c"
+          type="email"
+          name="email"
+          placeholder="votre@email.fr"
+          required
+          class="input input-bordered flex-1 bg-neutral-content/10 border-neutral-content/20 text-neutral-content placeholder:text-neutral-content/40 focus:border-primary"
+        />
+        <button type="submit" class="btn btn-primary gap-2">
+          <include file="@comp/icon.html" $icon="lucide/send.svg" $size="16" $color="currentColor" />
+          <span class="hidden sm:inline">S'inscrire</span>
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Colonnes de liens -->
+  <div class="container mx-auto px-6 py-10">
+    <div class="footer sm:footer-horizontal">
+
+      <!-- Brand -->
+      <div class="space-y-4" data-reveal="fadeUp" data-reveal-delay="0.05">
+        <a href="/" ty-href="globals.nav.logo.link">
+          <img src="https://media-gone-wild.tilty.io/logo"
+               ty-src="globals.nav.logo.image.resize(600,300)"
+               alt="Logo" class="h-8 w-auto brightness-0 invert" />
+        </a>
+        <p class="p-sm text-neutral-content/60 max-w-xs">
+          Créateurs d'expériences mémorables depuis 2010.
+        </p>
+      </div>
+
+      <nav data-reveal="stagger" data-reveal-preset="fadeUp" data-reveal-stagger="0.06" data-reveal-delay="0.1" data-reveal-selector="h6,a">
+        <h6 class="footer-title">footer-C</h6>
+        <a class="link link-hover" href="#">Billetterie</a>
+        <a class="link link-hover" href="#">Abonnements</a>
+        <a class="link link-hover" href="#">Groupes</a>
+        <a class="link link-hover" href="#">Professionnels</a>
+      </nav>
+
+      <nav data-reveal="stagger" data-reveal-preset="fadeUp" data-reveal-stagger="0.06" data-reveal-delay="0.15" data-reveal-selector="h6,a">
+        <h6 class="footer-title">Découvrir</h6>
+        <a class="link link-hover" href="#">Programme</a>
+        <a class="link link-hover" href="#">Artistes</a>
+        <a class="link link-hover" href="#">Partenaires</a>
+        <a class="link link-hover" href="#">Presse</a>
+      </nav>
+
+      <nav data-reveal="stagger" data-reveal-preset="fadeUp" data-reveal-stagger="0.06" data-reveal-delay="0.2" data-reveal-selector="h6,a,button">
+        <h6 class="footer-title">Légal</h6>
+        <a class="link link-hover opacity-50" href="#">Mentions légales</a>
+        <a class="link link-hover opacity-50" href="#">CGV</a>
+        <button class="link link-hover" type="button" data-cc="show-consentModal">Cookies</button>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- Bande bas de page -->
+  <div class="border-t border-neutral-content/10">
+    <div class="container mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p class="caption text-neutral-content/40" data-reveal="fade" data-reveal-delay="0.3">© 2026 Mon entreprise. Tous droits réservés.</p>
+      <div class="flex items-center gap-4"
+        data-reveal="stagger" data-reveal-preset="fade" data-reveal-stagger="0.08" data-reveal-delay="0.35" data-reveal-selector="a">
+        <a href="#" class="text-neutral-content/40 hover:text-neutral-content transition-colors" aria-label="Instagram">
+          <include file="@comp/icon.html" $icon="brands/instagram.svg" $size="16" $color="currentColor" />
+        </a>
+        <a href="#" class="text-neutral-content/40 hover:text-neutral-content transition-colors" aria-label="Mail">
+          <include file="@comp/icon.html" $icon="lucide/mail.svg" $size="16" $color="currentColor" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+
+
+
+

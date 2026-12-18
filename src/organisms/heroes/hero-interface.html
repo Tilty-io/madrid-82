@@ -1,0 +1,51 @@
+<!---
+  hero-interface.html — Média 16/9 dans un cadre d'interface
+  Variables : hero (backgroundImage, media)
+  Usage : insérer une image ou une vidéo dans un cadre éditorial.
+  Include : <include file="@org/heroes/hero-interface.html" />
+-->
+<section
+  title="hero-interface"
+  id="hero-interface"
+  class="relative isolate overflow-hidden space-y-section">
+  <img
+    src="https://picsum.photos/seed/hero-interface-background/1920/1080.webp"
+    ty-src="backgroundImage.resize(1920,1080)"
+    ty-alt="backgroundImage.description"
+    ty-if="backgroundImage"
+    alt="Fond abstrait sombre"
+    class="absolute inset-0 -z-20 h-full w-full object-cover"
+    loading="lazy"
+    decoding="async"  />
+
+
+  <div class="container-c relative">
+    <div
+      class="project-icon-tile block mx-auto w-full [--project-icon-tile-padding:clamp(0.5rem,1vw,0.875rem)] [--project-icon-tile-radius:clamp(1.25rem,3vw,2.5rem)]"
+      data-speed="0.8">
+      <div class="relative aspect-video w-full overflow-hidden rounded-[clamp(0.875rem,2vw,1.75rem)] border border-level-4/60">
+        <img
+          src="https://picsum.photos/seed/hero-interface-media/1600/900.webp"
+          ty-src="image.resize(1600,900)"
+          ty-if="image"
+          ty-alt="image.description"
+          alt="Média principal"
+          class="absolute inset-0 h-full w-full object-cover"
+          loading="eager"
+          decoding="async" />
+        <video
+          class="absolute inset-0 h-full w-full object-cover"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata">
+          <source
+            src="https://media-gone-wild.tilty.io/video?seed=hero-interface-media"
+            ty-src="video.href"
+            ty-bind:type="video.mime" />
+        </video>
+      </div>
+    </div>
+  </div>
+</section>

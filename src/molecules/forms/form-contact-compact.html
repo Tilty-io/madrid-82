@@ -1,0 +1,53 @@
+<!---
+  form-contact-compact.html — Formulaire compact avec icônes intégrées dans les champs
+-->
+<section title="form-contact-compact" id="form-contact-compact" class="py-16 md:py-24 bg-base-200">
+    <div class="container-c max-w-lg">
+        <div class="text-center mb-8">
+            <include file="@comp/icon.html" $icon="lucide/send.svg" $size="40" $color="currentColor" class="mx-auto text-primary mb-4" />
+            <h2 class="h3">Un message rapide ?</h2>
+        </div>
+
+        <form x-data="web3Forms" novalidate action="https://api.web3forms.com/submit" method="POST" x-on:submit="handleSubmit" class="bg-base-100 p-6 rounded-box shadow-md border border-base-300">
+            <input type="hidden" name="access_key" x-bind:value="accessKey">
+
+            <div role="alert" class="alert alert-error" x-show="keyMissing" x-cloak>
+                <span class="p-sm text-xs">Clé d'API manquante. <code x-text="keyErrorCode"></code></span>
+            </div>
+            <div role="alert" class="alert alert-success" x-show="success" x-cloak>
+                <span class="p-sm text-center w-full block">Message envoyé, merci.</span>
+            </div>
+            <div role="alert" class="alert alert-error" x-show="submitError" x-cloak>
+                <span class="p-sm text-xs text-center w-full block">Échec de l'envoi. <code x-text="submitError"></code></span>
+            </div>
+
+            <div x-show="!success" class="space-y-3">
+                <label class="input input-sm input-bordered flex items-center gap-2 validator validator-group">
+                    <include file="@comp/icon.html" $icon="lucide/user.svg" $size="14" $color="currentColor" class="text-base-content/50" />
+                    <input type="text" class="grow" name="nom" placeholder="Nom complet" required />
+                </label>
+
+                <label class="input input-sm input-bordered flex items-center gap-2 validator validator-group">
+                    <include file="@comp/icon.html" $icon="lucide/mail.svg" $size="14" $color="currentColor" class="text-base-content/50" />
+                    <input type="email" class="grow" name="email" placeholder="Email" required />
+                </label>
+
+                <label class="input input-sm input-bordered flex items-center gap-2 validator validator-group">
+                    <include file="@comp/icon.html" $icon="lucide/phone.svg" $size="14" $color="currentColor" class="text-base-content/50" />
+                    <input type="tel" class="grow" name="telephone" placeholder="Téléphone (optionnel)" />
+                </label>
+
+                <div class="form-control w-full relative">
+                    <include file="@comp/icon.html" $icon="lucide/message-square.svg" $size="14" $color="currentColor" class="absolute top-3 left-3 text-base-content/50" />
+                    <textarea class="textarea textarea-bordered textarea-sm w-full validator pl-9 min-h-24 leading-snug" name="message" placeholder="Votre message..." required></textarea>
+                </div>
+
+                <button class="btn btn-primary btn-sm w-full" type="submit" x-bind:disabled="loading">
+                    <span x-show="!loading">Envoyer</span>
+                    <span class="loading loading-spinner loading-xs" x-show="loading" x-cloak></span>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+

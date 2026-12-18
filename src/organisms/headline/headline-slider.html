@@ -1,0 +1,113 @@
+<!---
+  headline-slider.html — Headline minimal avec images synchronisées
+  Variables : headlineSlides[] (word, image)
+  Usage : <include file="@org/headline/headline-slider.html" />
+-->
+<section
+  title="headline-slider"
+  x-data="videoTextSlider({
+    imageDelay: 3000,
+    swiper: {
+      loop: true,
+      direction: 'vertical',
+      effect: 'slide',
+      speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650
+    }
+  })"
+  ty-wy-refresh="page"
+  class="headline-slider container-c flex flex-col items-center overflow-hidden space-y-section"
+>
+  <div
+    class="flex w-full flex-col items-center space-y-text"
+  > <include file="@at/text/kicker.html" data-reveal="fadeBlur" />
+    <h1
+      class="headline w-full text-center"
+      data-reveal="words"
+      data-reveal-selector="[data-headline-slider-reveal-word]"
+      data-reveal-duration="0.9"
+      data-reveal-stagger="0.06"
+      data-reveal-delay="0.1"
+    >
+      <span class="sr-only">Intégration du contenu avec IA.</span>
+
+      <span aria-hidden="true">
+        <span class="block" data-headline-slider-reveal-word>
+          <span
+                class="headline-slider__words"
+                x-bind:class="{
+              'headline-slider__words--animating': isTitleAnimating,
+              'headline-slider__words--resetting': isTitleResetting
+            }"
+                x-on:animationend="completeTitleTransition($event, 'headline-slider-word-in')"
+                x-cloak
+        >
+            <span class="headline-slider__word headline-slider__word--incoming" x-text="activeTitle">du contenu</span>
+            <span class="headline-slider__word headline-slider__word--outgoing" x-text="previousTitle" aria-hidden="true">du contenu</span>
+            <span class="headline-slider__word sr-only" x-text="nextTitle" aria-hidden="true">des données</span>
+          </span>
+        </span>
+
+        <div class="flex flex-wrap items-center justify-center">
+          <span class="inline-block whitespace-nowrap" data-headline-slider-reveal-word ty-text="text1">Intégration</span>
+
+          <span class="floating mx-6 mt-4" aria-hidden="true" >
+               <include file="@at/image/icon-tile.html"/>
+          </span>
+          <span class="inline-block whitespace-nowrap" data-headline-slider-reveal-word ty-text="text2">avec IA</span>
+        </div>
+      </span>
+    </h1>
+
+    <div class="headline-slider__media video-text-slider__swiper swiper aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-box sm:aspect-[16/6]" aria-live="off">
+      <div
+        class="swiper-wrapper"
+        ty-list="headlineSlides"
+        ty-wy-direction="x"
+        ty-wy-align="middle center"
+      >
+        <div
+          class="swiper-slide relative"
+          data-title="du contenu"
+          ty-list-item="headlineSlide"
+          ty-bind:data-title="word"
+        >
+          <span class="sr-only" ty-text="word">du contenu</span>
+          <img
+            src="https://picsum.photos/id/180/1200/450.webp"
+            alt=""
+            class="headline-slider__visual h-full w-full object-cover"
+            loading="eager"
+            decoding="async"
+            ty-src="image.resize(1200,450)"
+            ty-alt="image.description"
+          />
+        </div>
+
+        <div class="swiper-slide relative" data-title="des données" ty-list-item="ignore">
+          <span class="sr-only">des données</span>
+          <img
+            src="https://picsum.photos/id/48/1200/450.webp"
+            alt=""
+            class="headline-slider__visual h-full w-full object-cover"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <div class="swiper-slide relative" data-title="de vos outils" ty-list-item="ignore">
+          <span class="sr-only">de vos outils</span>
+          <img
+            src="https://picsum.photos/id/119/1200/450.webp"
+            alt=""
+            class="headline-slider__visual h-full w-full object-cover"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+      <include file="@mol/list/btns.html" data-reveal="fadeBlur" />
+  </div>
+
+
+</section>

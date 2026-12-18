@@ -1,0 +1,75 @@
+
+/*
+ * Source des valeurs chargées par /demo-theme.html ; guide : _docs/theme-daisyui.md.
+ * Les formes et effets sont identiques dans les deux modes du projet.
+ * --radius-field est partagé par les boutons et les champs de saisie DaisyUI.
+ */
+@plugin "daisyui/theme" {
+    name: "light";
+    default: false;
+    prefersdark: false;
+    color-scheme: "light";
+    --color-base-100: var(--color-level-1);
+    --color-base-200: var(--color-level-2);
+    --color-base-300: var(--color-level-3);
+    --color-base-content: var(--color-level-9);
+    --color-primary: var(--color-primary-400);
+    --color-primary-content: #ffffff;
+    --color-secondary: #E23CDA;
+    --color-secondary-content:  #ffffff;
+    --color-accent: #00A3D9;
+    --color-accent-content: #ffffff;
+    --color-neutral: var(--color-level-4);
+    --color-neutral-content: var(--color-level-0);
+    --color-info: #789BB3;
+    --color-info-content: #030F19;
+    --color-success: #8EAE7B;
+    --color-success-content: #030F19;
+    --color-warning: #D68C45;
+    --color-warning-content: #030F19;
+    --color-error: #823C46;
+    --color-error-content: #FBFBFB;
+    --radius-selector: 0.5rem;
+    --radius-field: 0.5rem;
+    --radius-box: 2rem;
+    --size-selector: 0.3125rem;
+    --size-field: 0.3125rem;
+    --border: 1px;
+    --depth: 1;
+    --noise: 1;
+}
+
+@plugin "daisyui/theme" {
+    name: "dark";
+    default: true;
+    prefersdark: false;
+    color-scheme: "dark";
+    --color-base-100: var(--color-level-1);
+    --color-base-200: var(--color-level-2);
+    --color-base-300: var(--color-level-3);
+    --color-base-content: var(--color-level-9);
+    --color-primary: var(--color-primary-400);
+    --color-primary-content: #ffffff;
+    --color-secondary: #E23CDA;
+    --color-secondary-content:  #ffffff;
+    --color-accent: #00A3D9;
+    --color-accent-content: #ffffff;
+    --color-neutral: var(--color-level-4);
+    --color-neutral-content: var(--color-level-0);
+    --color-info: #789BB3;
+    --color-info-content: #030F19;
+    --color-success: #8EAE7B;
+    --color-success-content: #030F19;
+    --color-warning: #D68C45;
+    --color-warning-content: #030F19;
+    --color-error: #823C46;
+    --color-error-content: #FBFBFB;
+    --radius-selector: 0.5rem;
+    --radius-field: 0.5rem;
+    --radius-box: 2rem;
+    --size-selector: 0.3125rem;
+    --size-field: 0.3125rem;
+    --border: 1px;
+    --depth: 1;
+    --noise: 1;
+}

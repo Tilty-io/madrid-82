@@ -1,0 +1,16 @@
+<!---
+  magnetic.html — Attraction d'un contenu vers le pointeur
+  Variables : $strength, $maxDistance
+  Usage : <include file="@anim/magnetic/magnetic.html">…</include>
+-->
+<div
+  class="magnetic"
+  x-data="magnetic({ strength: {{$strength=0.18}}, maxDistance: {{$maxDistance=16}} })"
+  x-bind:class="{ 'magnetic--active': isActive }"
+  x-on:pointermove="attract($event)"
+  x-on:pointerleave="release()"
+>
+  <div class="magnetic__target" x-bind:style="magneticStyle">
+    <slot />
+  </div>
+</div>

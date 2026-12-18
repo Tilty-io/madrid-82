@@ -1,0 +1,48 @@
+<!---
+  card-page.html — Carte de collection plein format avec titre superposé
+  Variables : meta.href, meta.thumbnail, meta.thumbnail.description, title, subtitle, cta
+-->
+<article class="w-full">
+    <a
+        href="#"
+        ty-href="meta.href"
+        ty-bind:aria-label="'Explorer : ' + title"
+        class="group relative mx-auto flex w-full flex-col items-center text-neutral-15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-4 focus-visible:ring-offset-level-0"
+    >
+        <!--- Média plein format : réduction initiale puis ouverture et recoloration au survol. -->
+        <figure class="flex aspect-[19/10] w-full scale-90 items-center justify-center overflow-hidden transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] will-change-transform motion-reduce:transition-none md:group-focus-visible:scale-100 md:group-hover:scale-100" ty-if="meta.thumbnail">
+            <img
+                src="https://picsum.photos/id/1020/1900/1000.webp"
+                ty-src="meta.thumbnail.resize(1900,1000)"
+                ty-alt="meta.thumbnail.description"
+                alt="Site industriel en bord de mer"
+                width="1900"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+                class="block size-full shrink-0 object-cover saturate-0 transition-[filter,transform] duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] will-change-[filter,transform] motion-reduce:transition-none md:group-focus-visible:scale-[1.03] md:group-focus-visible:saturate-100 md:group-hover:scale-[1.03] md:group-hover:saturate-100"
+            />
+        </figure>
+
+        <!--- Bloc éditorial superposé au média, puis replacé dans le flux sur mobile. -->
+        <div class="relative z-10 mt-2 flex w-full min-w-0 flex-col items-center justify-between text-center md:absolute md:left-1/2 md:top-1/2 md:mt-0 md:w-[29.375rem] md:-translate-x-1/2 md:-translate-y-1/2 md:text-left lg:w-[45rem]">
+            <h2
+                class="headline font-bold text-primary-400 tracking-normal transition-[color,letter-spacing,transform] duration-300 ease-in [font-family:var(--font-author)] motion-reduce:transition-none md:group-focus-visible:-skew-x-[10deg] md:group-focus-visible:text-white md:group-focus-visible:tracking-[1.875rem] md:group-hover:-skew-x-[10deg] md:group-hover:text-white md:group-hover:tracking-[1.875rem]"
+                ty-text="title"
+            >
+                TOXIC TOWN
+            </h2>
+
+            <div class="mt-5 flex w-full flex-col items-center gap-2.5 md:flex-row md:justify-between md:gap-0">
+                <span class="h3 min-w-0 font-extralight" ty-text="subtitle">Mini Series</span>
+
+                <span class="flex shrink-0 items-center text-primary-400">
+                    <span class="transition-transform duration-500 ease-[cubic-bezier(0.515,-0.356,0.585,1.428)] motion-reduce:transition-none md:group-focus-visible:rotate-180 md:group-hover:rotate-180 [&_.icon]:stroke-[0.5]" aria-hidden="true">
+                        <include file="@comp/icon.html" $icon="lucide/plus.svg" $size="58" $color="currentColor" />
+                    </span>
+                    <span class="h3 ml-5 font-extralight text-neutral-15" ty-text="cta">Explorer</span>
+                </span>
+            </div>
+        </div>
+    </a>
+</article>

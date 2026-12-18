@@ -1,0 +1,171 @@
+<!---
+  hero-swiper.html — Hero slider automatique inspiré de hero-text-image et du composant Rivages
+  Variables : slides (titre, description, image, logo, href)
+  Usage : hero éditorial cliquable avec cartouche texte, visuel, logo facultatif et pagination.
+  Include : <include file="@org/heroes/hero-swiper.html" />
+-->
+<section
+  title="hero-swiper"
+  id="hero-swiper"
+  x-data="swiper({
+    loop: true,
+    autoHeight: true,
+    speed: 700,
+    effect: 'fade',
+    fadeEffect: { crossFade: true },
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true
+    },
+    pagination: {
+      el: '.hero-swiper-pagination',
+      clickable: true
+    },
+    on: {
+      init(swiper) {
+        swiper.slides.forEach((slide, index) => {
+          const isActive = index === swiper.activeIndex;
+          slide.tabIndex = isActive ? 0 : -1;
+          slide.setAttribute('aria-hidden', String(!isActive));
+        });
+      },
+      slideChange(swiper) {
+        swiper.slides.forEach((slide, index) => {
+          const isActive = index === swiper.activeIndex;
+          slide.tabIndex = isActive ? 0 : -1;
+          slide.setAttribute('aria-hidden', String(!isActive));
+        });
+      }
+    }
+  })"
+  x-on:focusin="swiper?.autoplay?.stop()"
+  x-on:focusout="if (!$el.contains($event.relatedTarget)) swiper?.autoplay?.start()"
+  class="swiper relative overflow-hidden bg-neutral text-base-content
+         [--swiper-pagination-bullet-horizontal-gap:8px]
+         [--swiper-pagination-bullet-inactive-color:var(--color-base-content)]
+         [--swiper-pagination-bullet-inactive-opacity:0.3]
+         [--swiper-pagination-bullet-size:12px]
+         [--swiper-pagination-color:var(--color-primary)]">
+
+  <div class="swiper-wrapper" ty-list="slides">
+    <a
+      href="#"
+      aria-label="Découvrir : Escapade au bord de l'étang"
+      ty-href="href"
+      ty-bind:aria-label="'Découvrir : ' + titre"
+      ty-list-item="slide"
+      class="swiper-slide block">
+      <div class="container-c relative flex flex-wrap items-center justify-center px-4 pb-20 pt-10 md:pb-24 md:pt-16 xl:pb-28 xl:pt-20">
+        <div class="relative z-10 w-full min-w-0 max-w-[45rem] flex-none sm:min-w-sm sm:flex-1 md:left-[3em]">
+          <div class="space-y-text max-h-9/10 rounded-tr-[6rem] bg-base-100 p-10 lg:p-16">
+            <h1 class="headline" ty-html="titre">Escapade au bord de l'étang</h1>
+            <div class="p-lg max-w-lg text-base-content/80" ty-html="description">
+              Découvrez un paysage préservé et les histoires qui façonnent ce territoire vivant.
+            </div>
+          </div>
+
+          <span class="absolute -bottom-5 left-[15%] block w-40 md:-bottom-6 md:w-[14.875rem] [&_svg]:h-auto [&_svg]:w-full">
+            <include file="@icons/decorations/wave-rivages.svg" />
+          </span>
+        </div>
+
+        <figure class="relative aspect-[720/640] w-full min-w-0 max-w-[45rem] flex-none overflow-hidden bg-base-200 sm:min-w-sm sm:flex-1 md:right-[3em] md:rounded-tr-[6rem]">
+          <img
+            src="https://picsum.photos/id/116/1440/1280.webp"
+            ty-src="image.resize(1440,1280)"
+            ty-alt="image.description"
+            alt="Paysage naturel au bord de l'eau"
+            class="h-full w-full object-cover"
+            loading="eager"
+            decoding="async" />
+
+          <img
+            src="https://media-gone-wild.tilty.io/logo?seed=maison-etang"
+            ty-src="logo.resize(240,240)"
+            ty-alt="logo.description"
+            ty-if="logo"
+            alt="Logo de la Maison de l'étang"
+            class="absolute right-8 top-8 h-auto w-20 object-contain md:right-10 md:top-10 md:w-24"
+            loading="eager"
+            decoding="async" />
+        </figure>
+      </div>
+    </a>
+
+    <a
+      href="#decouvrir-la-reserve"
+      aria-label="Découvrir : Une réserve à explorer"
+      ty-list-item="ignore"
+      class="swiper-slide block">
+      <div class="container-c relative flex flex-wrap items-center justify-center px-4 pb-20 pt-10 md:pb-24 md:pt-16 xl:pb-28 xl:pt-20">
+        <div class="relative z-10 w-full min-w-0 max-w-[45rem] flex-none sm:min-w-sm sm:flex-1 md:left-[3em]">
+          <div class="space-y-text max-h-9/10 rounded-tr-[6rem] bg-base-100 p-10 lg:p-16">
+            <h1 class="headline">Une réserve à explorer</h1>
+            <p class="p-lg max-w-lg text-base-content/80">
+              Parcourez les sentiers et observez une biodiversité remarquable au fil des saisons.
+            </p>
+          </div>
+
+          <span class="absolute -bottom-5 left-[15%] block w-40 md:-bottom-6 md:w-[14.875rem] [&_svg]:h-auto [&_svg]:w-full">
+            <include file="@icons/decorations/wave-rivages.svg" />
+          </span>
+        </div>
+
+        <figure class="relative aspect-[720/640] w-full min-w-0 max-w-[45rem] flex-none overflow-hidden bg-base-200 sm:min-w-sm sm:flex-1 md:right-[3em] md:rounded-tr-[6rem]">
+          <img
+            src="https://picsum.photos/id/142/1440/1280.webp"
+            alt="Sentier traversant une réserve naturelle"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async" />
+        </figure>
+      </div>
+    </a>
+
+    <a
+      href="#rencontrer-les-passionnes"
+      aria-label="Découvrir : Rencontrez les passionnés"
+      ty-list-item="ignore"
+      class="swiper-slide block">
+      <div class="container-c relative flex flex-wrap items-center justify-center px-4 pb-20 pt-10 md:pb-24 md:pt-16 xl:pb-28 xl:pt-20">
+        <div class="relative z-10 w-full min-w-0 max-w-[45rem] flex-none sm:min-w-sm sm:flex-1 md:left-[3em]">
+          <div class="space-y-text max-h-9/10 rounded-tr-[6rem] bg-base-100 p-10 lg:p-16">
+            <h1 class="h1">Rencontrez les passionnés</h1>
+            <p class="p-lg max-w-lg text-base-content/80">
+              Partagez les connaissances de celles et ceux qui protègent et racontent ces paysages.
+            </p>
+          </div>
+
+          <span class="absolute -bottom-5 left-[15%] block w-40 md:-bottom-6 md:w-[14.875rem] [&_svg]:h-auto [&_svg]:w-full">
+            <include file="@icons/decorations/wave-rivages.svg" />
+          </span>
+        </div>
+
+        <figure class="relative aspect-[720/640] w-full min-w-0 max-w-[45rem] flex-none overflow-hidden bg-base-200 sm:min-w-sm sm:flex-1 md:right-[3em] md:rounded-tr-[6rem]">
+          <img
+            src="https://picsum.photos/id/177/1440/1280.webp"
+            alt="Personnes réunies dans un paysage naturel"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async" />
+
+          <img
+            src="https://media-gone-wild.tilty.io/logo?seed=reserve-vivante"
+            alt="Logo de la Réserve vivante"
+            class="absolute right-8 top-8 h-auto w-20 object-contain md:right-10 md:top-10 md:w-24"
+            loading="lazy"
+            decoding="async" />
+        </figure>
+      </div>
+    </a>
+  </div>
+
+  <div class="pointer-events-none absolute inset-x-0 bottom-8 z-20 md:bottom-12 xl:bottom-14">
+    <div class="container-c px-4">
+      <div class="relative max-w-[45rem] md:left-[3em]">
+        <div class="hero-swiper-pagination pointer-events-auto !static !flex !w-auto items-center"></div>
+      </div>
+    </div>
+  </div>
+</section>

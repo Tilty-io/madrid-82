@@ -1,0 +1,106 @@
+<!---
+  drawer-pages-catalog.html — Panneau latéral à droite pour parcourir la structure du projet
+-->
+<div class="drawer pointer-events-none fixed inset-0 z-[9000] has-[:checked]:z-[10000]" ty-ignore>
+    <input id="drawer-pages-catalog" type="checkbox" class="drawer-toggle"/>
+
+    <!-- Bouton d'ouverture fixe à gauche (décalé pour ne pas chevaucher l'autre) -->
+    <div class="drawer-content pointer-events-auto fixed left-4 top-[calc(50%+4rem)] -translate-y-1/2">
+        <label for="drawer-pages-catalog" aria-label="Ouvrir la structure"
+               class="btn btn-secondary btn-circle shadow-lg">
+            <include file="@comp/icon.html" $icon="lucide/book-marked.svg" $size="24" $color="currentColor"/>
+        </label>
+    </div>
+
+    <div class="drawer-side pointer-events-auto">
+        <label for="drawer-pages-catalog" aria-label="Fermer" class="drawer-overlay"></label>
+        <aside class="bg-base-300 text-base-content flex h-full w-80 flex-col p-6 shadow-xl overflow-y-auto"
+               data-lenis-prevent>
+
+            <div class="mb-6 flex items-center justify-between">
+                <h2 class="h5">Projet</h2>
+                <label for="drawer-pages-catalog" aria-label="Fermer" class="btn btn-ghost btn-sm btn-circle">
+                    <include file="@comp/icon.html" $icon="lucide/x.svg" $size="18" $color="currentColor"/>
+                </label>
+            </div>
+
+            <p class="label mb-2 mt-4 flex items-center gap-2">
+                Style guide
+                <span class="badge badge-xs badge-primary">Design Tokens</span>
+            </p>
+            <a href="/demo-typography.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+                <include file="@comp/icon.html" $icon="lucide/case-sensitive.svg" $size="16" $color="currentColor" />
+                Typographie
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="/demo-colors.html" class="btn btn-ghost btn-sm flex-1 justify-start gap-2 font-normal">
+                    <include file="@comp/icon.html" $icon="lucide/palette.svg" $size="16" $color="currentColor" />
+                    Couleurs
+                </a>
+                <button
+                    x-data="colorTheme"
+                    type="button"
+                    class="btn btn-ghost btn-sm btn-circle shrink-0"
+                    x-on:click="toggle()"
+                    x-bind:aria-pressed="isDark"
+                    x-bind:aria-label="toggleLabel"
+                    x-bind:title="toggleLabel"
+                >
+                    <include file="@comp/icon.html" $icon="lucide/sun-moon.svg" $size="16" $color="currentColor" />
+                </button>
+                <a href="https://daisyui.com/docs/colors/" target="_blank" rel="noopener noreferrer" aria-label="Consulter la documentation des couleurs DaisyUI" title="Documentation des couleurs DaisyUI" class="btn btn-ghost btn-sm btn-circle shrink-0">
+                    <include file="@comp/icon.html" $icon="lucide/info.svg" $size="16" $color="currentColor" />
+                </a>
+            </div>
+            <a href="/demo-theme.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+                <include file="@comp/icon.html" $icon="lucide/layers.svg" $size="16" $color="currentColor" />
+                Thème DaisyUI
+            </a>
+            <a href="/demo-containers.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+                <include file="@comp/icon.html" $icon="lucide/square-dashed-text.svg" $size="16" $color="currentColor" />
+                Conteneurs
+            </a>
+            <div class="divider my-2"></div>
+            <p class="label mb-3 mt-4 flex items-center gap-2">
+                Pages
+                <span class="badge badge-xs badge-primary">Templates</span>
+            </p>
+
+            <nav class="flex flex-col gap-1">
+                <a href="/page-home.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+                    <include file="@comp/icon.html" $icon="lucide/house.svg" $size="16" $color="currentColor"/>
+                    Home (Accueil)
+                </a>
+                <a href="/page-article.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+                    <include file="@comp/icon.html" $icon="lucide/newspaper.svg" $size="16" $color="currentColor"/>
+                    Article / Exposition
+                </a>
+
+                <a href="/page-doc.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+                    <include file="@comp/icon.html" $icon="lucide/book-open-text.svg" $size="16" $color="currentColor"/>
+                    Documentation
+                </a>
+
+                <a href="/page-special.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+                    <include file="@comp/icon.html" $icon="lucide/sparkles.svg" $size="16" $color="currentColor"/>
+                    Page spéciale
+                </a>
+
+                <a href="/page-formulaire.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+                    <include file="@comp/icon.html" $icon="lucide/notebook-pen.svg" $size="16" $color="currentColor"/>
+                    Formulaire
+                </a>
+
+            </nav>
+
+            <p class="label mb-3 mt-4">Structure</p>
+            <a href="/demo-sections.html" class="btn btn-ghost btn-sm justify-start gap-2 font-normal">
+                <include file="@comp/icon.html" $icon="lucide/layout-template.svg" $size="16" $color="currentColor" />
+                Sections
+            </a>
+
+        </aside>
+    </div>
+</div>
+
+

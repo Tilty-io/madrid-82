@@ -1,0 +1,16 @@
+<!---
+  card-planning.html — editorial
+  Variables : titre, description,image
+-->
+<article class="group relative flex min-w-xs flex-col space-gap rounded-2xl bg-level-1 shadow-2xl transition-colors duration-500 [&:has(>a):hover]:bg-level-2 space-padding">
+    <include file="@at/text/h2.html"/>
+    <div ty-list="items">
+        <div ty-list-item="item">
+            <include file="@at/text/h3.html" class="text-level-6"/>
+            <include file="@at/text/p.html" class="text-level-5"/>
+            <div ty-if="divider" class="py-6">
+                <hr>
+            </div>
+        </div>
+    </div>
+</article>

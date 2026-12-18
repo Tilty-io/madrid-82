@@ -1,0 +1,47 @@
+/* ── View Transitions — preset actif ──────────────────────────────────────────
+ * ⚠️ Le @use DOIT rester en première position (règle SCSS).
+ *
+ * Changer la ligne @use active pour choisir la transition globale du site.
+ * Une seule ligne @use active à la fois.
+ *
+ * Pour désactiver toutes les transitions : commenter toutes les lignes @use.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+/* ── Preset actif (décommenter une seule ligne) ───────────────────────────── */
+// @use './view-transition-presets/fade';
+// @use './view-transition-presets/blur';
+// @use './view-transition-presets/fade-brightness';
+// @use './view-transition-presets/fade-darken';
+// @use './view-transition-presets/push-w2e';
+// @use './view-transition-presets/push-e2w';
+// @use './view-transition-presets/push-n2s';
+// @use './view-transition-presets/push-s2n';
+ @use './view-transition-presets/star-wars-w2e';
+// @use './view-transition-presets/star-wars-e2w';
+// @use './view-transition-presets/star-wars-n2s';
+// @use './view-transition-presets/star-wars-s2n';
+// @use './view-transition-presets/star-wars-nw2se';
+// @use './view-transition-presets/star-wars-ne2sw';
+// @use './view-transition-presets/star-wars-sw2ne';
+// @use './view-transition-presets/star-wars-se2nw';
+// @use './view-transition-presets/over-layer-w2e';
+// @use './view-transition-presets/over-layer-e2w';
+// @use './view-transition-presets/over-layer-n2s';
+// @use './view-transition-presets/over-layer-s2n';
+// @use './view-transition-presets/over-layer-complex';
+
+/* ── Variables communes ───────────────────────────────────────────────────── */
+:root {
+  --vt-duration:         0.4s;
+  --vt-easing:           cubic-bezier(0.4, 0, 0.2, 1);
+  --vt-pause-duration:   0.5s;
+}
+
+/* ── Réduction de mouvement : durées réduites au minimum ──────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay:    0.01ms !important;
+  }
+}

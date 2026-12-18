@@ -1,0 +1,78 @@
+/* Masquage initial des éléments [data-reveal] — évite le flash de contenu (FOUC).
+   Distinct de x-cloak : s'applique dès le rendu CSS, avant tout JavaScript.
+   Actif uniquement si RevealManager a posé `data-reveal="active"` sur le <body>.
+   Le mode stagger est entièrement pré-masqué par RevealManager.js (pas de règle CSS ici). */
+
+body[data-reveal="active"] {
+
+    /* ── Presets fade & zoom : masquage via opacity ──────────────────────── */
+    [data-reveal="fadeUp"],
+    [data-reveal="fadeDown"],
+    [data-reveal="fadeLeft"],
+    [data-reveal="fadeRight"],
+    [data-reveal="zoomIn"],
+    [data-reveal="zoomOut"],
+    [data-reveal=""],
+    [data-reveal]:not(
+        [data-reveal="maskUp"],
+        [data-reveal="maskDown"],
+        [data-reveal="maskLeft"],
+        [data-reveal="maskRight"],
+        [data-reveal^="maskMove"],
+        [data-reveal^="scroll"],
+        [data-reveal^="words"],
+        [data-reveal^="stagger"]
+    ) {
+        opacity: 0;
+    }
+
+    /* ── Presets mask : masquage via clip-path (opacity reste à 1) ────────── */
+    [data-reveal="maskUp"]       { clip-path: inset(100% 0 0 0); }
+    [data-reveal="maskDown"]     { clip-path: inset(0 0 100% 0); }
+    [data-reveal="maskLeft"]     { clip-path: inset(0 0 0 100%); }
+    [data-reveal="maskRight"]    { clip-path: inset(0 100% 0 0); }
+
+    /* ── Presets maskMove : masque fixe via overflow + animation des enfants ── */
+    [data-reveal="maskMoveUp"],
+    [data-reveal="maskMoveDown"],
+    [data-reveal="maskMoveLeft"],
+    [data-reveal="maskMoveRight"],
+    [data-reveal="scrollUp"],
+    [data-reveal="scrollDown"],
+    [data-reveal="scrollLeft"],
+    [data-reveal="scrollRight"] {
+        overflow: hidden;
+        outline: 2px solid red; /* DEBUG */
+    }
+
+    [data-reveal="fadeBlur"] { filter: blur(12px); }
+    [data-reveal="fadeBlurUp"] { filter: blur(16px); }
+
+    /* ── scroll en tant qu'enfant d'un stagger ──────────────────────────── */
+
+    /* Ces éléments servent de masque (overflow:hidden) dans un contexte stagger mixte */
+    [data-reveal^="stagger"] > [data-reveal^="scroll"],
+    [data-reveal^="stagger"] > [data-reveal^="maskMove"] {
+        overflow: hidden;
+        outline: 2px solid blue; /* DEBUG */
+    }
+
+}
+
+[data-reveal-word] {
+    display: inline-block;
+}
+
+/* ── prefers-reduced-motion : annule tout masquage CSS immédiatement ──────────
+   Le JS (RevealManager) garde son propre exit pour ne pas enregistrer les inView().
+   Le CSS prend en charge l'annulation visuelle dès le premier rendu, sans attendre JS. */
+@media (prefers-reduced-motion: reduce) {
+    body[data-reveal="active"] {
+        [data-reveal] {
+            opacity: 1 !important;
+            clip-path: none !important;
+            filter: none !important;
+        }
+    }
+}
+

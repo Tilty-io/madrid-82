@@ -1,0 +1,20 @@
+/**
+Toutes les navs en fixed devraient avoir la classe is-fixed-nav.
+Une classe is-top-hero annule le padding uniquement lorsqu'elle identifie
+le premier contenu de la page.
+
+ */
+
+:root{
+    --nav-height: 4rem;
+}
+
+body{
+  &:has(.is-fixed-nav){
+    padding-top: var(--nav-height);
+    &:has(> .is-fixed-nav + .is-top-hero),
+    &:has(> .is-fixed-nav + main > .is-top-hero:first-child){
+      padding-top: 0;
+    }
+  }
+}

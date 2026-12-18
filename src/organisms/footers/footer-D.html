@@ -1,0 +1,114 @@
+<!---
+  footer-D.html — Footer grande marque : brand claim + colonnes + bande sociale bas de page
+  ───────────────────────────────────────────────────────────────────────────────────────────
+  Usage : remplacer le claim, le logo, les colonnes et les liens réseaux sociaux.
+  Idéal pour une marque avec forte identité, fond primary ou secondary.
+-->
+<footer title="footer-D" class="bg-primary text-primary-content" ty-scope="globals.footer">
+
+  <!-- Corps principal -->
+  <div class="container mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+
+      <!-- Brand + claim (large) -->
+      <div class="lg:col-span-5 space-y-6" ty-scope="header">
+        <a href="/" ty-href="logoUrl" data-reveal="fadeDown" data-reveal-duration="0.6">
+          <img src="https://media-gone-wild.tilty.io/logo"
+               ty-src="logoImage.resize(600,300)"
+               ty-alt="logoImage.description"
+               alt="Logo"
+               class="h-16 w-auto brightness-0 invert" />
+        </a>
+        <p class="h4 mt-3 text-primary-content/90 max-w-sm leading-snug" ty-text="titre" data-reveal="maskUp" data-reveal-delay="0.1" data-reveal-duration="0.8">
+          Façonner l'avenir,<br>un projet à la fois.
+        </p>
+        <p class="p-sm text-primary-content/60 max-w-xs" ty-text="description" data-reveal="fadeUp" data-reveal-delay="0.2">
+          Studio créatif basé à Paris, spécialisé dans le design de marque et l'expérience numérique.
+        </p>
+        <a href="#" class="btn btn-outline border-primary-content/40 text-primary-content hover:bg-primary-content/10 hover:border-primary-content gap-2"  ty-if="ctaUrl" ty-href="ctaUrl"
+          data-reveal="fadeUp" data-reveal-delay="0.3">
+          <span ty-text="ctaLabel">Démarrer un projet</span>
+          <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="16" $color="currentColor" />
+        </a>
+      </div>
+
+      <!-- Spacer -->
+      <div class="hidden lg:block lg:col-span-1"></div>
+
+      <!-- Colonne liens -->
+      <div class="contents" ty-list="columns" ty-wy-direction="x">
+        <nav class="lg:col-span-2 flex flex-col gap-2" ty-list-item="colonne"
+          data-reveal="stagger" data-reveal-preset="fadeUp" data-reveal-stagger="0.07" data-reveal-delay="0.1" data-reveal-selector="h6,a">
+          <h6 class="footer-title text-primary-content" ty-text="title">footer-D</h6>
+          <div class="contents" ty-list="items">
+            <a class="link link-hover text-primary-content/80 hover:text-primary-content" href="#" ty-list-item="link" ty-href="url" ty-text="label">Notre histoire</a>
+            <a class="link link-hover text-primary-content/80 hover:text-primary-content" href="#" ty-list-item="ignore">Équipe</a>
+            <a class="link link-hover text-primary-content/80 hover:text-primary-content" href="#" ty-list-item="ignore">Manifeste</a>
+            <a class="link link-hover text-primary-content/80 hover:text-primary-content" href="#" ty-list-item="ignore">Recrutement</a>
+          </div>
+        </nav>
+
+
+        <nav class="lg:col-span-2 flex flex-col gap-2" ty-list-item="contact"
+          data-reveal="stagger" data-reveal-preset="fadeUp" data-reveal-stagger="0.07" data-reveal-delay="0.2" data-reveal-selector="h6,a">
+          <h6 class="footer-title text-primary-content" ty-text="title">Contact</h6>
+          <div class="contents" ty-list="items">
+            <a class="link link-hover text-primary-content/80 hover:text-primary-content flex  gap-2" href="mailto:hello@studio.fr" ty-list-item="mail" ty-href="url">
+              <span class="inline-flex shrink-0">
+                <include file="@comp/icon.html" $icon="lucide/mail.svg" $size="14" $color="currentColor" />
+              </span>
+              <span ty-text="label">hello@studio.fr</span>
+            </a>
+            <a class="link link-hover text-primary-content/80 hover:text-primary-content flex  gap-2" href="tel:+33100000000"  ty-list-item="phone">
+              <span class="inline-flex shrink-0">
+                <include file="@comp/icon.html" $icon="lucide/phone.svg" $size="14" $color="currentColor" />
+              </span>
+                <span ty-text="label">+33 1 00 00 00 00</span>
+
+            </a>
+            <a class="link link-hover text-primary-content/80 hover:text-primary-content flex  gap-2" href="#" ty-list-item="localisation">
+              <span class="inline-flex shrink-0">
+                <include file="@comp/icon.html" $icon="lucide/map-pin.svg" $size="14" $color="currentColor" />
+              </span>
+                <span ty-text="label">Paris, France</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bande bas de page -->
+  <div class="  ">
+    <div class="flex w-full py-6 items-center justify-center gap-3" ty-list="socialLinks" ty-wy-direction="x"
+           data-reveal="stagger" data-reveal-preset="fade" data-reveal-stagger="0.08" data-reveal-delay="0.35" data-reveal-selector="a">
+          <a href="#" class="text-primary-content/40 hover:text-primary-content transition-colors" aria-label="Instagram" ty-list-item="instagram" ty-href="url" >
+              <include file="@comp/icon.html" $icon="brands/instagram.svg" $size="48" $color="currentColor" />
+          </a>
+          <a href="#" class="text-primary-content/40 hover:text-primary-content transition-colors" aria-label="Facebook" ty-list-item="facebook" ty-href="url">
+              <include file="@comp/icon.html" $icon="brands/facebook.svg" $size="48" $color="currentColor" />
+          </a>
+          <a href="#" class="text-primary-content/40 hover:text-primary-content transition-colors" aria-label="LinkedIn" ty-list-item="linkedin" ty-href="url">
+              <include file="@comp/icon.html" $icon="brands/linkedin.svg" $size="48" $color="currentColor" />
+          </a>
+          <a href="#" class="text-primary-content/40 hover:text-primary-content transition-colors" aria-label="X" ty-list-item="x" ty-href="url">
+              <include file="@comp/icon.html" $icon="brands/x.svg" $size="48" $color="currentColor" />
+          </a>
+          <a href="#" class="text-primary-content/40 hover:text-primary-content transition-colors" aria-label="Newsletter" ty-list-item="newsletter" ty-href="url">
+              <include file="@comp/icon.html" $icon="lucide/mail.svg" $size="48" $color="currentColor" />
+          </a>
+          <a href="#" class="text-primary-content/40 hover:text-primary-content transition-colors" aria-label="Contact" ty-list-item="contact" ty-href="url">
+              <include file="@comp/icon.html" $icon="lucide/message-circle.svg" $size="48" $color="currentColor" />
+          </a>
+      </div>
+    <div class="border-t border-primary-content/15  mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-center gap-6" ty-list="bottomLinks" ty-wy-direction="x" data-reveal="fade" data-reveal-delay="0.3">
+
+          <a class="text-primary-content/40 hover:text-primary-content/70 transition-colors" href="#" ty-list-item="link" ty-href="url" ty-text="label">Mentions légales</a>
+          <a class="text-primary-content/40 hover:text-primary-content/70 transition-colors" href="#" ty-list-item="ignore">Cookies</a>
+
+
+    </div>
+  </div>
+
+</footer>

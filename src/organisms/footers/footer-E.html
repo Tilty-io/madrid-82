@@ -1,0 +1,31 @@
+<!---
+  footer-E.html — Footer signature minimal : adresse centrée, logo image XL, mentions légales en bas
+  ───────────────────────────────────────────────────────────────────────────────────────────────────────
+  Usage : remplacez l'image du logo par votre fichier final. Le logo est limité à 2000px de largeur.
+-->
+<footer title="footer-E" class="text-base-content flex flex-col justify-between"  ty-scope="globals.footer">
+
+  <div class="container mx-auto px-6 pt-20 md:pt-28 text-center rich-text " ty-html="text">
+    <p class="h2 leading-tight">36 place du marché</p>
+    <p class="p mt-3 text-base-content/80">26170 Buis-les-Baronnies</p>
+  </div>
+
+  <div class="container-c px-6 py-10 md:py-16" data-reveal="fadeUp" data-reveal-duration="0.8">
+    <img
+      ty-src="image.resize(2000,800)"
+      src="https://media-gone-wild.tilty.io/logo?id=716bd7c908c5"
+      alt="Atelier Artigues & fils"
+      ty-alt="image.description"
+      class="w-full max-w-[2000px] h-auto mx-auto"
+    />
+  </div>
+
+  <div class="container mx-auto px-6 pb-10 md:pb-12 text-center">
+    <p class="caption text-base-content/60 flex flex-wrap justify-center gap-6" ty-list="legals" ty-wy-direction="x" ty-wy-align="bottom center" ty-wy-offset="0 20">
+      <a class="hover:text-base-content transition-colors" href="#" ty-list-item="link" ty-href="url" ty-text="label">mentions légales</a>
+      <a class="hover:text-base-content transition-colors" href="#" ty-ignore>conditions générales de ventes</a>
+    </p>
+  </div>
+
+</footer>
+

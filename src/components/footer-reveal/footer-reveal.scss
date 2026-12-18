@@ -1,0 +1,119 @@
+/* Le masque suit le flux de la page et dévoile le panneau fixe placé derrière. */
+.footer-project {
+    position: relative;
+    background: var(--color-level-0);
+
+    &.is-revealing {
+        height: var(--footer-panel-height);
+        clip-path: inset(0);
+
+        .footer-project__panel {
+            position: fixed;
+            inset: auto 0 0;
+        }
+    }
+}
+
+.footer-project__panel {
+    background: var(--color-level-0);
+}
+
+.footer-project__card {
+    display: flex;
+    min-height: clamp(26rem, 56svh, 40rem);
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4rem;
+    padding: clamp(1.5rem, 3.5vw, 4rem);
+    border-radius: 2rem;
+    color: var(--color-dark);
+    background: var(--color-primary-400);
+    transition: background-color 220ms ease;
+
+    &:hover {
+        background: var(--color-primary-300);
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--color-level-9);
+        outline-offset: 6px;
+    }
+}
+
+.footer-project__content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+
+    .headline {
+        max-width: 100%;
+    }
+}
+
+.footer-project__dot {
+    color: var(--color-primary-900);
+}
+
+.footer-project__arrow {
+    display: inline-flex;
+    flex-shrink: 0;
+    transition: transform 220ms ease;
+}
+
+.footer-project__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid currentColor;
+
+    > :last-child {
+        transition: transform 220ms ease;
+    }
+}
+
+.footer-project__card:hover,
+.footer-project__card:focus-visible {
+    .footer-project__arrow {
+        transform: translate(0.2rem, -0.2rem);
+    }
+
+    .footer-project__cta > :last-child {
+        transform: translateX(0.3rem);
+    }
+}
+
+@media (max-width: 639px) {
+    .footer-project__card {
+        min-height: 30rem;
+        gap: 3rem;
+        border-radius: 1.5rem;
+    }
+
+    .footer-project__cta {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-project__card,
+    .footer-project__arrow,
+    .footer-project__cta > :last-child {
+        transition: none;
+        transform: none;
+    }
+}
+
+@media print {
+    .footer-project.is-revealing {
+        height: auto;
+        clip-path: none;
+
+        .footer-project__panel {
+            position: static;
+        }
+    }
+}

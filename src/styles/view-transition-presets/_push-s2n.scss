@@ -1,0 +1,21 @@
+/* ── Preset : push-s2n — glissement bas → haut ─────────────────────────────── */
+
+@keyframes vt-push-s2n-out {
+  to {
+    transform: translateY(-25%);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-push-s2n-in {
+  from { transform: translateY(100%); }
+}
+
+::view-transition-old(root) {
+  animation: vt-push-s2n-out var(--vt-duration) var(--vt-easing);
+}
+
+::view-transition-new(root) {
+  animation: vt-push-s2n-in var(--vt-duration) var(--vt-easing);
+}
+

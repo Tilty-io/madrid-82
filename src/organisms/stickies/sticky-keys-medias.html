@@ -1,0 +1,191 @@
+<!---
+  sticky-keys-medias.html — Mots-clés et médias synchronisés avec le défilement
+  Variables : slides (key, video, poster, image, duration)
+  Usage : <include file="@org/stickies/sticky-keys-medias.html" />
+-->
+
+<section
+    class="sticky-keys-medias relative bg-neutral-900 text-neutral-0"
+    x-data="stickyKeysMedias({
+        imageDelay: 5200,
+        step: 320,
+        threshold: 0.65,
+        duration: 700,
+        swiper: {
+            effect: 'fade',
+            fadeEffect: { crossFade: true },
+            speed: 850
+        }
+    })"
+    aria-label="Étapes clés"
+>
+    <div class="lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:flex lg:motion-safe:items-center">
+        <div class="container-c w-full">
+            <div class="grid items-center gap-6 lg:motion-safe:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
+                <div class="relative min-h-72 min-w-0 overflow-hidden motion-reduce:hidden lg:motion-safe:min-h-0 lg:motion-safe:self-stretch">
+                    <div class="absolute inset-0 flex items-center gap-6">
+                        <div class="relative h-full min-w-0 flex-1 overflow-hidden">
+                            <div
+                                class="sticky-keys-medias__key-stage absolute inset-0 hidden overflow-hidden lg:motion-safe:block"
+                                data-sticky-keys-medias-key-stage
+                                aria-hidden="true"
+                            ></div>
+
+                            <div
+                                class="sticky-keys-medias__key-list absolute inset-0 lg:motion-safe:hidden"
+                                x-bind:class="{
+                                    'sticky-keys-medias__key-list--animating': isTitleAnimating,
+                                    'sticky-keys-medias__key-list--resetting': isTitleResetting
+                                }"
+                                x-on:animationend="completeTitleTransition($event, 'sticky-keys-medias-keys-in')"
+                                aria-hidden="true"
+                            >
+                                <p
+                                    class="h2 absolute inset-x-0 top-0 text-neutral-500"
+                                    x-text="beforeTitle"
+                                ></p>
+                                <h2
+                                    class="h2 absolute inset-x-0 top-1/2 -translate-y-1/2 text-neutral-0"
+                                    x-text="activeTitle"
+                                >Organiser</h2>
+                                <p
+                                    class="h2 absolute inset-x-0 bottom-0 text-neutral-500"
+                                    x-text="afterTitle"
+                                >Ajouter</p>
+                            </div>
+
+                            <p
+                                class="sr-only"
+                                aria-live="polite"
+                                aria-atomic="true"
+                                x-text="'Étape active : ' + activeTitle"
+                            >Étape active : Organiser</p>
+                        </div>
+
+                        <div class="h-20 w-2.5 shrink-0 overflow-hidden rounded-full bg-neutral-600" aria-hidden="true">
+                            <div
+                                class="sticky-keys-medias__progress-value w-full rounded-full bg-primary-400"
+                                x-bind:style="'--sticky-keys-medias-progress:' + progress"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="project-icon-tile block w-full [--project-icon-tile-padding:clamp(0.5rem,1vw,0.875rem)] [--project-icon-tile-radius:clamp(1.25rem,3vw,2.5rem)]"
+                >
+                    <div
+                        class="sticky-keys-medias__swiper video-text-slider__swiper swiper relative aspect-[1005/570] w-full min-w-0 overflow-hidden rounded-[clamp(0.875rem,2vw,1.75rem)] border border-level-4/60 bg-level-1"
+                        aria-live="off"
+                    >
+                        <div
+                            class="swiper-wrapper"
+                            ty-list="slides"
+                            ty-wy-direction="x"
+                            ty-wy-align="middle center"
+                        >
+                        <article
+                            class="swiper-slide relative"
+                            data-title="Organiser"
+                            data-sticky-keys-medias-slide
+                            ty-list-item="videoSlide"
+                            ty-bind:data-title="key"
+                        >
+                            <h2 class="sticky-keys-medias__static-title h2 mb-5 hidden" ty-text="key">Organiser</h2>
+                            <div class="sticky-keys-medias__media-frame absolute inset-0 overflow-hidden rounded-3xl bg-neutral-800">
+                                <div class="relative h-full overflow-hidden rounded-3xl">
+                                    <video
+                                        class="absolute inset-0 h-full w-full object-cover"
+                                        muted
+                                        playsinline
+                                        preload="metadata"
+                                        poster="https://picsum.photos/id/1039/1600/900.webp"
+                                        ty-bind:poster="poster.resize(1600,900)"
+                                    >
+                                        <source
+                                            src="https://media-gone-wild.tilty.io/video?seed=sticky-organiser"
+                                            ty-src="video.href"
+                                            type="video/mp4"
+                                        />
+                                    </video>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article
+                            class="swiper-slide relative"
+                            data-title="Ajouter"
+                            data-duration="5200"
+                            data-sticky-keys-medias-slide
+                            ty-list-item="imageSlide"
+                            ty-bind:data-title="key"
+                            ty-bind:data-duration="duration"
+                        >
+                            <h2 class="sticky-keys-medias__static-title h2 mb-5 hidden" ty-text="key">Ajouter</h2>
+                            <div class="sticky-keys-medias__media-frame absolute inset-0 overflow-hidden rounded-3xl bg-neutral-800">
+                                <div class="relative h-full overflow-hidden rounded-3xl">
+                                    <img
+                                        class="absolute inset-0 h-full w-full object-cover"
+                                        src="https://picsum.photos/id/1043/1600/900.webp"
+                                        alt="Table de travail avec un ordinateur et des carnets"
+                                        loading="lazy"
+                                        decoding="async"
+                                        ty-src="image.resize(1600,900)"
+                                        ty-alt="image.description"
+                                    />
+                                </div>
+                            </div>
+                        </article>
+
+                        <article
+                            class="swiper-slide relative"
+                            data-title="Modifier"
+                            data-sticky-keys-medias-slide
+                            ty-list-item="ignore"
+                        >
+                            <h2 class="sticky-keys-medias__static-title h2 mb-5 hidden">Modifier</h2>
+                            <div class="sticky-keys-medias__media-frame absolute inset-0 overflow-hidden rounded-3xl bg-neutral-800">
+                                <div class="relative h-full overflow-hidden rounded-3xl">
+                                    <video
+                                        class="absolute inset-0 h-full w-full object-cover"
+                                        muted
+                                        playsinline
+                                        preload="metadata"
+                                        poster="https://picsum.photos/id/1050/1600/900.webp"
+                                    >
+                                        <source
+                                            src="https://media-gone-wild.tilty.io/video?seed=sticky-modifier"
+                                            type="video/mp4"
+                                        />
+                                    </video>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article
+                            class="swiper-slide relative"
+                            data-title="Publier"
+                            data-duration="5800"
+                            data-sticky-keys-medias-slide
+                            ty-list-item="ignore"
+                        >
+                            <h2 class="sticky-keys-medias__static-title h2 mb-5 hidden">Publier</h2>
+                            <div class="sticky-keys-medias__media-frame absolute inset-0 overflow-hidden rounded-3xl bg-neutral-800">
+                                <div class="relative h-full overflow-hidden rounded-3xl">
+                                    <img
+                                        class="absolute inset-0 h-full w-full object-cover"
+                                        src="https://picsum.photos/id/1067/1600/900.webp"
+                                        alt="Ville éclairée au coucher du soleil"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </div>
+                            </div>
+                        </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

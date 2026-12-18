@@ -1,0 +1,21 @@
+/* ── Preset : push-w2e — glissement gauche → droite ────────────────────────── */
+
+@keyframes vt-push-w2e-out {
+  to {
+    transform: translateX(25%);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-push-w2e-in {
+  from { transform: translateX(-100%); }
+}
+
+::view-transition-old(root) {
+  animation: vt-push-w2e-out var(--vt-duration) var(--vt-easing);
+}
+
+::view-transition-new(root) {
+  animation: vt-push-w2e-in var(--vt-duration) var(--vt-easing);
+}
+

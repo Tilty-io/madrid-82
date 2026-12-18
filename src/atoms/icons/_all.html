@@ -1,0 +1,994 @@
+<style>
+body {
+    font-family: sans-serif;
+}
+
+h2 {
+    margin-top: 2em;
+}
+
+.icon-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.icon-item {
+    font-size: 12px;
+    width: 400px;
+    text-align: center;
+}
+
+/* .icon-item svg, .icon-item img {
+    width: 32px;
+    height: 32px;
+} */
+
+code {
+    font-size: 0.9em;
+    background: var(--color-base-200);
+    padding: 2px 4px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 4px;
+    display: block;
+}
+
+code.copied {
+    color: var(--color-success-content);
+    background: var(--color-success);
+}
+
+.icon-name { display: block; }
+
+  </style>
+  <div style="padding: 1em;">
+    <label style="display:block;margin-bottom:1em;">
+      Icon size: <input id="icon-size-input" type="range" min="16" max="128" value="32" style="vertical-align:middle;" />
+      <input id="icon-size-number" type="number" min="8" max="256" value="32" style="width:3em;" /> px
+      &nbsp;|&nbsp; Color:
+      <select id="icon-color-input">
+        <option value="var(--color-primary)">primary</option>
+        <option value="var(--color-secondary)">secondary</option>
+        <option value="var(--color-accent)">accent</option>
+        <option value="var(--color-base-content)">base-content</option>
+      </select>
+      <input id="icon-color-text" type="text" value="var(--color-primary)" style="width:11em;" />
+    </label>
+    <h2>brands</h2>
+    <div class="icon-grid">
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="brands/facebook.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="facebook">facebook.svg</span>
+        <code>&lt;include file="/src/atoms/icons/brands/facebook.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='brands/facebook.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="brands/facebook.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="brands/instagram.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="instagram">instagram.svg</span>
+        <code>&lt;include file="/src/atoms/icons/brands/instagram.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='brands/instagram.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="brands/instagram.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="brands/linkedin.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="linkedin">linkedin.svg</span>
+        <code>&lt;include file="/src/atoms/icons/brands/linkedin.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='brands/linkedin.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="brands/linkedin.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="brands/x.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="x">x.svg</span>
+        <code>&lt;include file="/src/atoms/icons/brands/x.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='brands/x.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="brands/x.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+    </div>    <h2>decorations</h2>
+    <div class="icon-grid">
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="decorations/headline-strokes.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="headline-strokes">headline-strokes.svg</span>
+        <code>&lt;include file="/src/atoms/icons/decorations/headline-strokes.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='decorations/headline-strokes.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="decorations/headline-strokes.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="decorations/wave-rivages.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="wave-rivages">wave-rivages.svg</span>
+        <code>&lt;include file="/src/atoms/icons/decorations/wave-rivages.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='decorations/wave-rivages.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="decorations/wave-rivages.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+    </div>    <h2>decorative</h2>
+    <div class="icon-grid">
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="decorative/wave.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="wave">wave.svg</span>
+        <code>&lt;include file="/src/atoms/icons/decorative/wave.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='decorative/wave.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="decorative/wave.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+    </div>    <h2>lucide</h2>
+    <div class="icon-grid">
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/alert-circle.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="alert-circle">alert-circle.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/alert-circle.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/alert-circle.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/alert-circle.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/align-center-horizontal.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="align-center-horizontal">align-center-horizontal.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/align-center-horizontal.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/align-center-horizontal.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/align-center-horizontal.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/align-justify.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="align-justify">align-justify.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/align-justify.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/align-justify.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/align-justify.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/angry.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="angry">angry.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/angry.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/angry.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/angry.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/annoyed.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="annoyed">annoyed.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/annoyed.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/annoyed.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/annoyed.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/aperture.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="aperture">aperture.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/aperture.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/aperture.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/aperture.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/arrow-down.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="arrow-down">arrow-down.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/arrow-down.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/arrow-down.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/arrow-down.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/arrow-left-right.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="arrow-left-right">arrow-left-right.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/arrow-left-right.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/arrow-left-right.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/arrow-left-right.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/arrow-left.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="arrow-left">arrow-left.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/arrow-left.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/arrow-left.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/arrow-left.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="arrow-right">arrow-right.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/arrow-right.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/arrow-right.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/arrow-right.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="arrow-up-right">arrow-up-right.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/arrow-up-right.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/arrow-up-right.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/arrow-up-right.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/arrow-up.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="arrow-up">arrow-up.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/arrow-up.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/arrow-up.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/arrow-up.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/atom.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="atom">atom.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/atom.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/atom.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/atom.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/badge-euro.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="badge-euro">badge-euro.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/badge-euro.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/badge-euro.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/badge-euro.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/binoculars.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="binoculars">binoculars.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/binoculars.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/binoculars.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/binoculars.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/blend.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="blend">blend.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/blend.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/blend.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/blend.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/blocks.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="blocks">blocks.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/blocks.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/blocks.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/blocks.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/book-marked.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="book-marked">book-marked.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/book-marked.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/book-marked.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/book-marked.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/book-open-text.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="book-open-text">book-open-text.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/book-open-text.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/book-open-text.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/book-open-text.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/bookmark.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="bookmark">bookmark.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/bookmark.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/bookmark.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/bookmark.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/calendar.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="calendar">calendar.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/calendar.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/calendar.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/calendar.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/case-sensitive.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="case-sensitive">case-sensitive.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/case-sensitive.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/case-sensitive.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/case-sensitive.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/chart-column-big.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="chart-column-big">chart-column-big.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/chart-column-big.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/chart-column-big.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/chart-column-big.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/chart-line.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="chart-line">chart-line.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/chart-line.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/chart-line.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/chart-line.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/chart-pie.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="chart-pie">chart-pie.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/chart-pie.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/chart-pie.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/chart-pie.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/check.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="check">check.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/check.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/check.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/check.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/chevron-down.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="chevron-down">chevron-down.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/chevron-down.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/chevron-down.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/chevron-down.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/chevron-left.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="chevron-left">chevron-left.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/chevron-left.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/chevron-left.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/chevron-left.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/chevron-right.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="chevron-right">chevron-right.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/chevron-right.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/chevron-right.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/chevron-right.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/chevron-up.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="chevron-up">chevron-up.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/chevron-up.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/chevron-up.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/chevron-up.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/circle-check-big.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="circle-check-big">circle-check-big.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/circle-check-big.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/circle-check-big.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/circle-check-big.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/circle-chevron-down.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="circle-chevron-down">circle-chevron-down.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/circle-chevron-down.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/circle-chevron-down.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/circle-chevron-down.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/circle-pause.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="circle-pause">circle-pause.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/circle-pause.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/circle-pause.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/circle-pause.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/circle-play.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="circle-play">circle-play.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/circle-play.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/circle-play.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/circle-play.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="circle-x">circle-x.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/circle-x.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/circle-x.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/circle-x.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/clock.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="clock">clock.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/clock.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/clock.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/clock.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/cloud-download.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="cloud-download">cloud-download.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/cloud-download.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/cloud-download.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/cloud-download.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/code-xml.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="code-xml">code-xml.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/code-xml.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/code-xml.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/code-xml.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/columns-3.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="columns-3">columns-3.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/columns-3.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/columns-3.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/columns-3.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/component.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="component">component.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/component.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/component.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/component.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/cookie.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="cookie">cookie.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/cookie.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/cookie.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/cookie.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/copy.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="copy">copy.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/copy.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/copy.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/copy.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/corner-down-right.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="corner-down-right">corner-down-right.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/corner-down-right.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/corner-down-right.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/corner-down-right.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/dna.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="dna">dna.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/dna.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/dna.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/dna.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/ellipsis.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="ellipsis">ellipsis.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/ellipsis.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/ellipsis.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/ellipsis.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/external-link.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="external-link">external-link.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/external-link.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/external-link.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/external-link.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/eye-off.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="eye-off">eye-off.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/eye-off.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/eye-off.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/eye-off.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/eye.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="eye">eye.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/eye.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/eye.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/eye.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/flame.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="flame">flame.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/flame.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/flame.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/flame.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/frown.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="frown">frown.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/frown.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/frown.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/frown.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/gallery-horizontal.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="gallery-horizontal">gallery-horizontal.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/gallery-horizontal.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/gallery-horizontal.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/gallery-horizontal.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/globe.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="globe">globe.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/globe.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/globe.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/globe.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/heart-pulse.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="heart-pulse">heart-pulse.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/heart-pulse.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/heart-pulse.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/heart-pulse.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/heart.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="heart">heart.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/heart.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/heart.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/heart.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/hourglass.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="hourglass">hourglass.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/hourglass.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/hourglass.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/hourglass.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/house.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="house">house.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/house.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/house.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/house.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/image.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="image">image.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/image.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/image.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/image.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/info.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="info">info.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/info.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/info.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/info.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/laugh.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="laugh">laugh.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/laugh.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/laugh.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/laugh.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/layers-2.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="layers-2">layers-2.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/layers-2.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/layers-2.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/layers-2.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/layers.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="layers">layers.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/layers.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/layers.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/layers.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/layout-grid.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="layout-grid">layout-grid.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/layout-grid.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/layout-grid.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/layout-grid.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/layout-panel-top.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="layout-panel-top">layout-panel-top.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/layout-panel-top.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/layout-panel-top.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/layout-panel-top.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/layout-template.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="layout-template">layout-template.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/layout-template.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/layout-template.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/layout-template.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/leaf.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="leaf">leaf.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/leaf.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/leaf.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/leaf.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/lightbulb.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="lightbulb">lightbulb.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/lightbulb.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/lightbulb.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/lightbulb.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/link.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="link">link.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/link.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/link.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/link.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/list-collapse.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="list-collapse">list-collapse.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/list-collapse.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/list-collapse.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/list-collapse.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/list.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="list">list.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/list.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/list.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/list.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/mail.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="mail">mail.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/mail.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/mail.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/mail.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/map-pin.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="map-pin">map-pin.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/map-pin.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/map-pin.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/map-pin.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/maximize.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="maximize">maximize.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/maximize.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/maximize.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/maximize.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/meh.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="meh">meh.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/meh.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/meh.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/meh.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/menu.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="menu">menu.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/menu.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/menu.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/menu.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/message-circle.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="message-circle">message-circle.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/message-circle.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/message-circle.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/message-circle.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/message-square.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="message-square">message-square.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/message-square.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/message-square.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/message-square.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/mic.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="mic">mic.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/mic.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/mic.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/mic.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/minimize.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="minimize">minimize.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/minimize.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/minimize.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/minimize.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/minus.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="minus">minus.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/minus.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/minus.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/minus.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/mouse-pointer-click.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="mouse-pointer-click">mouse-pointer-click.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/mouse-pointer-click.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/mouse-pointer-click.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/mouse-pointer-click.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/move-down.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="move-down">move-down.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/move-down.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/move-down.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/move-down.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/move-left.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="move-left">move-left.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/move-left.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/move-left.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/move-left.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/move-right.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="move-right">move-right.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/move-right.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/move-right.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/move-right.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/move-up.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="move-up">move-up.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/move-up.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/move-up.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/move-up.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/music-2.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="music-2">music-2.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/music-2.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/music-2.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/music-2.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/music.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="music">music.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/music.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/music.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/music.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/newspaper.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="newspaper">newspaper.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/newspaper.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/newspaper.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/newspaper.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/notebook-pen.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="notebook-pen">notebook-pen.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/notebook-pen.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/notebook-pen.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/notebook-pen.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/package-x.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="package-x">package-x.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/package-x.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/package-x.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/package-x.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/paint-roller.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="paint-roller">paint-roller.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/paint-roller.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/paint-roller.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/paint-roller.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/palette.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="palette">palette.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/palette.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/palette.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/palette.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/panel-bottom.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="panel-bottom">panel-bottom.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/panel-bottom.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/panel-bottom.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/panel-bottom.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/panel-right-open.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="panel-right-open">panel-right-open.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/panel-right-open.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/panel-right-open.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/panel-right-open.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/pause.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="pause">pause.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/pause.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/pause.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/pause.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/pencil.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="pencil">pencil.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/pencil.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/pencil.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/pencil.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/person-standing.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="person-standing">person-standing.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/person-standing.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/person-standing.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/person-standing.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/phone.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="phone">phone.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/phone.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/phone.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/phone.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/pilcrow.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="pilcrow">pilcrow.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/pilcrow.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/pilcrow.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/pilcrow.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/play.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="play">play.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/play.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/play.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/play.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/plus.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="plus">plus.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/plus.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/plus.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/plus.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/quote.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="quote">quote.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/quote.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/quote.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/quote.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/radio.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="radio">radio.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/radio.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/radio.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/radio.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/rectangle-horizontal.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="rectangle-horizontal">rectangle-horizontal.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/rectangle-horizontal.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/rectangle-horizontal.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/rectangle-horizontal.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/refresh-cw.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="refresh-cw">refresh-cw.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/refresh-cw.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/refresh-cw.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/refresh-cw.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/rows-3.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="rows-3">rows-3.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/rows-3.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/rows-3.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/rows-3.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/rss.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="rss">rss.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/rss.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/rss.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/rss.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/ruler.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="ruler">ruler.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/ruler.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/ruler.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/ruler.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/search.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="search">search.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/search.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/search.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/search.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/send.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="send">send.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/send.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/send.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/send.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/separator-horizontal.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="separator-horizontal">separator-horizontal.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/separator-horizontal.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/separator-horizontal.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/separator-horizontal.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/shapes.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="shapes">shapes.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/shapes.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/shapes.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/shapes.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/share.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="share">share.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/share.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/share.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/share.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/smile.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="smile">smile.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/smile.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/smile.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/smile.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/sparkle.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="sparkle">sparkle.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/sparkle.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/sparkle.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/sparkle.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/sparkles.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="sparkles">sparkles.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/sparkles.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/sparkles.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/sparkles.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/square-dashed-mouse-pointer.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="square-dashed-mouse-pointer">square-dashed-mouse-pointer.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/square-dashed-mouse-pointer.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/square-dashed-mouse-pointer.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/square-dashed-mouse-pointer.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/square-dashed-text.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="square-dashed-text">square-dashed-text.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/square-dashed-text.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/square-dashed-text.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/square-dashed-text.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/squirrel.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="squirrel">squirrel.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/squirrel.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/squirrel.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/squirrel.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/star.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="star">star.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/star.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/star.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/star.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/sun-moon.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="sun-moon">sun-moon.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/sun-moon.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/sun-moon.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/sun-moon.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/tag.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="tag">tag.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/tag.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/tag.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/tag.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/ticket.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="ticket">ticket.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/ticket.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/ticket.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/ticket.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/trash-2.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="trash-2">trash-2.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/trash-2.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/trash-2.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/trash-2.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/user-check.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="user-check">user-check.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/user-check.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/user-check.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/user-check.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/user-round.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="user-round">user-round.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/user-round.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/user-round.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/user-round.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/user-x.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="user-x">user-x.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/user-x.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/user-x.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/user-x.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/user.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="user">user.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/user.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/user.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/user.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/users.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="users">users.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/users.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/users.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/users.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/waves.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="waves">waves.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/waves.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/waves.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/waves.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide/x.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="x">x.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide/x.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide/x.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide/x.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+    </div>    <h2>lucide-thin</h2>
+    <div class="icon-grid">
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="lucide-thin/squirrel.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="squirrel">squirrel.svg</span>
+        <code>&lt;include file="/src/atoms/icons/lucide-thin/squirrel.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='lucide-thin/squirrel.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="lucide-thin/squirrel.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+    </div>    <h2>mdi</h2>
+    <div class="icon-grid">
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="mdi/material-design.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="material-design">material-design.svg</span>
+        <code>&lt;include file="/src/atoms/icons/mdi/material-design.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='mdi/material-design.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="mdi/material-design.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+    </div>    <h2>phosphor</h2>
+    <div class="icon-grid">
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="phosphor/phosphor-logo-duotone.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="phosphor-logo-duotone">phosphor-logo-duotone.svg</span>
+        <code>&lt;include file="/src/atoms/icons/phosphor/phosphor-logo-duotone.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='phosphor/phosphor-logo-duotone.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="phosphor/phosphor-logo-duotone.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+    </div>    <h2>snippet</h2>
+    <div class="icon-grid">
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="snippet/burger-circle.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="burger-circle">burger-circle.svg</span>
+        <code>&lt;include file="/src/atoms/icons/snippet/burger-circle.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='snippet/burger-circle.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="snippet/burger-circle.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+      <div class="icon-item">
+        <include file="@comp/icon.html" $icon="snippet/burger-swing-circle.svg" $size="32" $color="var(--color-primary)" style="--size:32px; color:var(--color-primary);" />
+        <span class="icon-name" data-name="burger-swing-circle">burger-swing-circle.svg</span>
+        <code>&lt;include file="/src/atoms/icons/snippet/burger-swing-circle.svg" /&gt;</code>
+        <code class="icon-component" data-template="&lt;include file='@comp/icon.html' $icon='snippet/burger-swing-circle.svg' $size='{size}' $color='{color}' /&gt;">&lt;include file="/src/components/icon.html" $icon="snippet/burger-swing-circle.svg" $size="32" $color="var(--color-primary)" /&gt;</code>
+      </div>
+    </div>
+  </div>
+  <script>
+  const sizeInput = document.getElementById('icon-size-input');
+  const sizeNumber = document.getElementById('icon-size-number');
+  const colorInput = document.getElementById('icon-color-input');
+  const colorText = document.getElementById('icon-color-text');
+  function updateIconSize(val) {
+    document.querySelectorAll('.icon-item > svg').forEach(function(svg) {
+      svg.style.setProperty('--size', val + 'px');
+    });
+    sizeInput.value = val;
+    sizeNumber.value = val;
+    document.querySelectorAll('.icon-component').forEach(function(code) {
+      var template = code.getAttribute('data-template');
+      code.textContent = template.replace('{size}', val).replace('{color}', colorInput.value);
+    });
+  }
+  function updateIconColor(val) {
+    document.querySelectorAll('.icon-item > svg').forEach(function(svg) {
+      svg.style.color = val;
+    });
+    colorInput.value = val;
+    colorText.value = val;
+    document.querySelectorAll('.icon-component').forEach(function(code) {
+      var template = code.getAttribute('data-template');
+      code.textContent = template.replace('{size}', sizeInput.value).replace('{color}', val);
+    });
+  }
+  sizeInput.addEventListener('input', function(e) { updateIconSize(e.target.value); });
+  sizeNumber.addEventListener('input', function(e) { updateIconSize(e.target.value); });
+  colorInput.addEventListener('input', function(e) { updateIconColor(e.target.value); });
+  colorText.addEventListener('input', function(e) { updateIconColor(e.target.value); });
+  updateIconSize(sizeInput.value);
+  updateIconColor(colorInput.value);
+  document.querySelectorAll('code').forEach(function(code) {
+    code.addEventListener('click', async function() {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        code.classList.add('copied');
+        var old = code.textContent;
+        code.textContent = 'Copied!';
+        setTimeout(function() {
+          code.classList.remove('copied');
+          code.textContent = old;
+        }, 900);
+      } catch (e) {
+        alert('Copy failed');
+      }
+    });
+  });
+  document.querySelectorAll('.icon-name').forEach(function(span) {
+    span.addEventListener('click', async function() {
+      try {
+        await navigator.clipboard.writeText(span.dataset.name);
+        span.classList.add('copied');
+        var old = span.textContent;
+        span.textContent = 'Copied!';
+        setTimeout(function() {
+          span.classList.remove('copied');
+          span.textContent = old;
+        }, 900);
+      } catch (e) {
+        alert('Copy failed');
+      }
+    });
+  });
+  </script>

@@ -1,0 +1,18 @@
+# Dépendances
+node_modules/
+
+# Build généré
+dist/
+
+# Fichiers SCSS auto-générés
+src/styles/components-all.scss
+src/styles/animations-all.scss
+src/styles/layout-all.scss
+
+# Variables d'environnement locales
+.env.local
+.env.*.local
+
+# IDE JetBrains
+.idea/
+

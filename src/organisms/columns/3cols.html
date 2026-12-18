@@ -1,0 +1,14 @@
+<!---
+  3cols.html — Disposition en trois colonnes avec passage à la ligne
+  Usage : <include file="@org/columns/3cols.html" />
+-->
+
+<section title="3cols" class="bg-neutral">
+    <div class="container-c relative flex flex-wrap justify-center [&>*]:w-full md:[&>*]:max-w-[calc((100%_-_1.5rem)_/_2)] lg:[&>*]:max-w-[calc((100%_-_3rem)_/_3)] py-10 md:py-16 xl:py-20 gap-6" ty-list="items">
+
+        <include file="@org/cards/read.html" ty-list-item="item"/>
+        <include file="@org/cards/read.html"/>
+        <include file="@org/cards/read.html"/>
+
+    </div>
+</section>

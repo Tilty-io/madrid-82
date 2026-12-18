@@ -1,0 +1,23 @@
+/* ── Preset : fade-darken — fondu avec assombrissement et désaturation ──────── */
+/* L'ancienne page s'assombrit et se désature en disparaissant.                */
+/* La nouvelle page entre en fondu simple.                                     */
+@use './shared';
+
+@keyframes vt-fade-darken-out {
+  to { opacity: 0; }
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+}
+
+::view-transition-old(root) {
+  animation: vt-fade-darken-out var(--vt-duration) var(--vt-easing) forwards,
+             vt-darken          var(--vt-duration) var(--vt-easing) forwards;
+}
+
+::view-transition-new(root) {
+  animation: vt-fade-in var(--vt-duration) var(--vt-easing) both;
+  animation-delay: calc(var(--vt-duration) * 0.3);
+}
+

@@ -1,0 +1,184 @@
+<!---
+  form-configurable.html — Formulaire configurable par Tilty
+  Variables : formIdentifier, title, intro, successMessage, submitLabel, loadingLabel, requiredNotice, fields
+  Props : $formIdentifier, $hiddenSource
+-->
+<section title="form-configurable" id="form-configurable" class="container-b">
+    <div class="mx-auto ">
+
+
+        <div class="bg-base-100 lg:rounded-box lg:p-8 lg:shadow-sm">
+            <form x-data="web3Forms"
+                  class="space-y-5"
+                  novalidate
+                  action="https://api.web3forms.com/submit"
+                  method="POST"
+                  x-on:submit="handleSubmit">
+                <input type="hidden" name="access_key" x-bind:value="accessKey">
+                <input type="hidden" name="formulaire" value="{{$formIdentifier=Formulaire configurable}}" ty-value="formIdentifier">
+                <input type="hidden" name="page_url" value="" data-current-page-url>
+
+                <div role="alert" class="alert alert-error" x-show="keyMissing" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
+                    <span class="p-sm">Une erreur est survenue. <code x-text="keyErrorCode"></code></span>
+                </div>
+
+                <div role="alert" class="alert alert-success" x-show="success" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-check-big.svg" $size="24" $color="currentColor" />
+                    <span class="p-sm" ty-text="successMessage">Votre message a bien été envoyé.</span>
+                </div>
+
+                <div role="alert" class="alert alert-error" x-show="submitError" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
+                    <span class="p-sm">Une erreur est survenue lors de l'envoi. <code x-text="submitError"></code></span>
+                </div>
+
+                <div role="alert" class="alert alert-error items-start" x-show="configurationErrorCode" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
+                    <div class="space-y-2">
+                        <p class="p-sm font-medium">Configuration du formulaire incomplète. <code x-text="configurationErrorCode"></code></p>
+                        <p class="p-sm">Certains champs n'ont pas de nom technique et ne peuvent pas être envoyés. Renseignez un nom technique ou un libellé utilisable.</p>
+                        <ul class="p-sm list-disc space-y-1 pl-5" x-show="configurationErrorFields.length">
+                            <template x-for="field in configurationErrorFields" x-bind:key="field">
+                                <li x-text="field"></li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+
+                <fieldset class="space-y-5 transition-opacity"
+                          x-bind:disabled="loading || success"
+                          x-bind:class="{ 'opacity-60': loading || success }">
+                    <div class="grid" ty-list="fields">
+                        <div class="form-control w-full" ty-list-item="textField" ty-wy-ignore="children">
+                            <label class="label mb-2">
+                                <span class="label-text p-sm">
+                                    <span ty-text="label">Nom complet</span><span ty-if="required" aria-hidden="true"> *</span>
+                                </span>
+                            </label>
+                            <input class="input input-bordered w-full validator"
+                                   type="text"
+                                   name="nom"
+                                   placeholder="Votre nom"
+                                   data-required="true"
+                                   required
+                                   ty-bind:name="name"
+                                   ty-placeholder="placeholder"
+                                   ty-bind:data-required="required" />
+                            <p class="validator-hint" ty-if="hint" ty-text="hint">Ce champ est obligatoire.</p>
+                        </div>
+
+                        <div class="form-control w-full" ty-list-item="emailField" ty-wy-ignore="children">
+                            <label class="label mb-2">
+                                <span class="label-text p-sm">
+                                    <span ty-text="label">Adresse e-mail</span><span ty-if="required" aria-hidden="true"> *</span>
+                                </span>
+                            </label>
+                            <input class="input input-bordered w-full validator"
+                                   type="email"
+                                   name="email"
+                                   placeholder="vous@exemple.com"
+                                   data-required="true"
+                                   required
+                                   ty-bind:name="name"
+                                   ty-placeholder="placeholder"
+                                   ty-bind:data-required="required" />
+                            <p class="validator-hint" ty-if="hint" ty-text="hint">Saisissez une adresse e-mail valide.</p>
+                        </div>
+
+                        <div class="form-control w-full" ty-list-item="telField" ty-wy-ignore="children">
+                            <label class="label mb-2">
+                                <span class="label-text p-sm">
+                                    <span ty-text="label">Téléphone</span><span ty-if="required" aria-hidden="true"> *</span>
+                                </span>
+                            </label>
+                            <input class="input input-bordered w-full validator"
+                                   type="tel"
+                                   name="telephone"
+                                   placeholder="06 12 34 56 78"
+                                   data-required="false"
+                                   ty-bind:name="name"
+                                   ty-placeholder="placeholder"
+                                   ty-bind:data-required="required" />
+                            <p class="validator-hint" ty-if="hint" ty-text="hint">Indiquez un numéro de téléphone valide.</p>
+                        </div>
+
+                        <div class="form-control w-full" ty-list-item="textareaField" ty-wy-ignore="children">
+                            <label class="label mb-2">
+                                <span class="label-text p-sm">
+                                    <span ty-text="label">Message</span><span ty-if="required" aria-hidden="true"> *</span>
+                                </span>
+                            </label>
+                            <textarea class="textarea textarea-bordered min-h-36 w-full rounded-3xl validator"
+                                      name="message"
+                                      placeholder="Décrivez votre besoin..."
+                                      data-required="true"
+                                      required
+                                      ty-bind:name="name"
+                                      ty-placeholder="placeholder"
+                                      ty-bind:data-required="required"></textarea>
+                            <p class="validator-hint" ty-if="hint" ty-text="hint">Le message est obligatoire.</p>
+                        </div>
+
+                        <div class="form-control w-full" ty-list-item="selectField" ty-wy-ignore="children">
+                            <label class="label mb-2">
+                                <span class="label-text p-sm">
+                                    <span ty-text="label">Sujet</span><span ty-if="required" aria-hidden="true"> *</span>
+                                </span>
+                            </label>
+                            <select class="select select-bordered w-full validator"
+                                    name="sujet"
+                                    data-required="true"
+                                    required
+                                    ty-bind:name="name"
+                                    ty-bind:data-required="required"
+                                    ty-list="options">
+                                <option value="" disabled selected ty-list-item="placeholderOption" ty-value="optionValue" ty-text="label">Sélectionnez un sujet</option>
+                                <option value="devis" ty-list-item="option" ty-value="optionValue" ty-text="label">Demande de devis</option>
+                                <option value="rendez-vous" ty-list-item="ignore">Prise de rendez-vous</option>
+                                <option value="autre" ty-list-item="ignore">Autre demande</option>
+                            </select>
+                            <p class="validator-hint" ty-if="hint" ty-text="hint">Veuillez sélectionner une option.</p>
+                        </div>
+
+                        <div class="form-control w-full" ty-list-item="checkboxField" ty-wy-ignore="children">
+                            <label class="grid cursor-pointer grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1">
+                                <input class="checkbox checkbox-primary validator"
+                                       type="checkbox"
+                                       name="consentement"
+                                       value="oui"
+                                       data-required="true"
+                                       required
+                                       ty-bind:name="name"
+                                       ty-value="checkedValue"
+                                       ty-checked="defaultValue"
+                                       ty-bind:data-required="required" />
+                                <span class="p-sm">
+                                    <span ty-text="label">J'accepte d'être recontacté dans le cadre de ma demande.</span><span ty-if="required" aria-hidden="true"> *</span>
+                                </span>
+                                <span class="validator-hint col-start-2" ty-if="hint" ty-text="hint">Vous devez accepter pour continuer.</span>
+                            </label>
+                        </div>
+
+                        <input type="hidden"
+                               name="source"
+                               value="{{$hiddenSource=sections}}"
+                               ty-list-item="hiddenField"
+                               ty-wy-ignore="children"
+                               ty-bind:name="name"
+                               ty-value="hiddenValue" />
+                    </div>
+
+                    <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                        <p class="caption text-base-content/60" ty-if="requiredNotice" ty-text="requiredNotice">* Champs obligatoires</p>
+                        <button class="btn btn-primary btn-lg" type="submit" x-bind:disabled="loading">
+                            <span class="loading loading-spinner loading-sm" x-show="loading" x-cloak></span>
+                            <span x-show="!loading" ty-text="submitLabel">Envoyer</span>
+                            <span x-show="loading" x-cloak ty-text="loadingLabel">Envoi en cours...</span>
+                        </button>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</section>

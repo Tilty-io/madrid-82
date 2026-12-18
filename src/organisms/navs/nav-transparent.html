@@ -1,0 +1,62 @@
+<!---
+  nav-transparent.html — Navbar smart avec méga menu responsive
+  Variables Tilty : globals.nav.logo, globals.nav.mainNav, globals.nav.cta
+  Comportement : NavScrolled masque la barre au scroll et MegaMenu gère les sous-menus.
+-->
+<div title="nav-transparent" ty-scope="globals.nav" x-data="navScrolled" class="is-fixed-nav">
+  <div x-data="megaMenu()"
+       x-effect="document.body.classList.toggle('overflow-hidden', mobileOpen === true)"
+       x-on:scroll.window="activeDesktopMenu = null; clickedDesktopMenu = null"
+       x-on:wheel.window="activeDesktopMenu = null; clickedDesktopMenu = null"
+       x-on:touchmove.window="activeDesktopMenu = null; clickedDesktopMenu = null">
+
+    <header
+            x-bind:class="{ '-translate-y-full': isHidden }"
+            class="fixed top-0 left-0 z-50 w-full bg-gradient-to-b from-base-content/80 via-base-content/40 to-transparent text-primary-content transition-all duration-300 ease-in-out">
+
+      <!-- Verre dépoli en dégradé -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-[200%] backdrop-blur-none [mask-image:linear-gradient(to_bottom,var(--color-base-content)_0%,var(--color-base-content)_30%,transparent_70%)]"></div>
+
+      <div class="navbar container-d relative px-6 py-8 lg:px-7 lg:py-13">
+
+        <!-- Logo -->
+        <div class="navbar-start w-auto flex-none" ty-scope="logo" ty-wy-ignore="children">
+          <a href="#" ty-href="link" class="flex items-center gap-3">
+            <img src="https://media-gone-wild.tilty.io/logo"
+                 ty-src="image.resize(600,300)"
+                 alt="Logo"
+                 ty-alt="image.description"
+                 class="h-12 w-auto brightness-0 invert lg:h-16" />
+          </a>
+        </div>
+
+        <!-- Méga menu desktop : même structure Tilty que les navigations dropdown. -->
+        <include file="@org/navs/megamenu/mega-menu-desktop.html" class="text-primary-content lg:!flex lg:!flex-1 lg:justify-center" />
+
+        <!-- Actions droite -->
+        <include file="@org/navs/megamenu/mega-menu-actions.html" class="items-center lg:ml-8">
+          <!-- Burger arrow-right -->
+          <div class="lg:hidden flex">
+            <div class="burger-button burger-button-arrow-right burger-button-circle"
+                 x-bind:class="{
+                     'is-opened': mobileOpen === true,
+                     'is-closed': mobileOpen === false,
+                 }"
+                 x-on:click="toggleMobileMenu()"
+                 x-bind:aria-expanded="mobileOpen === true"
+                 role="button"
+                 aria-controls="mega-menu-mobile"
+                 aria-label="Menu">
+              <span></span>
+              <svg x="0" y="0" width="54px" height="54px" viewBox="0 0 54 54">
+                <circle cx="27" cy="27" r="26"></circle>
+              </svg>
+            </div>
+          </div>
+        </include>
+      </div>
+    </header>
+
+    <include file="@org/navs/megamenu/mega-menu-mobile.html" class="lg:!hidden" />
+  </div>
+</div>

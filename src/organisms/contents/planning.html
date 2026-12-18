@@ -1,0 +1,15 @@
+<!---
+  planning.html — Disposition en quatre colonnes avec passage à la ligne
+  Usage : <include file="@org/contents/planning.html" />
+-->
+
+<section title="planning" class="bg-neutral">
+    <div class="container-c  relative flex flex-wrap justify-center [&>*]:w-full md:[&>*]:max-w-[calc((100%_-_1.5rem)_/_2)] lg:[&>*]:max-w-[calc((100%_-_3rem)_/_3)] xl:[&>*]:max-w-[calc((100%_-_4.5rem)_/_4)] gap-6" ty-list="items" ty-wy-direction="x">
+
+        <include file="@mol/card/card-planning.html" ty-list-item="item"/>
+        <include file="@mol/card/card-planning.html"/>
+        <include file="@mol/card/card-planning.html"/>
+        <include file="@mol/card/card-planning.html"/>
+
+    </div>
+</section>

@@ -1,0 +1,20 @@
+<!---
+  card-bg-square.html — Carte à image carrée avec texte superposé en bas à gauche
+  Variables : image, title, linkLabel, href
+-->
+<article class="group relative aspect-square overflow-hidden rounded-2xl">
+  <img
+    src="https://picsum.photos/id/118/1200/1200.webp"
+    ty-src="image.resize(1200,1200)"
+    ty-alt="title"
+    alt="Planche à découper en bois"
+    class="size-full object-cover transition duration-500 group-hover:scale-105"
+    loading="lazy"
+    decoding="async" />
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-900/90 via-neutral-900/20 to-transparent"></div>
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 p-6 text-white">
+    <h3 class="h3" ty-text="title">Atelier bois</h3>
+    <span class="p-lg mt-0.5 block" ty-text="linkLabel">Découvrir</span>
+  </div>
+  <a href="#" ty-if="link" ty-href="link" class="absolute inset-0 z-10 rounded-2xl" aria-label="Découvrir la carte"></a>
+</article>

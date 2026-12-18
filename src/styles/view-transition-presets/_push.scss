@@ -1,0 +1,22 @@
+/* ── Preset : push — glissement horizontal ─────────────────────────────────── */
+/* Ancienne page sort vers la gauche, nouvelle entre par la droite             */
+
+@keyframes vt-push-out {
+  to {
+    transform: translateX(-25%);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-push-in {
+  from { transform: translateX(100%); }
+}
+
+::view-transition-old(root) {
+  animation: vt-push-out var(--vt-duration) var(--vt-easing);
+}
+
+::view-transition-new(root) {
+  animation: vt-push-in var(--vt-duration) var(--vt-easing);
+}
+

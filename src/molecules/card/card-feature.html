@@ -1,0 +1,14 @@
+<!---
+  card-feature.html — editorial
+  Variables : titre, description,image
+-->
+<article class="group relative flex min-w-xs flex-col space-gap rounded-2xl bg-level-1 shadow-2xl transition-colors duration-500 [&:has(>a):hover]:bg-level-2 space-padding">
+
+    <include file="@at/image/icon-sm.html"/>
+    <include file="@at/text/h5.html"/>
+    <include file="@at/text/p-sm.html" class="text-level-5"/>
+    <include file="@at/button/link.html"/>
+    <!--- Lien global conditionnel : si le CTA est renseigné, toute la carte devient cliquable. -->
+    <a href="#" ty-if="url" ty-href="url" ty-bind:aria-label="label"
+       class="absolute inset-0 z-10" aria-label="En savoir plus"></a>
+</article>

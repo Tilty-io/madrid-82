@@ -1,0 +1,70 @@
+<!---
+  download.html — Accordéon de téléchargements de documents
+  Variables : title, downloads, downloads.fichier, downloads.fichier.href, downloads.fichier.name, downloads.fichier.description, downloads.fichier.type, downloads.fichier.extension, downloads.fichier.size, downloads.fichier.humanSize
+-->
+<details
+        class="collapse collapse-arrow rounded-none rounded-tr-[2rem] pr-6 md:rounded-tr-[3rem]"
+        ty-wy-direction="x"
+        ty-wy-align="middle right"
+>
+    <summary class="collapse-title flex min-h-0 items-center gap-4 py-6 pl-6 pr-12 text-left">
+        <span data-download-group-icon class="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-content">
+            <include file="@comp/icon.html" $icon="lucide/cloud-download.svg" $size="24" $color="currentColor"/>
+        </span>
+        <span class="h3" ty-text="title">Documents à télécharger</span>
+    </summary>
+
+    <div class="collapse-content !px-0 !pb-8 md:!pb-10">
+        <div class="grid pl-6" ty-list="downloads">
+            <a
+                    class="flex min-h-20 w-full items-center justify-between gap-4 border-b border-base-content/30 px-5 text-left transition-colors hover:bg-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    href="/documents/brochure-commerciale.pdf"
+                    download="brochure-commerciale.pdf"
+                    ty-href="href"
+                    ty-bind:download="name"
+                    ty-bind:aria-label="'Télécharger : ' + name"
+                    ty-list-item="download"
+                    ty-wy-direction="y"
+                    ty-wy-align="middle right"
+            >
+                <span class="flex min-w-0 flex-col items-start gap-1">
+                    <span class="p font-semibold" ty-text="description ? description : name">Brochure commerciale</span>
+                    <span class="caption text-base-content/60" ty-text="extension + ' - ' + humanSize">PDF - 2,4 Mo</span>
+                </span>
+                <span class="shrink-0">
+                    <include file="@comp/icon.html" $icon="lucide/cloud-download.svg" $size="22" $color="currentColor"/>
+                </span>
+            </a>
+
+            <a
+                    class="flex min-h-20 w-full items-center justify-between gap-4 border-b border-base-content/30 px-5 text-left transition-colors hover:bg-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    href="/documents/fiche-technique.pdf"
+                    download="fiche-technique.pdf"
+                    ty-list-item="ignore"
+            >
+                <span class="flex min-w-0 flex-col items-start gap-1">
+                    <span class="p font-semibold">Fiche technique</span>
+                    <span class="caption text-base-content/60">PDF - 850 Ko</span>
+                </span>
+                <span class="shrink-0">
+                    <include file="@comp/icon.html" $icon="lucide/cloud-download.svg" $size="22" $color="currentColor"/>
+                </span>
+            </a>
+
+            <a
+                    class="flex min-h-20 w-full items-center justify-between gap-4 px-5 text-left transition-colors hover:bg-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    href="/documents/tarifs.pdf"
+                    download="tarifs.pdf"
+                    ty-list-item="ignore"
+            >
+                <span class="flex min-w-0 flex-col items-start gap-1">
+                    <span class="p font-semibold">Tarifs</span>
+                    <span class="caption text-base-content/60">PDF - 1,1 Mo</span>
+                </span>
+                <span class="shrink-0">
+                    <include file="@comp/icon.html" $icon="lucide/cloud-download.svg" $size="22" $color="currentColor"/>
+                </span>
+            </a>
+        </div>
+    </div>
+</details>

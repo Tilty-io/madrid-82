@@ -1,0 +1,44 @@
+<!---
+  swiper-slide.html — Diaporama plein format avec barre de progression et navigation (Swiper)
+  ──────────────────────────────────────────────────────────────────────────────────────────
+  Usage : copier ce bloc et remplacer les URLs + textes alt.
+-->
+<div title="swiper-slide" x-data="swiper(
+{
+  loop: true,
+  autoplay: true,
+  effect: 'fade',
+  fadeEffect: { crossFade: true },
+  pagination: { el: '.swiper-pagination', type: 'progressbar' },
+  navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev', addIcons: false } })"
+     class="swiper swiper--progress-bottom aspect-square sm:aspect-video w-full relative bg-base-200 rounded-none md:rounded-box overflow-hidden [--swiper-navigation-color:var(--color-neutral-0)]">
+  <div class="swiper-wrapper" ty-list="slides" ty-wy-ignore="children">
+    <div class="swiper-slide relative" ty-list-item="slide" >
+      <img class="h-full w-full object-cover"
+           ty-src="this.resize(1600,900)"
+           ty-alt="this.description"
+           src="https://picsum.photos/id/10/2000/2000.webp" alt="Photo 1" loading="lazy" decoding="async" />
+      <figcaption class="caption absolute bottom-6 left-0 right-0 px-6 text-neutral-0 drop-shadow" ty-text="this.description">Légende de la première photo</figcaption>
+    </div>
+    <div class="swiper-slide relative" ty-list-item="ignore">
+      <img class="h-full w-full object-cover" src="https://picsum.photos/id/20/1600/900.webp" alt="Photo 2" loading="lazy" decoding="async" />
+      <figcaption class="caption absolute bottom-6 left-0 right-0 px-6 text-neutral-0 drop-shadow">Légende de la deuxième photo</figcaption>
+    </div>
+    <div class="swiper-slide relative" ty-list-item="ignore">
+      <img class="h-full w-full object-cover" src="https://picsum.photos/id/30/1600/900.webp" alt="Photo 3" loading="lazy" decoding="async" />
+      <figcaption class="caption absolute bottom-6 left-0 right-0 px-6 text-neutral-0 drop-shadow">Légende de la troisième photo</figcaption>
+    </div>
+    <div class="swiper-slide relative" ty-list-item="ignore">
+      <img class="h-full w-full object-cover" src="https://picsum.photos/id/40/1600/900.webp" alt="Photo 4" loading="lazy" decoding="async" />
+      <figcaption class="caption absolute bottom-6 left-0 right-0 px-6 text-neutral-0 drop-shadow">Légende de la quatrième photo</figcaption>
+    </div>
+  </div>
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-prev">
+    <include file="@comp/icon.html" $icon="lucide/chevron-left.svg" class="icon--thin" />
+  </div>
+  <div class="swiper-button-next">
+    <include file="@comp/icon.html" $icon="lucide/chevron-right.svg" class="icon--thin" />
+  </div>
+</div>
+

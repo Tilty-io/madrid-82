@@ -1,0 +1,118 @@
+<!---
+  nav-logo-center.html — Navbar avec logo centré, navigation desktop et rideau plein écran
+  ────────────────────────────────────────────────────────────────────────────────
+  Usage : copier ce bloc en haut de page, remplacer les liens.
+  Requiert : composant Alpine.js `navScrolled` (enregistré dans main.js).
+  Desktop : ligne 1 = nav centrée + Instagram | ligne 2 = logo grand centré.
+  Mobile  : fixed, disparaît au scroll bas, réapparaît au scroll haut. Rideau plein écran depuis la droite.
+-->
+<div title="nav-logo-center"
+     ty-scope="globals.nav"
+     x-data="navScrolled" class="is-fixed-nav"
+     x-effect="document.body.classList.toggle('overflow-hidden', drawerOpen === true)">
+
+    <header class="fixed top-0 left-0 w-full z-50 bg-base-100 transition-all duration-300 ease-in-out"
+            x-bind:class="{ '-translate-y-full': isHidden }">
+        <div class="container-c">
+
+            <!--- Desktop  : logo grand centré -->
+            <div class="hidden lg:flex justify-center py-6" ty-scope="logo" ty-wy-ignore="children">
+                <a href="#" ty-href="link" class="hover:opacity-80 transition-opacity">
+                    <img ty-src="image" src="https://media-gone-wild.tilty.io/logo?id=716bd7c908c5" alt="logo" class="h-40 w-auto" />
+                </a>
+            </div>
+
+            <!--- Desktop  : nav centrée + burger à droite -->
+            <div class="hidden lg:flex items-center justify-center relative py-2">
+                <nav>
+                    <ul class="menu menu-horizontal gap-1 px-0" ty-list="mainNav" ty-wy-direction="x" ty-wy-align="bottom center" ty-wy-offset="0 20">
+                        <li ty-list-item="link" ty-wy-ignore="children" >
+                            <a href="#" class="p-sm rounded-btn font-medium hover:underline underline-offset-4 hover:bg-transparent hover:text-inherit"
+                               ty-href="link"
+                               ty-text="label"
+                            >Programme</a>
+                        </li>
+                        <li ty-list-item="ignore"><a href="#" class="p-sm rounded-btn font-medium hover:underline underline-offset-4 hover:bg-transparent hover:text-inherit">Artistes</a></li>
+                        <li ty-list-item="ignore"><a href="#" class="p-sm rounded-btn font-medium hover:underline underline-offset-4 hover:bg-transparent hover:text-inherit">Infos pratiques</a></li>
+                        <li ty-list-item="ignore"><a href="#" class="p-sm rounded-btn font-medium hover:underline underline-offset-4 hover:bg-transparent hover:text-inherit">Actualités</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!--- Mobile : logo centré + burger à droite -->
+            <div class="flex lg:hidden items-center relative py-3">
+                <div class="absolute inset-x-0 flex justify-center pointer-events-none">
+                    <a ty-href="logo.link" href="#" class="hover:opacity-80 transition-opacity pointer-events-auto">
+                        <img ty-src="logo.image" src="https://media-gone-wild.tilty.io/logo?id=716bd7c908c5" alt="logo"
+                             class="h-10 w-auto px-16 object-contain" />
+                    </a>
+                </div>
+                <div class="ml-auto">
+                    <include file="@at/snippet/burger-swing-circle.html"
+                             x-bind:class="{ 'is-opened': drawerOpen === true, 'is-closed': drawerOpen === false }"
+                             x-on:click="toggleDrawer()" />
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!--- Rideau plein écran — glisse depuis la droite -->
+    <div class="fixed inset-0 z-40 bg-base-100 text-base-content overflow-y-auto" data-lenis-prevent
+         x-show="drawerOpen === true"
+         x-effect="!drawerOpen && ($el.scrollTop = 0)"
+         x-transition:enter="transition-[clip-path] duration-700 ease-in-out"
+         x-transition:enter-start="[clip-path:inset(0_0_100%_0)]"
+         x-transition:enter-end="[clip-path:inset(0_0_0%_0)]"
+         x-transition:leave="transition-[clip-path] duration-500 ease-in-out"
+         x-transition:leave-start="[clip-path:inset(0_0_0%_0)]"
+         x-transition:leave-end="[clip-path:inset(0_0_100%_0)]"
+         x-cloak>
+        <div class="container mx-auto px-6 pt-28 pb-8 min-h-full flex flex-col ">
+
+
+            <div class="flex-1 flex flex-col justify-center gap-3">
+
+                <!-- reprise de la nav desktop -->
+                <ul class="flex-1 flex flex-col items-center justify-center gap-3 lg:hidden"
+                    data-reveal="stagger" data-reveal-preset="maskRight" data-reveal-stagger="0.25" data-reveal-duration="0.5"
+                    ty-list="mainNav">
+                    <li ty-list-item="link" ty-wy-ignore="children">
+                        <a href="#" class="p-sm rounded-btn font-medium hover:underline underline-offset-4 hover:bg-transparent hover:text-inherit"
+                           ty-href="link"
+                           ty-text="label"
+                        >Programme</a>
+                    </li>
+                    <li ty-list-item="ignore"><a href="#" class="p-sm rounded-btn font-medium hover:underline underline-offset-4 hover:bg-transparent hover:text-inherit">Artistes</a></li>
+                    <li ty-list-item="ignore"><a href="#" class="p-sm rounded-btn font-medium hover:underline underline-offset-4 hover:bg-transparent hover:text-inherit">Infos pratiques</a></li>
+                    <li ty-list-item="ignore"><a href="#" class="p-sm rounded-btn font-medium hover:underline underline-offset-4 hover:bg-transparent hover:text-inherit">Actualités</a></li>
+                </ul>
+            </div>
+
+
+
+
+
+
+            <!--- Pied du rideau -->
+            <div class="mt-auto pt-6 flex justify-center gap-4"
+                 data-reveal="stagger" data-reveal-preset="maskRight" data-reveal-stagger="0.25" data-reveal-duration="0.5" data-reveal-delay="1.5"
+                 ty-list="secondaryLinks" ty-wy-direction="x" ty-wy-align="top center" ty-wy-offset="0 -20">
+                <a href="https://instagram.com" target="_blank" class="p hover:underline underline-offset-4"
+                   ty-list-item="link"
+                   ty-text="label"
+                   ty-href="link"
+                   ty-wy-ignore="children">
+                    Instagram
+                </a>
+                <a href="#" target="_blank" class="p hover:underline underline-offset-4"
+                   ty-list-item="ignore">
+                    Mentions légales
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+

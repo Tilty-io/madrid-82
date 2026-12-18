@@ -1,0 +1,24 @@
+/* ── Preset : star-wars-e2w — wipe droite → gauche ─────────────────────────── */
+@use './shared';
+@use './star-wars-pre-transition' as pre;
+
+/* Révélation de la nouvelle page : le snapshot est d'abord réduit au bord
+ * droit, puis s'ouvre vers la gauche comme un volet venant de la droite. */
+@keyframes vt-sw-e2w-wipe {
+  from { clip-path: inset(0 0 0 100%); }
+  to   { clip-path: inset(0 0 0 0%); }
+}
+
+@include pre.curtain('star-wars-e2w', 'vt-pre-sw-e2w');
+
+/* Ancienne page : assombrissement/désaturation partagé avec les autres presets
+ * de la famille star-wars. */
+::view-transition-old(root) {
+  animation: vt-darken var(--vt-duration) linear forwards;
+}
+
+/* Nouvelle page : wipe droite -> gauche. */
+::view-transition-new(root) {
+  animation: vt-sw-e2w-wipe var(--vt-duration) linear;
+}
+

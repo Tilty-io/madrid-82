@@ -1,0 +1,249 @@
+<include file="@layout/common.html" $title="Démo — View Transitions">
+
+    <!--- demo-view-transitions.html — Prévisualisation des presets de transition entre pages -->
+    <!-- Ce <link> est détecté par Vite et bundlé uniquement pour cette page -->
+    <link rel="stylesheet" href="/src/animations/view-transitions/demo-view-transitions.scss" />
+
+    <div class="container-c py-10">
+
+        <header class="mx-auto max-w-3xl px-6 py-20 text-center md:py-28">
+            <p class="label text-primary mb-4">développement</p>
+            <h1 class="headline mb-6">Transitions de page</h1>
+            <p class="lead text-level-7 mb-10">Cette page est un catalogue interactif. Elle vous permet de prévisualiser toutes les animations de transition disponibles entre deux pages, directement ici et sans avoir à naviguer.</p>
+            <p class="p mx-auto mb-6 max-w-2xl opacity-70">Pour appliquer l'une de ces transitions à l'ensemble du site, il suffit de décommenter la ligne <code class="kbd-inline">@use</code> correspondante dans le fichier <code class="kbd-inline">src/styles/view-transitions.scss</code>.</p>
+            <div class="alert alert-info mx-auto max-w-2xl text-left">
+                <include file="@comp/icon.html" $icon="lucide/lightbulb.svg" $size="20" />
+                <span class="p-sm"><strong>Sur-mesure :</strong> N'hésitez pas à demander à une IA de modifier un preset existant (couleur, vitesse, direction) ou d'en coder un tout nouveau (rotation, zoom, 3D...) !</span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- ════ Fondus & filtres ════════════════════════════════════════ -->
+            <div class="col-span-full space-y-1 pt-2">
+                <h2 class="h3">Fondus &amp; filtres</h2>
+                <p class="caption opacity-60">Animent <code class="kbd-inline">opacity</code> et/ou <code class="kbd-inline">filter</code> sur les deux snapshots. Aucune translation de page.</p>
+            </div>
+
+            <!-- ── fade ─────────────────────────────────────────────────── -->
+            <div class="card bg-base-100 border border-base-200 demo-preset-fade" x-data="{ playing: false }">
+                <figure class="vt-stage m-0">
+                    <div class="vt-backdrop"></div>
+                    <div class="vt-panel vt-panel-new" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-b.html" />
+                    </div>
+                    <div class="vt-panel vt-panel-old" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-a.html" />
+                    </div>
+                </figure>
+                <div class="card-body p-4 flex-row items-center justify-between">
+                    <code class="code-inline opacity-50">fade</code>
+                    <button class="btn btn-sm btn-primary" x-bind:disabled="playing"
+                            x-on:click="playing = true; setTimeout(() => playing = false, 3000)">
+                        <include file="@comp/icon.html" $icon="lucide/play.svg" $size="14" $color="currentColor" /> Jouer
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── blur ─────────────────────────────────────────────────── -->
+            <div class="card bg-base-100 border border-base-200 demo-preset-blur" x-data="{ playing: false }">
+                <figure class="vt-stage m-0">
+                    <div class="vt-backdrop"></div>
+                    <div class="vt-panel vt-panel-new" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-b.html" />
+                    </div>
+                    <div class="vt-panel vt-panel-old" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-a.html" />
+                    </div>
+                </figure>
+                <div class="card-body p-4 flex-row items-center justify-between">
+                    <code class="code-inline opacity-50">blur</code>
+                    <button class="btn btn-sm btn-primary" x-bind:disabled="playing"
+                            x-on:click="playing = true; setTimeout(() => playing = false, 3000)">
+                        <include file="@comp/icon.html" $icon="lucide/play.svg" $size="14" $color="currentColor" /> Jouer
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── fade-brightness ──────────────────────────────────────── -->
+            <div class="card bg-base-100 border border-base-200 demo-preset-fade-brightness" x-data="{ playing: false }">
+                <figure class="vt-stage m-0">
+                    <div class="vt-backdrop"></div>
+                    <div class="vt-panel vt-panel-new" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-b.html" />
+                    </div>
+                    <div class="vt-panel vt-panel-old" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-a.html" />
+                    </div>
+                </figure>
+                <div class="card-body p-4 flex-row items-center justify-between">
+                    <code class="code-inline opacity-50">fade-brightness</code>
+                    <button class="btn btn-sm btn-primary" x-bind:disabled="playing"
+                            x-on:click="playing = true; setTimeout(() => playing = false, 3000)">
+                        <include file="@comp/icon.html" $icon="lucide/play.svg" $size="14" $color="currentColor" /> Jouer
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── fade-darken ───────────────────────────────────────────── -->
+            <div class="card bg-base-100 border border-base-200 demo-preset-fade-darken" x-data="{ playing: false }">
+                <figure class="vt-stage m-0">
+                    <div class="vt-backdrop"></div>
+                    <div class="vt-panel vt-panel-new" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-b.html" />
+                    </div>
+                    <div class="vt-panel vt-panel-old" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-a.html" />
+                    </div>
+                </figure>
+                <div class="card-body p-4 flex-row items-center justify-between">
+                    <code class="code-inline opacity-50">fade-darken</code>
+                    <button class="btn btn-sm btn-primary" x-bind:disabled="playing"
+                            x-on:click="playing = true; setTimeout(() => playing = false, 3000)">
+                        <include file="@comp/icon.html" $icon="lucide/play.svg" $size="14" $color="currentColor" /> Jouer
+                    </button>
+                </div>
+            </div>
+
+            <!-- ════ Glissement ══════════════════════════════════════════════ -->
+            <div class="col-span-full space-y-1 pt-2">
+                <h2 class="h3">Glissement</h2>
+                <p class="caption opacity-60">L'ancienne page glisse vers la gauche pendant que la nouvelle entre par la droite (<code class="kbd-inline">translateX</code>).</p>
+            </div>
+
+            <!-- ── push — toutes directions ────────────────────────────── -->
+            <div class="card bg-base-100 border border-base-200"
+                 x-data="{ playing: false, dir: 'push-w2e' }"
+                 x-bind:class="'demo-preset-' + dir">
+                <figure class="vt-stage m-0">
+                    <div class="vt-backdrop"></div>
+                    <div class="vt-panel vt-panel-new" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-b.html" />
+                    </div>
+                    <div class="vt-panel vt-panel-old" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-a.html" />
+                    </div>
+                </figure>
+                <div class="card-body p-4 flex-row items-center justify-between gap-2">
+                    <code class="code-inline opacity-50 shrink-0" x-text="dir"></code>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <select class="select select-xs" x-model="dir" x-on:change="playing = false">
+                            <option value="push-w2e">→ w2e</option>
+                            <option value="push-e2w">← e2w</option>
+                            <option value="push-n2s">↓ n2s</option>
+                            <option value="push-s2n">↑ s2n</option>
+                        </select>
+                        <button class="btn btn-sm btn-primary" x-bind:disabled="playing"
+                                x-on:click="playing = true; setTimeout(() => playing = false, 3000)">
+                            <include file="@comp/icon.html" $icon="lucide/play.svg" $size="14" $color="currentColor" /> Jouer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ════ Wipe ════════════════════════════════════════════════════ -->
+            <div class="col-span-full space-y-1 pt-2">
+                <h2 class="h3">Wipe</h2>
+                <p class="caption opacity-60">La nouvelle page se pose par-dessus l'ancienne via <code class="kbd-inline">clip-path</code>. L'ancienne s'assombrit et se désature. 9 directions disponibles.</p>
+            </div>
+
+            <!-- ── star-wars — toutes directions ────────────────────────────── -->
+            <div class="card bg-base-100 border border-base-200"
+                 x-data="{ playing: false, dir: 'star-wars-w2e' }"
+                 x-bind:class="'demo-preset-' + dir">
+                <figure class="vt-stage m-0">
+                    <div class="vt-backdrop"></div>
+                    <div class="vt-panel vt-panel-new" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-b.html" />
+                    </div>
+                    <div class="vt-panel vt-panel-old" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-a.html" />
+                    </div>
+                </figure>
+                <div class="card-body p-4 flex-row items-center justify-between gap-2">
+                    <code class="code-inline opacity-50 shrink-0" x-text="dir"></code>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <select class="select select-xs" x-model="dir" x-on:change="playing = false">
+                            <optgroup label="Cardinaux">
+                                <option value="star-wars-w2e">w2e</option>
+                                <option value="star-wars-e2w">e2w</option>
+                                <option value="star-wars-n2s">n2s</option>
+                                <option value="star-wars-s2n">s2n</option>
+                            </optgroup>
+                            <optgroup label="Diagonaux">
+                                <option value="star-wars-nw2se">nw2se</option>
+                                <option value="star-wars-ne2sw">ne2sw</option>
+                                <option value="star-wars-sw2ne">sw2ne</option>
+                                <option value="star-wars-se2nw">se2nw</option>
+                            </optgroup>
+                        </select>
+                        <button class="btn btn-sm btn-primary" x-bind:disabled="playing"
+                                x-on:click="playing = true; setTimeout(() => playing = false, 3000)">
+                            <include file="@comp/icon.html" $icon="lucide/play.svg" $size="14" $color="currentColor" /> Jouer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ════ Rideau coloré ═══════════════════════════════════════════ -->
+            <div class="col-span-full space-y-1 pt-2">
+                <h2 class="h3">Rideau coloré</h2>
+                <p class="caption opacity-60">Un volet de couleur (<code class="kbd-inline">--color-primary</code>) se révèle puis repart via <code class="kbd-inline">clip-path</code>. La page ne se déplace pas.</p>
+            </div>
+
+            <!-- ── over-layer — toutes directions ────────────────────────── -->
+            <div class="card bg-base-100 border border-base-200"
+                 x-data="{ playing: false, dir: 'over-layer-w2e' }"
+                 x-bind:class="'demo-preset-' + dir">
+                <figure class="vt-stage m-0">
+                    <div class="vt-backdrop"></div>
+                    <div class="vt-panel vt-panel-new" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-b.html" />
+                    </div>
+                    <div class="vt-panel vt-panel-old" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-a.html" />
+                    </div>
+                </figure>
+                <div class="card-body p-4 flex-row items-center justify-between gap-2">
+                    <code class="code-inline opacity-50 shrink-0" x-text="dir"></code>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <select class="select select-xs" x-model="dir" x-on:change="playing = false">
+                            <option value="over-layer-w2e">→ w2e</option>
+                            <option value="over-layer-e2w">← e2w</option>
+                            <option value="over-layer-n2s">↓ n2s</option>
+                            <option value="over-layer-s2n">↑ s2n</option>
+                        </select>
+                        <button class="btn btn-sm btn-primary" x-bind:disabled="playing"
+                                x-on:click="playing = true; setTimeout(() => playing = false, 3000)">
+                            <include file="@comp/icon.html" $icon="lucide/play.svg" $size="14" $color="currentColor" /> Jouer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── over-layer-complex ────────────────────────────────────── -->
+            <div class="card bg-base-100 border border-base-200 demo-preset-over-layer-complex" x-data="{ playing: false }">
+                <figure class="vt-stage m-0">
+                    <div class="vt-backdrop"></div>
+                    <div class="vt-panel vt-panel-new" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-b.html" />
+                    </div>
+                    <div class="vt-panel vt-panel-old" x-bind:class="{ playing }">
+                        <include file="@anim/view-transitions/_page-a.html" />
+                    </div>
+                </figure>
+                <div class="card-body p-4 flex-row items-center justify-between">
+                    <code class="code-inline opacity-50">over-layer-complex</code>
+                    <button class="btn btn-sm btn-primary" x-bind:disabled="playing"
+                            x-on:click="playing = true; setTimeout(() => playing = false, 3000)">
+                        <include file="@comp/icon.html" $icon="lucide/play.svg" $size="14" $color="currentColor" /> Jouer
+                    </button>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+</include>
+

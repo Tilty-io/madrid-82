@@ -1,0 +1,15 @@
+<!---
+  downloads.html — Accordéons de téléchargements
+  Variables : downloadGroups
+-->
+<section title="downloads">
+    <div class="container-c px-4 py-10 md:py-16 xl:py-20">
+        <div
+                class="flex flex-wrap items-start justify-center gap-6 [&>details]:w-full md:[&>details]:max-w-[calc((100%_-_1.5rem)_/_2)] [&>details:nth-child(odd)]:bg-primary/25 [&>details:nth-child(even)]:bg-secondary [&>details:nth-child(even)_[data-download-group-icon]]:bg-secondary-content [&>details:nth-child(even)_[data-download-group-icon]]:text-secondary"
+                ty-list="downloadGroups"
+        >
+            <include file="@mol/accordions/download.html" ty-list-item="downloadGroup"/>
+            <include file="@mol/accordions/download.html" ty-list-item="ignore"/>
+        </div>
+    </div>
+</section>

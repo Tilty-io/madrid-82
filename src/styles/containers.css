@@ -1,0 +1,156 @@
+/*
+ * Conteneurs de mise en page — trois largeurs sémantiques.
+ *
+ * Toutes les classes sont centrées (mx-auto) et incluent un padding
+ * latéral minimal (px-4) pour assurer une marge en toutes circonstances.
+ *
+ * .container-a — Texte long, lisibilité optimale (lignes courtes)
+ * .container-b — Confort général, équivalent Bootstrap .container
+ * .container-c — Responsive natif Tailwind (max-width = breakpoint courant)
+ * .container-d — Très large, layout pleine page desktop
+ */
+
+@layer components {
+
+    /**
+     * Conteneur texte — conçu pour la lecture.
+     * Empêche les lignes trop longues (~65-70 caractères max).
+     * Usage : articles, pages de contenu éditorial.
+     */
+    .container-a {
+        @apply mx-auto max-w-4xl px-8 sm:px-12;
+    }
+
+    .max-w-a {
+        @apply max-w-4xl;
+    }
+
+    /**
+     * Conteneur standard — 1152px max (max-w-6xl).
+     * Usage : pages générales, grilles de cards, sections de contenu mixte.
+     */
+    .container-b {
+        @apply mx-auto max-w-6xl px-4 sm:px-8 md:px-12 lg:px-16 ;
+    }
+
+    .max-w-b {
+        @apply max-w-6xl;
+    }
+
+
+    /**
+     * Conteneur standard — 1536 px max (max-w-screen-2xl).
+     */
+    .container-c {
+        @apply mx-auto max-w-screen-2xl px-4 md:px-8 lg:px-10;
+    }
+
+
+    .max-w-c {
+        @apply max-w-screen-2xl;
+    }
+
+
+    /**
+     * Conteneur large — pleine largeur disponible.
+     * Aucune limite de max-width : s'étend jusqu'aux bords de la page.
+     * Le padding px-4 garantit une marge même en pleine largeur.
+     * Usage : dashboards, galleries, layouts riches en contenu.
+     */
+    .container-d {
+        @apply mx-auto max-w-[120rem] px-4 md:px-8 lg:px-10;
+    }
+
+    .max-w-d {
+        @apply max-w-[120rem];
+    }
+
+
+
+    /*padding entre les textes*/
+    .space-y-text{
+        @apply space-y-[clamp(1.25rem,2vw,2rem)];
+    }
+
+    /*padding dans les wrappers*/
+
+    .space-padding{
+        @apply px-[clamp(1.25rem,2vw,2rem)];
+        @apply py-[clamp(1.25rem,2vw,2rem)];
+    }
+
+    .space-x-padding{
+        @apply px-[clamp(1.25rem,2vw,2rem)];
+    }
+
+
+    .space-y-padding{
+        @apply py-[clamp(1.25rem,2vw,2rem)];
+    }
+
+    .space-gap{
+        @apply gap-[clamp(1.25rem,2vw,2rem)];
+    }
+
+    .space-y-section{
+        @apply py-[clamp(6rem,10vw,10rem)];
+    }
+
+    .space-top-section{
+        @apply pt-[clamp(6rem,10vw,10rem)];
+    }
+    .space-bottom-section{
+        @apply pb-[clamp(6rem,10vw,10rem)];
+    }
+
+
+
+    /*padding pour l'interieur des container-c*/
+    .space-padding-c{
+        @apply px-[clamp(2rem,6vw,8rem)];
+        @apply py-[clamp(2rem,6vw,8rem)];
+    }
+
+    .space-x-padding-c{
+        @apply px-[clamp(2rem,6vw,8rem)];
+    }
+    .space-y-padding-c{
+        @apply py-[clamp(2rem,6vw,8rem)];
+    }
+
+
+
+    /* Conteneur d'iframe avec ratio configurable. */
+    .container-ratio {
+        width: 100%;
+
+        iframe {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            border: 0;
+        }
+
+        &.ratio-1-1 iframe {
+            aspect-ratio: 1 / 1;
+        }
+
+        &.ratio-16-9 iframe {
+            aspect-ratio: 16 / 9;
+        }
+
+        &.ratio-4-3 iframe {
+            aspect-ratio: 4 / 3;
+        }
+
+        &.ratio-full {
+            height: 80vh;
+
+            iframe {
+                height: 100%;
+                aspect-ratio: auto;
+            }
+        }
+    }
+}

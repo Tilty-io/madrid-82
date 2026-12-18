@@ -1,0 +1,168 @@
+<!---
+  showcase-swiper.html — Liste de projets en cartes verticales avec navigation synchronisée
+  Variables : projects (projectTitle, href, duration, image, brandLineOne, brandLineTwo, category, tagline)
+  Usage : <include file="@mol/swiper/showcase-swiper.html" />
+-->
+
+<section
+  title="showcase-swiper"
+  x-data="heroHeadingSwiper({
+    imageDelay: 5600,
+    swiper: {
+      loop: true,
+      slidesPerView: 'auto',
+      spaceBetween: 24,
+      speed: 850
+    }
+  })"
+  class="overflow-hidden bg-base-content py-16 text-base-100 md:py-20 xl:py-28">
+  <div class="container-c px-4">
+    <div class="swiper hero-heading-swiper__swiper !overflow-visible xl:-ml-24 xl:max-w-[66rem]">
+      <div
+        class="swiper-wrapper items-stretch"
+        ty-list="projects"
+        ty-wy-direction="x"
+        ty-wy-align="top center">
+        <a
+          href="#instax"
+          ty-list-item="imageProject"
+          ty-href="href"
+          ty-bind:aria-label="'Découvrir le projet ' + projectTitle"
+          ty-bind:data-href="href"
+          ty-bind:data-project-title="projectTitle"
+          ty-bind:data-duration="duration"
+          data-href="#instax"
+          data-project-title="Instax"
+          data-duration="5600"
+          class="swiper-slide group !h-auto !w-[min(80vw,21rem)] overflow-hidden rounded-box text-neutral-content outline-none ring-primary/0 transition duration-300 hover:ring-2 focus-visible:ring-2 sm:!w-[22rem] lg:!w-[24rem]">
+          <article class="relative aspect-[7/10] overflow-hidden rounded-box">
+            <div class="absolute left-5 right-5 top-5 z-20 h-0.5 rounded-full bg-base-content/35">
+              <span class="block h-full w-0 rounded-full bg-base-100" data-progress-bar></span>
+            </div>
+            <img
+              src="https://picsum.photos/seed/instax-macro/900/1280.webp"
+              ty-src="image.resize(900,1280)"
+              ty-alt="image.description"
+              alt="Abeille butinant une fleur jaune"
+              class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105 group-focus-visible:scale-105"
+              loading="lazy"
+              decoding="async" />
+          </article>
+        </a>
+
+        <a
+          href="#architecture"
+          aria-label="Découvrir le projet Architecture"
+          data-href="#architecture"
+          data-project-title="Architecture"
+          data-duration="6200"
+          ty-list-item="ignore"
+          class="swiper-slide group !h-auto !w-[min(80vw,21rem)] overflow-hidden rounded-box text-neutral-content outline-none ring-primary/0 transition duration-300 hover:ring-2 focus-visible:ring-2 sm:!w-[22rem] lg:!w-[24rem]">
+          <article class="relative aspect-[7/10] overflow-hidden rounded-box">
+            <div class="absolute left-5 right-5 top-5 z-20 h-0.5 rounded-full bg-base-content/35">
+              <span class="block h-full w-0 rounded-full bg-base-100" data-progress-bar></span>
+            </div>
+            <img
+              src="https://picsum.photos/id/1048/900/1280.webp"
+              alt="Immeubles photographiés en contre-plongée"
+              class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105 group-focus-visible:scale-105"
+              loading="lazy"
+              decoding="async" />
+          </article>
+        </a>
+
+        <a
+          href="#film-maker"
+          ty-list-item="contentProject"
+          ty-href="href"
+          ty-bind:aria-label="'Découvrir le projet ' + projectTitle"
+          ty-bind:data-href="href"
+          ty-bind:data-project-title="projectTitle"
+          ty-bind:data-duration="duration"
+          data-href="#film-maker"
+          data-project-title="Film Maker"
+          data-duration="5800"
+          class="swiper-slide group !h-auto !w-[min(80vw,21rem)] overflow-hidden rounded-box bg-info text-info-content outline-none ring-primary/0 transition duration-300 hover:ring-2 focus-visible:ring-2 sm:!w-[22rem] lg:!w-[24rem]">
+          <article class="relative flex aspect-[7/10] flex-col justify-between overflow-hidden rounded-box px-8 pb-10 pt-20 md:px-10 md:pb-12">
+            <div class="absolute left-5 right-5 top-5 z-20 h-0.5 rounded-full bg-info-content/30">
+              <span class="block h-full w-0 rounded-full bg-info-content" data-progress-bar></span>
+            </div>
+
+            <h2 class="h1 uppercase">
+              <span class="block" ty-text="brandLineOne">Film</span>
+              <span class="block" ty-text="brandLineTwo">Maker.</span>
+            </h2>
+
+            <div class="space-y-6">
+              <p class="label text-info-content/65" ty-text="category">Production ciné, pub, clip &amp; docu.</p>
+              <p class="h3 max-w-xs" ty-text="tagline">On ne filme pas des histoires. On les fait vivre.</p>
+            </div>
+          </article>
+        </a>
+
+        <a
+          href="#grand-large"
+          aria-label="Découvrir le projet Grand large"
+          data-href="#grand-large"
+          data-project-title="Grand large"
+          data-duration="6000"
+          ty-list-item="ignore"
+          class="swiper-slide group !h-auto !w-[min(80vw,21rem)] overflow-hidden rounded-box bg-neutral text-neutral-content outline-none ring-primary/0 transition duration-300 hover:ring-2 focus-visible:ring-2 sm:!w-[22rem] lg:!w-[24rem]">
+          <article class="relative aspect-[7/10] overflow-hidden rounded-box">
+            <div class="absolute left-5 right-5 top-5 z-20 h-0.5 rounded-full bg-base-content/35">
+              <span class="block h-full w-0 rounded-full bg-base-100" data-progress-bar></span>
+            </div>
+            <img
+              src="https://picsum.photos/seed/grand-large/900/1280.webp"
+              alt="Rivage calme dans la brume"
+              class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105 group-focus-visible:scale-105"
+              loading="lazy"
+              decoding="async" />
+          </article>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-10 max-w-md space-y-5 lg:ml-[18%] xl:mt-12">
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          class="btn btn-ghost btn-circle btn-sm text-base-100 hover:bg-base-100/10"
+          aria-label="Projet précédent"
+          x-on:click="previous()">
+          <include file="@comp/icon.html" $icon="lucide/chevron-left.svg" $size="17" $color="currentColor" />
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-ghost btn-circle btn-sm text-base-100 hover:bg-base-100/10"
+          x-bind:aria-label="isPaused ? 'Relancer le carrousel' : 'Mettre le carrousel en pause'"
+          x-on:click="togglePause()">
+          <span x-show="!isPaused">
+            <include file="@comp/icon.html" $icon="lucide/pause.svg" $size="17" $color="currentColor" />
+          </span>
+          <span x-show="isPaused" x-cloak>
+            <include file="@comp/icon.html" $icon="lucide/play.svg" $size="17" $color="currentColor" />
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-ghost btn-circle btn-sm text-base-100 hover:bg-base-100/10"
+          aria-label="Projet suivant"
+          x-on:click="next()">
+          <include file="@comp/icon.html" $icon="lucide/chevron-right.svg" $size="17" $color="currentColor" />
+        </button>
+      </div>
+
+      <a
+        href="#"
+        x-bind:href="activeSlide.href"
+        x-bind:aria-label="'Découvrir le projet ' + activeSlide.projectTitle"
+        class="group flex items-center justify-between gap-6 border-t border-base-100/25 pt-5 text-base-100 transition-colors hover:text-primary focus-visible:text-primary">
+        <span class="p-lg font-semibold" aria-live="polite" x-text="activeSlide.projectTitle">Instax</span>
+        <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="21" $color="currentColor" />
+      </a>
+    </div>
+  </div>
+</section>

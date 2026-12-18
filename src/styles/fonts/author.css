@@ -1,0 +1,69 @@
+/*
+ * Author (Fontshare)
+ * Déclarations @font-face explicites pour éviter les problèmes de @import externe.
+ */
+
+@font-face {
+  font-family: "Author";
+  src:
+    url("https://cdn.fontshare.com/wf/T5F6NVD6O4TC3BBWJPV7SKNCWINXKUH3/IXOW2725PVZYHEKOVD7F7DOFWHVOSE5Z/NE5GNDCLYQFHVFCP2GGFATDUJXLCCQMZ.woff2") format("woff2"),
+    url("https://cdn.fontshare.com/wf/T5F6NVD6O4TC3BBWJPV7SKNCWINXKUH3/IXOW2725PVZYHEKOVD7F7DOFWHVOSE5Z/NE5GNDCLYQFHVFCP2GGFATDUJXLCCQMZ.woff") format("woff");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Author";
+  src:
+    url("https://cdn.fontshare.com/wf/XOT56MMPWYLENBVKJOI6PHTBECBRF357/FBNBX4ZZADQU6CGB5265KAULN7CPH36T/54FBZYVO74FJSFRYQ4SFXZ33PD3E7CTC.woff2") format("woff2"),
+    url("https://cdn.fontshare.com/wf/XOT56MMPWYLENBVKJOI6PHTBECBRF357/FBNBX4ZZADQU6CGB5265KAULN7CPH36T/54FBZYVO74FJSFRYQ4SFXZ33PD3E7CTC.woff") format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Author";
+  src:
+    url("https://cdn.fontshare.com/wf/UETRYMOV7YFW7JHYHVOHEDDKKQBRQ3FT/SYXMTMEWAJJEDDXMTQNSJQ2DG3V6IN2Z/S4GQQ4OYJXECEGW3QXXIXQSCERFDR6WC.woff2") format("woff2"),
+    url("https://cdn.fontshare.com/wf/UETRYMOV7YFW7JHYHVOHEDDKKQBRQ3FT/SYXMTMEWAJJEDDXMTQNSJQ2DG3V6IN2Z/S4GQQ4OYJXECEGW3QXXIXQSCERFDR6WC.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Author";
+  src:
+    url("https://cdn.fontshare.com/wf/LTSH35TIMZ5MLLXHCSLOSG3NFKFIZONR/WF4NBOLSRS4ZNYNSQG4E4NROC7H2YIOE/6LYCTMFTSOH5KPOR5B2XLUTK5R6YPJEE.woff2") format("woff2"),
+    url("https://cdn.fontshare.com/wf/LTSH35TIMZ5MLLXHCSLOSG3NFKFIZONR/WF4NBOLSRS4ZNYNSQG4E4NROC7H2YIOE/6LYCTMFTSOH5KPOR5B2XLUTK5R6YPJEE.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Author";
+  src:
+    url("https://cdn.fontshare.com/wf/SOMYN4ADSSWI6J5BFZQBKA6CY7IMYE4J/XLQ5CIIXFDPIW5K3736URN7FNJQZELPJ/J4WWWV5RAQXSNV6FEZNCUHMQ3BYNLNIH.woff2") format("woff2"),
+    url("https://cdn.fontshare.com/wf/SOMYN4ADSSWI6J5BFZQBKA6CY7IMYE4J/XLQ5CIIXFDPIW5K3736URN7FNJQZELPJ/J4WWWV5RAQXSNV6FEZNCUHMQ3BYNLNIH.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Author";
+  src:
+    url("https://cdn.fontshare.com/wf/RWHHG6SAK6H6HIDHA5BXNQ7NAUFQWGZE/GAX3NEBNDQFOO4UVF2KCXCHCNJSMEBAT/XPBQYLR3KQDZHWHDRMXYPLEF3HFMZVR7.woff2") format("woff2"),
+    url("https://cdn.fontshare.com/wf/RWHHG6SAK6H6HIDHA5BXNQ7NAUFQWGZE/GAX3NEBNDQFOO4UVF2KCXCHCNJSMEBAT/XPBQYLR3KQDZHWHDRMXYPLEF3HFMZVR7.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-author: "Author", "Times New Roman", serif;
+}
+

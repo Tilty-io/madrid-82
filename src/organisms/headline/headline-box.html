@@ -1,0 +1,12 @@
+<!---
+  headline-box.html — Grand titre promotionnel centré dans un encart
+  Variables : value
+  Usage : <include file="@org/headline/headline-box.html" />
+-->
+
+<section class="container-d space-y-section">
+    <div class="flex flex-col items-center justify-center bg-base-300 rounded-box shadow-2xl px-6 py-20 sm:px-10 sm:py-28 lg:px-16 lg:py-40 xl:py-56 gap-10" data-theme="light" data-reveal="fadeBlurUp" data-reveal-duration="0.6" data-reveal-margin="0px 0px -10% 0px">
+        <include file="@at/text/kicker.html" />
+        <include file="@at/text/headline.html" class="text-center" data-reveal="words.scroll" data-reveal-duration="1" data-reveal-stagger="0.2" />
+    </div>
+</section>

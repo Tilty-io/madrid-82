@@ -1,0 +1,107 @@
+<!---
+  masonry-fluid.html — Grille media fluide sans placement fixe
+  ──────────────────────────────────────────────────────────────
+  Pas de JavaScript — repose sur CSS Grid avec un flux automatique.
+  Le motif alterne une carte large puis deux cartes standards dans le flux.
+  Variables : URL image (src + href), alt, légende de chaque figure.
+-->
+<div
+  title="masonry-fluid"
+  class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 [&>figure:nth-child(3n+1)]:sm:col-span-2 [&>figure:nth-child(3n+2)>a]:aspect-[3/4] [&>figure:nth-child(3n+3)>a]:aspect-[3/4] [&>figure>a>img]:h-full [&>figure>a>img]:w-full [&>figure>a>img]:object-cover"
+  ty-list="images"
+  ty-wy-ignore="self"
+>
+  <!-- Image 1 — carte large injectée automatiquement dans le flux -->
+  <figure class="flex flex-col gap-3" ty-list-item="image" ty-wy-ignore="children">
+    <a
+      href="https://picsum.photos/id/1011/2400/3200.webp"
+      ty-href="this.resize(2000,2000)"
+      class="lightbox block overflow-hidden rounded-2xl md:rounded-box bg-neutral"
+      data-gallery="masonry-fluid"
+    >
+      <img
+        src="https://picsum.photos/id/1011/900/1200.webp"
+        ty-src="this.resize(1000,1000)"
+        alt="Photo 1"
+        ty-alt="this.description"
+        class="w-full h-auto transition duration-500 scale-100 hover:scale-105"
+        loading="lazy"
+        ty-cms:loading="eager"
+        decoding="async"
+      />
+    </a>
+    <figcaption class="caption text-base-content/60" ty-text="this.description">Photo éditoriale</figcaption>
+  </figure>
+
+  <!-- Image 2 — carte standard -->
+  <figure class="flex flex-col gap-3" ty-ignore>
+    <a
+      href="https://picsum.photos/id/1012/2400/3200.webp"
+      class="lightbox block overflow-hidden rounded-2xl md:rounded-box bg-neutral"
+      data-gallery="masonry-fluid"
+    >
+      <img
+        src="https://picsum.photos/id/1012/900/1200.webp"
+        alt="Photo 2"
+        class="w-full h-auto transition duration-500 scale-100 hover:scale-105"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+    <figcaption class="caption text-base-content/60">Photo éditoriale</figcaption>
+  </figure>
+
+  <!-- Image 3 — carte standard -->
+  <figure class="flex flex-col gap-3" ty-ignore>
+    <a
+      href="https://picsum.photos/id/1040/2600/1500.webp"
+      class="lightbox block overflow-hidden rounded-2xl md:rounded-box bg-neutral"
+      data-gallery="masonry-fluid"
+    >
+      <img
+        src="https://picsum.photos/id/1040/1400/800.webp"
+        alt="Photo 3"
+        class="w-full h-auto transition duration-500 scale-100 hover:scale-105"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+    <figcaption class="caption text-base-content/60">Photo panoramique</figcaption>
+  </figure>
+
+  <!-- Image 4 — carte large injectée automatiquement dans le flux -->
+  <figure class="flex flex-col gap-3" ty-ignore>
+    <a
+      href="https://picsum.photos/id/1015/2400/3200.webp"
+      class="lightbox block overflow-hidden rounded-2xl md:rounded-box bg-neutral"
+      data-gallery="masonry-fluid"
+    >
+      <img
+        src="https://picsum.photos/id/1015/900/1200.webp"
+        alt="Photo 4"
+        class="w-full h-auto transition duration-500 scale-100 hover:scale-105"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+    <figcaption class="caption text-base-content/60">Photo éditoriale</figcaption>
+  </figure>
+
+  <!-- Image 5 — carte standard -->
+  <figure class="flex flex-col gap-3" ty-ignore>
+    <a
+      href="https://picsum.photos/id/1016/2400/3200.webp"
+      class="lightbox block overflow-hidden rounded-2xl md:rounded-box bg-neutral"
+      data-gallery="masonry-fluid"
+    >
+      <img
+        src="https://picsum.photos/id/1016/900/1200.webp"
+        alt="Photo 5"
+        class="w-full h-auto transition duration-500 scale-100 hover:scale-105"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+    <figcaption class="caption text-base-content/60">Photo éditoriale</figcaption>
+  </figure>
+</div>

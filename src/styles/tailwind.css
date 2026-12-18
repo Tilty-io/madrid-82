@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "./figma-colors.css";
+@import "./typography.css";
+@import "./containers.css";
+@plugin "daisyui" {
+    themes: false;
+}
+@import "./custom-daisy-ui-theme.css";
+@import "./custom-daisy-ui-components.css";

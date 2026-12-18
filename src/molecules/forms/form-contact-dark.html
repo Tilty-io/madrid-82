@@ -1,0 +1,63 @@
+<!---
+  form-contact-dark.html — Formulaire avec thème local explicite (light)
+-->
+<section title="form-contact-dark" id="form-contact-dark" class="py-16 md:py-24" data-theme="light">
+    <!-- Conteneur qui récupère la couleur de fond du thème local -->
+    <div class="bg-base-100 text-base-content py-16 md:py-24">
+        <div class="container-c max-w-4xl">
+            <div class="mb-10 lg:w-2/3">
+                <p class="label text-primary mb-2">Support technique</p>
+                <h2 class="h2">Obtenez de l'aide rapidement.</h2>
+            </div>
+
+            <form x-data="web3Forms" class="space-y-6 bg-base-200 p-8 rounded-lg border border-base-300" novalidate action="https://api.web3forms.com/submit" method="POST" x-on:submit="handleSubmit">
+                <input type="hidden" name="access_key" x-bind:value="accessKey">
+
+                <div role="alert" class="alert alert-error" x-show="keyMissing" x-cloak>
+                    <span class="p-sm">Configuration manquante. <code x-text="keyErrorCode"></code></span>
+                </div>
+                <div role="alert" class="alert alert-success" x-show="success" x-cloak>
+                    <span class="p-sm">Ticket ouvert ! Un technicien va vous répondre.</span>
+                </div>
+                <div role="alert" class="alert alert-error" x-show="submitError" x-cloak>
+                    <span class="p-sm">Erreur. <code x-text="submitError"></code></span>
+                </div>
+
+                <div x-show="!success">
+                    <div class="grid gap-6 md:grid-cols-2">
+                        <div class="form-control w-full">
+                            <label class="label"><span class="label-text">Nom</span></label>
+                            <input class="input bg-base-100 w-full validator border-base-300 focus:border-primary" type="text" name="nom" required />
+                        </div>
+                        <div class="form-control w-full">
+                            <label class="label"><span class="label-text">E-mail</span></label>
+                            <input class="input bg-base-100 w-full validator border-base-300 focus:border-primary" type="email" name="email" required />
+                        </div>
+                    </div>
+
+                    <div class="form-control w-full mt-4">
+                        <label class="label"><span class="label-text">Problème rencontré</span></label>
+                        <select class="select bg-base-100 w-full validator border-base-300 focus:border-primary" name="sujet" required>
+                            <option value="" disabled selected>Sélectionner...</option>
+                            <option value="connexion">Problème de connexion</option>
+                            <option value="facturation">Facturation et abonnement</option>
+                            <option value="bug">Signaler un bug</option>
+                        </select>
+                    </div>
+
+                    <div class="form-control w-full mt-4">
+                        <label class="label"><span class="label-text">Description détaillée</span></label>
+                        <textarea class="textarea bg-base-100 min-h-32 w-full validator border-base-300 focus:border-primary" name="message" required></textarea>
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button class="btn btn-primary px-8" type="submit" x-bind:disabled="loading">
+                            <span class="loading loading-spinner" x-show="loading" x-cloak></span>
+                            <span x-show="!loading">Ouvrir un ticket</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

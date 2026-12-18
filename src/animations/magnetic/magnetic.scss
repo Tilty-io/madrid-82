@@ -1,0 +1,38 @@
+.magnetic {
+  --magnetic-attraction-space: 2rem;
+
+  position: relative;
+}
+
+.magnetic::before {
+  position: absolute;
+  inset: calc(var(--magnetic-attraction-space) * -1);
+  content: '';
+}
+
+.magnetic__target {
+  --magnetic-x: 0px;
+  --magnetic-y: 0px;
+
+  transform: translate3d(var(--magnetic-x), var(--magnetic-y), 0);
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.magnetic--active .magnetic__target {
+  transition-duration: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnetic__target {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (hover: none) {
+  .magnetic__target {
+    transform: none;
+    transition: none;
+  }
+}

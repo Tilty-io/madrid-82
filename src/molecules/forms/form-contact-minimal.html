@@ -1,0 +1,72 @@
+<!---
+  form-contact-minimal.html — Formulaire de contact minimaliste avec texte à gauche
+-->
+<section title="form-contact-minimal" id="form-contact-minimal" class="bg-base-200">
+    <div class="container-c py-16 md:py-24 max-w-7xl">
+        <div class="flex flex-col lg:flex-row gap-12 lg:gap-24">
+            <!-- Emplacement texte -->
+            <div class="flex-1 lg:py-12">
+                <p class="label mb-2">Nous contacter</p>
+                <h2 class="h1 mb-6">Prêt à démarrer un nouveau projet ?</h2>
+                <p class="lead text-base-content/80 mb-8">Nous sommes à votre écoute pour concevoir, développer ou améliorer votre produit numérique.</p>
+                <div class="flex items-center gap-4">
+                    <include file="@comp/icon.html" $icon="lucide/mail.svg" $size="24" $color="currentColor" class="text-primary" />
+                    <div>
+                        <p class="font-medium">Écrivez-nous</p>
+                        <a href="mailto:hello@agence.com" class="link text-base-content/70">hello@agence.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire -->
+            <div class="flex-1">
+                <div class="bg-base-100 p-8 md:p-12 rounded-2xl shadow-sm border border-base-300">
+                    <form x-data="web3Forms" class="space-y-6" novalidate action="https://api.web3forms.com/submit" method="POST" x-on:submit="handleSubmit">
+                        <input type="hidden" name="access_key" x-bind:value="accessKey">
+
+                        <div role="alert" class="alert alert-error" x-show="keyMissing" x-cloak>
+                            <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
+                            <span class="p-sm">Une erreur est survenue. <code x-text="keyErrorCode"></code></span>
+                        </div>
+                        <div role="alert" class="alert alert-success" x-show="success" x-cloak>
+                            <include file="@comp/icon.html" $icon="lucide/circle-check-big.svg" $size="24" $color="currentColor" />
+                            <span class="p-sm">Message transmis ! À très vite.</span>
+                        </div>
+                        <div role="alert" class="alert alert-error" x-show="submitError" x-cloak>
+                            <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="24" $color="currentColor" />
+                            <span class="p-sm">Erreur. <code x-text="submitError"></code></span>
+                        </div>
+
+                        <div x-show="!success" class="space-y-6">
+                            <div class="form-control w-full">
+                                <input class="input input-lg input-bordered w-full validator placeholder:text-base-content/40" type="email" name="email" placeholder="Votre adresse e-mail *" required />
+                                <p class="validator-hint">Une adresse e-mail valide est requise.</p>
+                            </div>
+
+                            <div class="form-control w-full">
+                                <textarea class="textarea textarea-lg textarea-bordered min-h-40 w-full validator placeholder:text-base-content/40" name="message" placeholder="Votre message..." required></textarea>
+                                <p class="validator-hint">Le message ne peut être vide.</p>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2">
+                                <div class="text-sm font-medium text-base-content/40">
+                                    * Champs obligatoires
+                                </div>
+                                <button class="btn btn-primary" type="submit" x-bind:disabled="loading">
+                                    <span class="loading loading-spinner loading-sm" x-show="loading" x-cloak></span>
+                                    <span x-show="!loading" class="flex items-center gap-2">
+                                        Envoyer
+                                        <include file="@comp/icon.html" $icon="lucide/send.svg" $size="16" $color="currentColor" />
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+

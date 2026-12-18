@@ -1,0 +1,97 @@
+<!---
+  _all.html — Catalogue des animations d'éléments réutilisables
+  Usage : <include file="@anim/_all.html" />
+-->
+
+<!--- floating -->
+
+<include file="@anim/svg/toto.svg"></include>
+
+
+<section id="floating" class="scroll-mt-24 border-t border-level-2 py-16">
+  <div class="grid items-center gap-10 lg:grid-cols-2">
+    <div>
+      <span class="kbd-inline">floating</span>
+      <h2 class="h3 mt-4">Flottement autonome</h2>
+      <p class="p mt-4 text-level-7">
+        Ajoutez un mouvement vertical continu à un texte, une icône ou un groupe complet.
+      </p>
+      <pre class="mt-6 overflow-x-auto rounded-box bg-level-1 p-4 text-level-9" data-lenis-prevent><code class="code-inline block whitespace-pre">&lt;include file="@anim/floating/floating.html"&gt;
+  …
+&lt;/include&gt;</code></pre>
+    </div>
+
+    <div class="flex min-h-72 items-center justify-center rounded-box bg-level-1 p-8">
+      <include file="@anim/floating/floating.html">
+        <div class="project-icon-tile" aria-hidden="true">
+          <div class="project-icon-tile__surface project-icon-tile__surface--primary shadow-lg">
+            <include file="@comp/icon.html" $icon="lucide/waves.svg" $size="48" $color="currentColor" />
+          </div>
+        </div>
+      </include>
+    </div>
+  </div>
+</section>
+
+<!--- magnetic -->
+<section id="magnetic" class="scroll-mt-24 border-t border-level-2 py-16">
+  <div class="grid items-center gap-10 lg:grid-cols-2">
+    <div>
+      <span class="kbd-inline">magnetic</span>
+      <h2 class="h3 mt-4">Attraction au pointeur</h2>
+      <p class="p mt-4 text-level-7">
+        Le contenu suit la position du pointeur dans une zone élargie, puis revient souplement au centre.
+      </p>
+      <pre class="mt-6 overflow-x-auto rounded-box bg-level-1 p-4 text-level-9" data-lenis-prevent><code class="code-inline block whitespace-pre">&lt;include file="@anim/magnetic/magnetic.html"&gt;
+  …
+&lt;/include&gt;</code></pre>
+    </div>
+
+    <div class="flex min-h-72 items-center justify-center rounded-box bg-level-1 p-8">
+      <include file="@anim/magnetic/magnetic.html">
+        <div class="rounded-box bg-primary-400 px-8 py-6 text-dark shadow-lg">
+          <p class="lead">Approchez le pointeur</p>
+        </div>
+      </include>
+    </div>
+  </div>
+</section>
+
+<!--- floating-magnetic -->
+<section id="floating-magnetic" class="scroll-mt-24 border-y border-level-2 py-16">
+  <div class="grid items-center gap-10 lg:grid-cols-2">
+    <div>
+      <span class="kbd-inline">floating + magnetic</span>
+      <h2 class="h3 mt-4">Animations combinées</h2>
+      <p class="p mt-4 text-level-7">
+        Imbriquez les composants pour cumuler les mouvements sans mélanger leur logique ni leurs réglages.
+      </p>
+      <pre class="mt-6 overflow-x-auto rounded-box bg-level-1 p-4 text-level-9" data-lenis-prevent><code class="code-inline block whitespace-pre">&lt;include file="@anim/magnetic/magnetic.html"&gt;
+  &lt;include file="@anim/floating/floating.html"&gt;
+    …
+  &lt;/include&gt;
+&lt;/include&gt;</code></pre>
+    </div>
+
+    <div class="flex min-h-72 items-center justify-center rounded-box bg-level-1 p-8">
+      <div
+        class="magnetic"
+        x-data="magnetic({ strength: 0.18, maxDistance: 16 })"
+        x-bind:class="{ 'magnetic--active': isActive }"
+        x-on:pointermove="attract($event)"
+        x-on:pointerleave="release()"
+      >
+        <div class="magnetic__target" x-bind:style="magneticStyle">
+          <div class="floating flex items-center gap-6 rounded-box bg-level-2 p-6 shadow-lg">
+            <div class="project-icon-tile" aria-hidden="true">
+              <div class="project-icon-tile__surface bg-secondary text-secondary-content">
+                <include file="@comp/icon.html" $icon="lucide/sparkles.svg" $size="48" $color="currentColor" />
+              </div>
+            </div>
+            <p class="p-lg max-w-52">Le texte et l'icône bougent ensemble.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<!---
+  cards-article.html — Carrousel de cartes éditoriales avec image paysage
+  Variables : articles
+-->
+<div
+  x-cloak
+  x-data="swiper({ loop: false, slidesPerView: 'auto', spaceBetween: 0, navigation: true, pagination: { el: '.swiper-pagination', clickable: true }, centerInsufficientSlides: true })"
+  class="cards-article swiper pb-10">
+  <div
+    class="swiper-wrapper"
+    ty-list="articles"
+    ty-wy-direction="x"
+    ty-wy-align="bottom center"
+    ty-wy-offset="0 20"
+    data-reveal="stagger"
+    data-reveal-preset="maskUp"
+    data-reveal-stagger="0.1"
+    data-reveal-duration="0.5"
+    data-reveal-selector="img, .h2, .p">
+    <div class="swiper-slide pb-14 mr-6 max-w-[85vw] sm:max-w-xl lg:mr-8" ty-list-item="article">
+      <include file="@mol/card/card-article-minimal.html" />
+    </div>
+
+    <div class="swiper-slide pb-14 mr-6 max-w-[85vw] sm:max-w-xl lg:mr-8" ty-list-item="ignore">
+      <include file="@mol/card/card-article-minimal.html" />
+    </div>
+
+    <div class="swiper-slide pb-14 mr-6 max-w-[85vw] sm:max-w-xl lg:mr-8" ty-list-item="ignore">
+      <include file="@mol/card/card-article-minimal.html" />
+    </div>
+
+    <div class="swiper-slide pb-14 mr-6 max-w-[85vw] sm:max-w-xl lg:mr-8" ty-list-item="ignore">
+      <include file="@mol/card/card-article-minimal.html" />
+    </div>
+  </div>
+
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+  <div class="swiper-pagination"></div>
+</div>

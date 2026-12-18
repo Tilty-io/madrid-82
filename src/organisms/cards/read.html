@@ -1,0 +1,53 @@
+<!---
+  read.html — Carte de lecture avec image carrée, date superposée et CTA
+  Variables : date, titre, description, cta, image, meta.href
+-->
+<article class="group relative flex flex-col min-w-xs  min-h-[30rem] overflow-hidden rounded-tr-[3rem] bg-base-100">
+    <!--- Image principale avec date superposée -->
+    <figure class="relative aspect-square max-h-[30rem] w-full overflow-hidden">
+        <img src="https://picsum.photos/id/219/852/852.webp"
+             ty-src="image.resize(852,852)"
+             ty-alt="header.titre"
+             alt="Grenouille verte sur une branche"
+             class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+             loading="lazy"
+             decoding="async" />
+
+        <figcaption class=" absolute bottom-0 left-0 min-h-[3.25rem] rounded-tr-3xl bg-base-100 pt-6 text-accent px-12" >
+            <div class="flex gap-4 mt-3" >
+                <div class="flex gap-2" ty-if="header.date">
+                    <span class="shrink-0">
+                        <include file="@comp/icon.html" $icon="lucide/calendar.svg" $size="16" $color="currentColor" />
+                    </span>
+                    <h3 class="caption text-base-content" ty-text="header.date">Date</h3>
+                </div>
+                <div class="flex gap-2" ty-if="header.lieu">
+                    <span class="shrink-0">
+                        <include file="@comp/icon.html" $icon="lucide/map-pin.svg" $size="16" $color="currentColor" />
+                    </span>
+                    <h3 class="caption text-base-content" ty-text="header.lieu">Lieu</h3>
+                </div>
+            </div>
+        </figcaption>
+    </figure>
+
+    <!--- Contenu éditorial -->
+    <div class="flex flex-1 flex-col gap-4 space-padding pt-6">
+        <h2 class="h2 leading-none text-base-content line-clamp-4   wrap-break-word " ty-html="header.titre">Titre de l'article</h2>
+
+        <div class="p-lg text-base-content/80 line-clamp-4 wrap-break-word " ty-html="description">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Bibendum amet at molestiemolestiemolestiemolestiemolestiemolestiemolestiemolestiemolestie mattis.
+        </div>
+
+        <!--- Appel à l'action visuel -->
+        <div class="p-lg mt-auto inline-flex items-center gap-2 text-base-content">
+            <span class="transition-transform duration-300 group-hover:translate-x-0.5">Découvrir</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-1.5">
+                <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="24" $color="currentColor" />
+            </span>
+        </div>
+    </div>
+
+    <!--- Lien global pour rendre toute la carte cliquable -->
+    <a href="#" ty-href="meta.href" class="absolute inset-0 z-10 rounded-tr-[3rem]" aria-label="Découvrir la carte"></a>
+</article>

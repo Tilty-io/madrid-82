@@ -1,0 +1,18 @@
+/* ── Preset : star-wars-s2n — wipe bas → haut ──────────────────────────────── */
+@use './shared';
+@use './star-wars-pre-transition' as pre;
+
+@keyframes vt-sw-s2n-wipe {
+  from { clip-path: inset(100% 0 0 0); }
+  to   { clip-path: inset(0% 0 0 0); }
+}
+
+@include pre.curtain('star-wars-s2n', 'vt-pre-sw-s2n');
+
+::view-transition-old(root) {
+  animation: vt-darken var(--vt-duration) linear forwards;
+}
+::view-transition-new(root) {
+  animation: vt-sw-s2n-wipe var(--vt-duration) linear;
+}
+

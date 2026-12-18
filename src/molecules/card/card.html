@@ -1,0 +1,38 @@
+<!---
+  card.html — Carte éditoriale compacte avec image, titre et lien d'action
+  Variables : image, image.alt, title, cta, href
+-->
+<article class="group relative flex min-w-xs flex-col overflow-hidden rounded-tr-[3rem] bg-primary/25 text-base-content">
+    <!--- Image principale -->
+    <figure class="aspect-4/3 w-full overflow-hidden rounded-tr-[3rem]" ty-if="image">
+        <img
+            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            src="https://picsum.photos/id/64/900/675.webp"
+            alt="Oiseau en vol"
+            width="900"
+            height="675"
+            loading="lazy"
+            decoding="async"
+            ty-src="image.resize(900,675)"
+            ty-alt="image.alt"
+        />
+    </figure>
+
+    <!--- Bloc texte -->
+    <div class="space-padding flex min-w-0 w-full flex-1 flex-col justify-between gap-2">
+        <div class="flex flex-col gap-2">
+            <h2 class="h2 line-clamp-4 wrap-break-word min-w-60" ty-html="title">Titre du lien</h2>
+            <div class="wrap-break-word min-w-60 mb-2 " ty-if="description" ty-html="description"></div>
+        </div>
+        <!--- Le CTA visuel dépend du lien Tilty : si href est vide, le CTA n'est pas rendu. -->
+        <div class="p-lg inline-flex items-center gap-2 leading-none" ty-if="link">
+            <span class="transition-transform duration-300 group-hover:translate-x-0.5" ty-text="cta">Découvrir</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-1.5">
+                <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="24" $color="currentColor"/>
+            </span>
+        </div>
+    </div>
+
+    <!--- Lien global conditionnel : si href est vide, la carte n'est pas cliquable. -->
+    <a href="#" ty-if="link" ty-href="link" class="absolute inset-0 z-10 rounded-tr-[3rem]" aria-label="Découvrir : titre de la carte"></a>
+</article>

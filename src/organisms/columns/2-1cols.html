@@ -1,0 +1,48 @@
+<!---
+  2-1cols.html — Disposition en deux colonnes asymétriques : deux tiers / un tiers
+  Usage : <include file="@org/columns/2-1cols.html" />
+-->
+
+<section>
+    <div class="container-d relative flex flex-wrap justify-center gap-6 py-10 [&>*]:w-full md:py-16 md:[&>*]:max-w-[calc((100%_-_1.5rem)_/_3)] md:[&>*:first-child]:max-w-[calc((100%_-_1.5rem)_/_3_*_2)] xl:py-20">
+        <article class="group relative">
+            <div class="overflow-hidden rounded-2xl md:aspect-[2/1]">
+                <img
+                        src="https://picsum.photos/id/118/1200/1200.webp"
+                        ty-src="image.resize(1200,1200)"
+                        ty-alt="title"
+                        alt="Planche à découper en bois"
+                        class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async" />
+            </div>
+            <div class="mt-6 flex items-baseline justify-between gap-4">
+                <div>
+                    <p class="h3 font-medium" ty-text="title">Atelier bois</p>
+                    <span class="p-lg link link-hover mt-0.5 block" ty-text="linkLabel">Découvrir</span>
+                </div>
+            </div>
+            <a href="#" ty-if="link" ty-href="link" class="absolute inset-0 z-10 rounded-2xl" aria-label="Découvrir la carte"></a>
+        </article>
+        <article class="group relative">
+            <div class="overflow-hidden rounded-2xl md:aspect-square">
+                <img
+                        src="https://picsum.photos/id/118/1200/1200.webp"
+                        ty-src="image.resize(1200,1200)"
+                        ty-alt="title"
+                        alt="Planche à découper en bois"
+                        class=" w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async" />
+            </div>
+            <div class="mt-6 flex items-baseline justify-between gap-4">
+                <div>
+                    <p class="h3 font-medium" ty-text="title">Atelier bois</p>
+                    <span class="p-lg link link-hover mt-0.5 block" ty-text="linkLabel">Découvrir</span>
+                </div>
+            </div>
+            <a href="#" ty-if="link" ty-href="link" class="absolute inset-0 z-10 rounded-2xl" aria-label="Découvrir la carte"></a>
+        </article>
+
+    </div>
+</section>

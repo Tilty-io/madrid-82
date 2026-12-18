@@ -1,0 +1,14 @@
+<!---
+  burger-swing-circle.html — Burger → tracé SVG animé (boucle) + barres → X décalé
+  Source : https://grafikart.fr/demo/CSS3/hamburger/index.html (menu-icon-svg)
+  Usage : requiert drawerOpen (bool|null) et toggleDrawer() dans le scope Alpine parent.
+-->
+<div title="burger-swing-circle" class="burger-button burger-button-swing-circle"
+     x-data="{ open: null }"
+     x-on:click="open = open === null ? true : !open"
+     x-bind:class="{ 'is-opened': open === true, 'is-closed': open === false }"
+     role="button"
+     aria-label="Menu">
+  <span></span>
+  <include file="@icons/snippet/burger-swing-circle.svg" />
+</div>

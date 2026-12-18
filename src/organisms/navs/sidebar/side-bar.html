@@ -1,0 +1,19 @@
+<!---
+  side-bar.html — Sidebar responsive persistante en desktop et drawer en mobile
+  Variables Tilty : globals.nav.sidebar.items
+  Slot : contenu principal de la page
+  Requiert : composant Alpine.js `sideBar` enregistré dans main.js.
+-->
+<div title="side-bar"
+
+     x-data="sideBar()"
+     x-effect="document.body.classList.toggle('overflow-hidden', mobileOpen === true)"
+     class="side-bar min-h-[calc(100svh-var(--nav-height))] lg:grid lg:grid-cols-[20rem_minmax(0,1fr)]">
+    <include file="@org/navs/sidebar/side-bar-desktop.html"  ty-scope="globals.nav.sidebar"/>
+
+    <div class="min-w-0">
+        <slot />
+    </div>
+
+    <include file="@org/navs/sidebar/side-bar-mobile.html"  ty-scope="globals.nav.sidebar"/>
+</div>

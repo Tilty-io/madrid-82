@@ -1,0 +1,22 @@
+/* ── Preset : star-wars-sw2ne — wipe coin SW → coin NE ─────────────────────── */
+@use './shared';
+@use './star-wars-pre-transition' as pre;
+
+@keyframes vt-sw-sw2ne-wipe {
+  from { clip-path: polygon(-10% 110%, -10% 110%, -10% 110%, -10% 110%); }
+  50%  { clip-path: polygon(-10% 110%, 110% 110%, 110% 110%,  -10%  -10%); }
+  to   { clip-path: polygon(-10% 110%, 110% 110%, 110%  -10%,  -10%  -10%); }
+}
+
+@include pre.diagonal-curtain(
+  'star-wars-sw2ne',
+  'vt-pre-sw-sw2ne'
+);
+
+::view-transition-old(root) {
+  animation: vt-darken var(--vt-duration) linear forwards;
+}
+::view-transition-new(root) {
+  animation: vt-sw-sw2ne-wipe var(--vt-duration) linear;
+}
+

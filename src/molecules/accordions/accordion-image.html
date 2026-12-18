@@ -1,0 +1,222 @@
+<!---
+  accordion-image.html — Accordéon avec image synchronisée à droite
+  Variables : accordionImageTitle, accordionImageIntro, accordionImageItems (title, text, image)
+  Usage : services, expertises ou fonctionnalités illustrées.
+-->
+<section ty-scope="accordions"
+  title="accordion-image"
+  class="relative bg-base-100 text-base-content"
+  x-data="accordionSingleToggle()"
+  x-init="$nextTick(() => toggle($el.querySelector('[data-accordion-image-item]')))"
+  ty-wy-refresh="page">
+  <div class="container-c relative px-4 py-16 sm:px-8 md:py-24 lg:min-h-[46rem] lg:px-10">
+    <header class="max-w-3xl space-y-6 lg:w-[54%]">
+      <h2 class="headline uppercase" ty-text="accordionImageTitle">
+        Ce que je peux faire pour vous
+      </h2>
+      <p class="p-lg max-w-2xl text-base-content/70" ty-text="accordionImageIntro">
+        Je conçois des expériences visuelles claires et mémorables, pensées pour relier les idées, les usages et les personnes.
+      </p>
+    </header>
+
+    <div
+      class="mt-14 border-t border-base-300 lg:w-[54%]"
+      ty-list="accordionImageItems"
+      ty-wy-align="top center">
+      <article
+        class="border-b border-base-300"
+        data-accordion-image-item
+        x-id="['accordion-image-panel']"
+        ty-list-item="service"
+        ty-wy-ignore="children">
+        <div
+          class="collapse collapse-arrow rounded-none"
+          x-bind:class="{ 'collapse-open': isOpen($el.closest('[data-accordion-image-item]')) }">
+          <button
+            type="button"
+            class="collapse-title group grid min-h-0 grid-cols-[auto_1fr] items-start gap-4 !py-6 !pl-0 !pr-12 text-left sm:gap-6 sm:!py-7"
+            x-bind:aria-expanded="isOpen($el.closest('[data-accordion-image-item]')).toString()"
+            x-bind:aria-controls="$id('accordion-image-panel')"
+            x-on:click="!isOpen($el.closest('[data-accordion-image-item]')) && toggle($el.closest('[data-accordion-image-item]'))">
+            <span class="h3 w-10 tabular-nums" ty-text="index() + '.'">1.</span>
+            <span class="h3 uppercase" ty-text="title">Design UI/UX</span>
+          </button>
+
+          <div
+            class="collapse-content !px-0 !pb-6 !pt-0 sm:!pb-7"
+            x-bind:id="$id('accordion-image-panel')">
+            <div class="p max-w-xl pl-14 text-base-content/70 sm:pl-16" ty-html="text">
+              Des interfaces intuitives qui transforment des parcours complexes en expériences simples, fluides et agréables.
+            </div>
+          </div>
+        </div>
+
+        <figure
+          class="mb-6 mt-1 aspect-[4/5] overflow-hidden rounded-box bg-base-200 lg:absolute lg:right-0 lg:top-28 lg:mb-0 lg:mt-0 lg:w-[40%] xl:w-[38%]"
+          x-show="isOpen($el.closest('[data-accordion-image-item]'))"
+          x-transition:enter="transition duration-500 ease-out"
+          x-transition:enter-start="scale-95 opacity-0"
+          x-transition:enter-end="scale-100 opacity-100"
+          x-transition:leave="transition duration-300 ease-in"
+          x-transition:leave-start="scale-100 opacity-100"
+          x-transition:leave-end="scale-95 opacity-0"
+          x-cloak>
+          <img
+            class="h-full w-full object-cover"
+            src="https://picsum.photos/seed/ui-ux-workspace/900/1125.webp"
+            ty-src="image.resize(900,1125)"
+            ty-alt="image.description"
+            alt="Écran de travail consacré à la conception d'une interface"
+            width="900"
+            height="1125"
+            loading="lazy"
+            decoding="async" />
+        </figure>
+      </article>
+
+      <article
+        class="border-b border-base-300"
+        data-accordion-image-item
+        x-id="['accordion-image-panel']"
+        ty-list-item="ignore">
+        <div
+          class="collapse collapse-arrow rounded-none"
+          x-bind:class="{ 'collapse-open': isOpen($el.closest('[data-accordion-image-item]')) }">
+          <button
+            type="button"
+            class="collapse-title group grid min-h-0 grid-cols-[auto_1fr] items-start gap-4 !py-6 !pl-0 !pr-12 text-left sm:gap-6 sm:!py-7"
+            x-bind:aria-expanded="isOpen($el.closest('[data-accordion-image-item]')).toString()"
+            x-bind:aria-controls="$id('accordion-image-panel')"
+            x-on:click="!isOpen($el.closest('[data-accordion-image-item]')) && toggle($el.closest('[data-accordion-image-item]'))">
+            <span class="h3 w-10 tabular-nums">2.</span>
+            <span class="h3 uppercase">Design graphique</span>
+          </button>
+
+          <div
+            class="collapse-content !px-0 !pb-6 !pt-0 sm:!pb-7"
+            x-bind:id="$id('accordion-image-panel')">
+            <p class="p max-w-xl pl-14 text-base-content/70 sm:pl-16">
+              Des systèmes visuels cohérents qui donnent du rythme aux messages et renforcent leur impact sur tous les supports.
+            </p>
+          </div>
+        </div>
+
+        <figure
+          class="mb-6 mt-1 aspect-[4/5] overflow-hidden rounded-box bg-base-200 lg:absolute lg:right-0 lg:top-28 lg:mb-0 lg:mt-0 lg:w-[40%] xl:w-[38%]"
+          x-show="isOpen($el.closest('[data-accordion-image-item]'))"
+          x-transition:enter="transition duration-500 ease-out"
+          x-transition:enter-start="scale-95 opacity-0"
+          x-transition:enter-end="scale-100 opacity-100"
+          x-transition:leave="transition duration-300 ease-in"
+          x-transition:leave-start="scale-100 opacity-100"
+          x-transition:leave-end="scale-95 opacity-0"
+          x-cloak>
+          <img
+            class="h-full w-full object-cover"
+            src="https://picsum.photos/seed/graphic-design-studio/900/1125.webp"
+            alt="Matériel de création graphique disposé dans un studio"
+            width="900"
+            height="1125"
+            loading="lazy"
+            decoding="async" />
+        </figure>
+      </article>
+
+      <article
+        class="border-b border-base-300"
+        data-accordion-image-item
+        x-id="['accordion-image-panel']"
+        ty-list-item="ignore">
+        <div
+          class="collapse collapse-arrow rounded-none"
+          x-bind:class="{ 'collapse-open': isOpen($el.closest('[data-accordion-image-item]')) }">
+          <button
+            type="button"
+            class="collapse-title group grid min-h-0 grid-cols-[auto_1fr] items-start gap-4 !py-6 !pl-0 !pr-12 text-left sm:gap-6 sm:!py-7"
+            x-bind:aria-expanded="isOpen($el.closest('[data-accordion-image-item]')).toString()"
+            x-bind:aria-controls="$id('accordion-image-panel')"
+            x-on:click="!isOpen($el.closest('[data-accordion-image-item]')) && toggle($el.closest('[data-accordion-image-item]'))">
+            <span class="h3 w-10 tabular-nums">3.</span>
+            <span class="h3 uppercase">Design web</span>
+          </button>
+
+          <div
+            class="collapse-content !px-0 !pb-6 !pt-0 sm:!pb-7"
+            x-bind:id="$id('accordion-image-panel')">
+            <p class="p max-w-xl pl-14 text-base-content/70 sm:pl-16">
+              Des sites responsives où la hiérarchie, le mouvement et la performance servent une navigation naturelle.
+            </p>
+          </div>
+        </div>
+
+        <figure
+          class="mb-6 mt-1 aspect-[4/5] overflow-hidden rounded-box bg-base-200 lg:absolute lg:right-0 lg:top-28 lg:mb-0 lg:mt-0 lg:w-[40%] xl:w-[38%]"
+          x-show="isOpen($el.closest('[data-accordion-image-item]'))"
+          x-transition:enter="transition duration-500 ease-out"
+          x-transition:enter-start="scale-95 opacity-0"
+          x-transition:enter-end="scale-100 opacity-100"
+          x-transition:leave="transition duration-300 ease-in"
+          x-transition:leave-start="scale-100 opacity-100"
+          x-transition:leave-end="scale-95 opacity-0"
+          x-cloak>
+          <img
+            class="h-full w-full object-cover"
+            src="https://picsum.photos/seed/web-design-screen/900/1125.webp"
+            alt="Écran affichant la maquette d'un site web"
+            width="900"
+            height="1125"
+            loading="lazy"
+            decoding="async" />
+        </figure>
+      </article>
+
+      <article
+        class="border-b border-base-300"
+        data-accordion-image-item
+        x-id="['accordion-image-panel']"
+        ty-list-item="ignore">
+        <div
+          class="collapse collapse-arrow rounded-none"
+          x-bind:class="{ 'collapse-open': isOpen($el.closest('[data-accordion-image-item]')) }">
+          <button
+            type="button"
+            class="collapse-title group grid min-h-0 grid-cols-[auto_1fr] items-start gap-4 !py-6 !pl-0 !pr-12 text-left sm:gap-6 sm:!py-7"
+            x-bind:aria-expanded="isOpen($el.closest('[data-accordion-image-item]')).toString()"
+            x-bind:aria-controls="$id('accordion-image-panel')"
+            x-on:click="!isOpen($el.closest('[data-accordion-image-item]')) && toggle($el.closest('[data-accordion-image-item]'))">
+            <span class="h3 w-10 tabular-nums">4.</span>
+            <span class="h3 uppercase">Identité de marque</span>
+          </button>
+
+          <div
+            class="collapse-content !px-0 !pb-6 !pt-0 sm:!pb-7"
+            x-bind:id="$id('accordion-image-panel')">
+            <p class="p max-w-xl pl-14 text-base-content/70 sm:pl-16">
+              Des identités distinctives conçues pour rester reconnaissables, cohérentes et vivantes dans la durée.
+            </p>
+          </div>
+        </div>
+
+        <figure
+          class="mb-6 mt-1 aspect-[4/5] overflow-hidden rounded-box bg-base-200 lg:absolute lg:right-0 lg:top-28 lg:mb-0 lg:mt-0 lg:w-[40%] xl:w-[38%]"
+          x-show="isOpen($el.closest('[data-accordion-image-item]'))"
+          x-transition:enter="transition duration-500 ease-out"
+          x-transition:enter-start="scale-95 opacity-0"
+          x-transition:enter-end="scale-100 opacity-100"
+          x-transition:leave="transition duration-300 ease-in"
+          x-transition:leave-start="scale-100 opacity-100"
+          x-transition:leave-end="scale-95 opacity-0"
+          x-cloak>
+          <img
+            class="h-full w-full object-cover"
+            src="https://picsum.photos/seed/brand-identity-work/900/1125.webp"
+            alt="Échantillons imprimés d'une identité de marque"
+            width="900"
+            height="1125"
+            loading="lazy"
+            decoding="async" />
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>

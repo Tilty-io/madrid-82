@@ -1,0 +1,65 @@
+<!---
+  form-contact-map.html — Formulaire de contact avec fausse carte / image à gauche
+-->
+<section title="form-contact-map" id="form-contact-map" class="container-c py-16 md:py-24 max-w-7xl" ty-scope="contact">
+    <div class="flex flex-col lg:flex-row shadow-2xl rounded-3xl overflow-hidden bg-base-100">
+        <!-- Zone Image / Carte -->
+        <div class="lg:w-1/2 relative min-h-[300px] lg:min-h-full">
+            <img src="https://picsum.photos/id/1018/800/1000.webp" ty-src="image.resize(800,1000)" alt="Notre position" class="absolute inset-0 w-full h-full object-cover grayscale opacity-80 mix-blend-multiply" />
+            <div class="absolute inset-0 bg-primary/20"></div>
+            <div class="absolute bottom-8 left-8 right-8 bg-base-100/90 backdrop-blur p-6 rounded-xl rich-text" ty-html="contactInfo">
+                <h3 class="h4 mb-2">Notre agence</h3>
+                <p class="p-sm mb-1">42 Avenue des Champs-Élysées</p>
+                <p class="p-sm">75008 Paris, France</p>
+            </div>
+        </div>
+
+        <!-- Formulaire -->
+        <div class="lg:w-1/2 p-8 md:p-12 lg:p-16">
+            <h2 class="h3 mb-6">Écrivez-nous</h2>
+
+            <form x-data="web3Forms" class="space-y-5" novalidate action="https://api.web3forms.com/submit" method="POST" x-on:submit="handleSubmit">
+                <input type="hidden" name="access_key" x-bind:value="accessKey">
+
+                <div role="alert" class="alert alert-error rounded-lg" x-show="keyMissing" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="20" $color="currentColor" />
+                    <span class="p-sm">Erreur. <code x-text="keyErrorCode"></code></span>
+                </div>
+                <div role="alert" class="alert alert-success rounded-lg" x-show="success" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-check-big.svg" $size="20" $color="currentColor" />
+                    <span class="p-sm">Votre message a été envoyé avec succès.</span>
+                </div>
+                <div role="alert" class="alert alert-error rounded-lg" x-show="submitError" x-cloak>
+                    <include file="@comp/icon.html" $icon="lucide/circle-x.svg" $size="20" $color="currentColor" />
+                    <span class="p-sm">Erreur lors de l'envoi. <code x-text="submitError"></code></span>
+                </div>
+
+                <div x-show="!success" class="space-y-4">
+                    <div class="form-control w-full">
+                        <label class="label"><span class="label-text font-medium mb-2">Nom complet</span></label>
+                        <input class="input outline-none bg-base-200 w-full validator border-0 border-b-2 border-base-300 focus:border-primary rounded-none px-0" type="text" name="nom" placeholder="Votre nom" required />
+                        <p class="validator-hint text-xs mt-1">Requis</p>
+                    </div>
+
+                    <div class="form-control w-full">
+                        <label class="label"><span class="label-text font-medium mb-2">Adresse courriel</span></label>
+                        <input class="input outline-none bg-base-200 w-full validator border-0 border-b-2 border-base-300 focus:border-primary rounded-none px-0" type="email" name="email" placeholder="vous@exemple.com" required />
+                        <p class="validator-hint text-xs mt-1">E-mail invalide</p>
+                    </div>
+
+                    <div class="form-control w-full">
+                        <label class="label"><span class="label-text font-medium mb-2">Message</span></label>
+                        <textarea class="textarea outline-none bg-base-200 min-h-24 w-full validator border-0 border-b-2 border-base-300 focus:border-primary rounded-none px-0" name="message" placeholder="Votre demande..." required></textarea>
+                        <p class="validator-hint text-xs mt-1">Requis</p>
+                    </div>
+
+                    <button class="btn btn-primary w-full mt-6 rounded-2xl shadow-none" type="submit" x-bind:disabled="loading">
+                        <span class="loading loading-spinner loading-sm" x-show="loading" x-cloak></span>
+                        <span x-show="!loading">Envoyer le message</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+

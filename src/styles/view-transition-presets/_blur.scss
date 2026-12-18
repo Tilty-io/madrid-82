@@ -1,0 +1,19 @@
+/* ── Preset : blur — flou entrant/sortant ───────────────────────────────────── */
+
+@keyframes vt-blur-out {
+  to { filter: blur(16px); opacity: 0; }
+}
+
+@keyframes vt-blur-in {
+  from { filter: blur(16px); opacity: 0; }
+}
+
+::view-transition-old(root) {
+  animation: vt-blur-out var(--vt-duration) var(--vt-easing) forwards;
+}
+
+::view-transition-new(root) {
+  animation: vt-blur-in var(--vt-duration) var(--vt-easing) both;
+  animation-delay: calc(var(--vt-duration) * 0.4);
+}
+

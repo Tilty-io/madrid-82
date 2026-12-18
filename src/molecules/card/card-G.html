@@ -1,0 +1,39 @@
+<!---
+  card-G.html — Carte éditoriale avec visuel en tête, contenu textuel et CTA
+  Variables : categorie, titre, description, cta, image, meta.href
+-->
+<article class="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-base-200">
+    <!--- Image principale -->
+    <div class="aspect-4/3 overflow-hidden">
+        <img src="https://picsum.photos/id/28/900/675.webp"
+             ty-src="image.resize(900,675)"
+             ty-alt="titre"
+             alt="Conférences sur les amphibiens"
+             class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+             loading="lazy"
+             decoding="async" />
+    </div>
+
+    <!--- Contenu éditorial -->
+    <div class="flex min-h-0 flex-1 flex-col gap-6 p-6 md:p-8">
+        <p class="caption text-accent " ty-text="date">Jeu. 21 MAi 21h00</p>
+
+        <h2 class="h2" ty-html="titre">Conférences sur les amphibiens</h2>
+
+        <div class="p flex-1 text-base-content/80" ty-html="description">
+            Body M Lorem ipsum dolor sit amet, consectetur adipiscing elit. Bibendum amet at molestie mattis.
+        </div>
+
+        <!--- Appel à l'action visuel -->
+        <div class="p inline-flex items-center gap-2.5">
+            <span class="transition-transform duration-300 group-hover:translate-x-0.5" ty-text="cta">Découvrir</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-1.5">
+                <include file="@comp/icon.html" $icon="lucide/arrow-right.svg" $size="28" $color="currentColor" />
+            </span>
+        </div>
+    </div>
+
+    <!--- Lien global pour rendre toute la carte cliquable -->
+    <a href="#" ty-href="meta.href" class="absolute inset-0 z-10" aria-label="Découvrir la carte"></a>
+</article>
+

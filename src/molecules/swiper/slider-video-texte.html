@@ -1,0 +1,121 @@
+<!---
+  slider-video-texte.html — Slider vidéo avec titre synchronisé et indicateur de durée
+  ─────────────────────────────────────────────────────────────────────────────
+  Usage : copier ce bloc puis remplacer les titres, les vidéos et leurs posters.
+  Le passage à la slide suivante se fait à la fin de la vidéo active.
+  Le glissement à la souris et le swipe tactile sont désactivés.
+-->
+<section
+  title="slider-video-texte"
+  x-data="videoTextSlider({
+    imageDelay: 5200,
+    swiper: {
+      loop: true,
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      speed: 850
+    }
+  })"
+  class="video-text-slider overflow-hidden rounded-none bg-base-content px-6 py-10 text-base-100  md:px-10 md:py-14 lg:px-16 lg:py-18">
+    <div class="container-d">
+  <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
+    <div class="video-text-slider__copy relative min-h-48 min-w-0 overflow-hidden lg:min-h-[clamp(22rem,32vw,31rem)]">
+      <div class="absolute inset-x-0 top-1/2 z-2 flex min-w-0 -translate-y-1/2 items-center gap-5 lg:gap-8">
+        <div
+          class="video-text-slider__titles relative min-w-0 flex-1"
+          x-bind:class="{
+            'video-text-slider__titles--animating': isTitleAnimating,
+            'video-text-slider__titles--resetting': isTitleResetting
+          }"
+          aria-live="polite"
+        >
+          <h2
+            class="video-text-slider__title video-text-slider__title--outgoing h1 absolute inset-0 min-w-0"
+            x-text="previousTitle"
+            aria-hidden="true"
+          ></h2>
+
+          <h2
+            class="video-text-slider__title video-text-slider__title--incoming h1 min-w-0"
+            x-text="activeTitle"
+          >Ajouter</h2>
+        </div>
+
+        <div class="h-20 w-2.5 shrink-0 overflow-hidden rounded-full bg-base-100/40" aria-hidden="true">
+          <div
+            class="video-text-slider__progress-value h-full w-full rounded-full bg-primary"
+            x-bind:style="'--video-text-slider-progress:' + progress"
+          ></div>
+        </div>
+      </div>
+
+      <p
+        class="h1 absolute top-[72%] left-0 text-base-100/10"
+        x-text="nextTitle"
+        aria-hidden="true"
+      >Modifier</p>
+    </div>
+
+    <div class="w-full min-w-0 rounded-[1.25rem] bg-base-100/15 p-4 md:p-7">
+      <div class="video-text-slider__media w-full min-w-0 overflow-hidden rounded-[0.625rem]">
+        <div class="video-text-slider__swiper swiper aspect-[1005/570] w-full" aria-live="off">
+          <div
+            class="swiper-wrapper"
+            ty-list="slides"
+            ty-wy-direction="x"
+            ty-wy-align="middle center"
+          >
+            <div
+              class="swiper-slide relative"
+              data-title="Ajouter"
+              ty-list-item="videoSlide"
+              ty-bind:data-title="title"
+            >
+              <video
+                class="absolute inset-0 h-full w-full object-cover"
+                muted
+                playsinline
+                preload="metadata"
+                poster="https://picsum.photos/id/1039/1600/900.webp"
+                aria-hidden="true"
+              >
+                <source
+                  src="https://media-gone-wild.tilty.io/video?seed=slider-ajouter"
+                  ty-src="video.href"
+                  type="video/mp4"
+                />
+              </video>
+            </div>
+
+            <div class="swiper-slide relative" data-title="Modifier" ty-list-item="ignore">
+              <video
+                class="absolute inset-0 h-full w-full object-cover"
+                muted
+                playsinline
+                preload="metadata"
+                poster="https://picsum.photos/id/1043/1600/900.webp"
+                aria-hidden="true"
+              >
+                <source src="https://media-gone-wild.tilty.io/video?seed=slider-modifier" type="video/mp4" />
+              </video>
+            </div>
+
+            <div class="swiper-slide relative" data-title="Publier" ty-list-item="ignore">
+              <video
+                class="absolute inset-0 h-full w-full object-cover"
+                muted
+                playsinline
+                preload="metadata"
+                poster="https://picsum.photos/id/1050/1600/900.webp"
+                aria-hidden="true"
+              >
+                <source src="https://media-gone-wild.tilty.io/video?seed=slider-publier" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>

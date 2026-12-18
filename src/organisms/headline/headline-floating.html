@@ -1,0 +1,30 @@
+<!---
+  headline-floating.html — Headline typographique avec groupes flottants, magnétiques et parallaxe
+  Variables : title, leftText, leftImage, rightText, rightImage
+  Usage : <include file="@org/headline/headline-floating.html" />
+-->
+<section
+        title="headline-floating"
+        class="headline-floating is-top-hero isolate flex space-y-section"
+>
+    <div class="relative container-c ">
+
+        <div class="text-center space-y-text">
+            <include file="@at/text/kicker.html" data-reveal="fadeBlur" />
+            <include file="@at/text/headline.html" data-reveal="words.scroll" data-reveal-duration="1" data-reveal-stagger="0.2" />
+        </div>
+
+        <div class="relative z-20 mt-10 flex w-full items-center justify-center lg:absolute lg:left-0 lg:top-[102%] lg:mt-0 lg:w-auto lg:justify-start" >
+            <include file="@anim/magnetic/magnetic.html">
+                <include file="@mol/feature/icon-text.html" class="[&>p]:!max-w-[12rem] floating" ty-scope="IconLeft" data-speed="0.4" />
+            </include>
+        </div>
+
+        <div class="relative z-20 mt-8 flex w-full items-center justify-center lg:absolute lg:right-[-30%] lg:top-[45%] lg:mt-0 lg:w-auto lg:justify-end"
+        >
+            <include file="@anim/magnetic/magnetic.html">
+                <include file="@mol/feature/icon-text.html" class="flex-row-reverse floating floating--delayed"  ty-scope="IconRight"  data-speed="-0.4"/>
+            </include>
+        </div>
+    </div>
+</section>
