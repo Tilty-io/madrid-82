@@ -6,33 +6,36 @@
     <article aria-labelledby="projet-titre">
         <header class="bg-level-3">
             <div class="container-c space-top-section space-y-8 pb-10">
-                <include file="@layout/page-title.html" $heading="{{$project}}" $headingId="projet-titre">
+                <include file="@layout/page-title.html" $heading="{{$project}}" $headingId="projet-titre"
+                         ty-scope="titre" ty-wy-edit="this">
                     <template slot="meta">
                         <p class="caption text-level-6">
-                            <time datetime="{{$year}}" ty-bind:datetime="annee" ty-text="annee">{{$year}}</time>
-                            · <span ty-text="lieu">{{$place}}</span>
-                            · <span ty-text="has(globals.translations) && has(globals.translations.projetFictif) ? globals.translations.projetFictif : 'Projet fictif'">Projet fictif</span>
+                            <span ty-if="annee != null && annee > 0">
+                                <time datetime="{{$year}}" ty-bind:datetime="annee" ty-text="annee">{{$year}}</time> ·
+                            </span>
+                            <span ty-if="lieu != null && lieu != ''"><span ty-text="lieu">{{$place}}</span> ·</span>
+                            <span ty-text="mention">Projet fictif</span>
                         </p>
                     </template>
                     <template slot="title">
-                        <h1 id="projet-titre" class="headline text-balance" ty-text="meta.name">{{$project}}</h1>
+                        <h1 id="projet-titre" class="headline text-balance"
+                            ty-text="intitule != null && intitule != '' ? intitule : root.meta.name" ty-wy-edit="intitule">{{$project}}</h1>
                     </template>
                     <template slot="details">
                         <a class="label inline-flex items-center gap-2 rounded-field"
                            href="./page-equipe.html#membre-{{$leadPhoto}}" ty-href="lienResponsable"
-                           aria-label="Voir {{$leadName}} dans l’équipe" ty-bind:aria-label="responsable"
                            ty-if="responsable != ''">
-                            <img src="{{$leadImage}}" ty-src="portraitResponsable" ty-if="portraitResponsable != null"
+                            <img src="{{$leadImage}}" ty-src="portraitResponsable.resize(80, 80)" ty-if="portraitResponsable != null"
                                  alt="" width="40" height="40"
                                  class="size-10 rounded-full object-cover object-[center_28%]" />
                             <span class="link-underline" ty-text="responsable">{{$leadName}}</span>
                         </a>
                     </template>
                 </include>
-                <a href="{{$heroUrl}}" ty-href="imagePrincipale" ty-if="imagePrincipale != null" class="lightbox block rounded-lg"
+                <a href="{{$heroUrl}}" ty-href="imagePrincipale.resize(2400, 2400)" ty-if="imagePrincipale != null" class="lightbox block rounded-lg"
                    data-gallery="projet" data-alt="{{$heroAlt}}" ty-bind:data-alt="imagePrincipale.description"
                    data-reveal="maskUp" data-reveal-delay="0.14">
-                    <img src="{{$heroUrl}}" ty-src="imagePrincipale" alt="{{$heroAlt}}" ty-alt="imagePrincipale.description"
+                    <img src="{{$heroUrl}}" ty-src="imagePrincipale.resize(1600, 1600)" alt="{{$heroAlt}}" ty-alt="imagePrincipale.description"
                          width="{{$width=1536}}" height="{{$height=1024}}"
                          ty-width="imagePrincipale.width" ty-height="imagePrincipale.height"
                          class="w-full rounded-lg" />
@@ -40,26 +43,30 @@
             </div>
         </header>
 
-        <section class="bg-level-3" aria-labelledby="projet-fiche">
+        <section class="bg-level-3" aria-labelledby="projet-fiche" ty-scope="ficheTechnique">
             <div class="container-b py-14 md:py-20">
-                <h2 id="projet-fiche" class="h2 mb-7 scroll-mt-24 md:mb-10">Fiche technique</h2>
+                <h2 id="projet-fiche" class="h2 mb-7 scroll-mt-24 md:mb-10" ty-text="titre">Fiche technique</h2>
                 <table class="table madrid-project-facts rounded-none border-y border-level-4/60" aria-labelledby="projet-fiche">
-                    <tbody>
-                        <tr><th scope="row" class="h4">Programme</th><td class="p" ty-text="programme">{{$program}}</td></tr>
-                        <tr><th scope="row" class="h4">Lieu</th><td class="p" ty-text="lieu">{{$place}}</td></tr>
-                        <tr><th scope="row" class="h4">Maître d’ouvrage</th><td class="p" ty-text="maitreOuvrage">{{$client}}</td></tr>
-                        <tr><th scope="row" class="h4">Équipe</th><td class="p" ty-text="equipe">{{$team}}</td></tr>
-                        <tr><th scope="row" class="h4">Mission</th><td class="p" ty-text="mission">{{$mission}}</td></tr>
-                        <tr><th scope="row" class="h4">Surface</th><td class="p" ty-text="surface">{{$area}}</td></tr>
-                        <tr><th scope="row" class="h4">Année</th><td class="p"><time datetime="{{$year}}" ty-bind:datetime="annee" ty-text="annee">{{$year}}</time></td></tr>
-                        <tr><th scope="row" class="h4">Statut</th><td class="p" ty-text="statut">{{$status}}</td></tr>
+                    <tbody ty-list="lignes">
+                        <tr ty-list-item="ligne">
+                            <th scope="row" class="h4" ty-text="libelle">Programme</th>
+                            <td class="p" ty-text="valeur">{{$program}}</td>
+                        </tr>
+                        <tr ty-ignore><th scope="row" class="h4">Lieu</th><td class="p">{{$place}}</td></tr>
+                        <tr ty-ignore><th scope="row" class="h4">Maître d’ouvrage</th><td class="p">{{$client}}</td></tr>
+                        <tr ty-ignore><th scope="row" class="h4">Équipe</th><td class="p">{{$team}}</td></tr>
+                        <tr ty-ignore><th scope="row" class="h4">Mission</th><td class="p">{{$mission}}</td></tr>
+                        <tr ty-ignore><th scope="row" class="h4">Surface</th><td class="p">{{$area}}</td></tr>
+                        <tr ty-ignore><th scope="row" class="h4">Année</th><td class="p"><time datetime="{{$year}}">{{$year}}</time></td></tr>
+                        <tr ty-ignore><th scope="row" class="h4">Statut</th><td class="p">{{$status}}</td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
         <div class="container-b space-y-section grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-20">
-            <img class="h-auto w-36 dark:invert lg:w-44" src="/images/madrid-82/logo.svg" alt=""
+            <img class="h-auto w-36 dark:invert lg:w-44" src="/images/madrid-82/logo.svg"
+                 ty-src="globals.nav.logo.image != null && has(globals.nav.logo.image.meta.uid) && globals.nav.logo.image.meta.uid != '' ? globals.nav.logo.image.resize(400, 140) : './images/madrid-82/logo.svg'" alt=""
                  width="220" height="44" loading="lazy" decoding="async" />
             <div class="space-y-12 lg:space-y-20" ty-list="recit">
                 <slot name="story">

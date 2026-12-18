@@ -7,12 +7,14 @@
   <header class="fixed inset-x-0 top-0 z-[9999] text-level-9 backdrop-blur-sm transition-colors duration-300"
           x-bind:class="hasTopHero && !scrolled ? 'bg-level-0/60' : 'border-b border-level-3 bg-level-0'">
     <div class="navbar container-c relative">
-      <div class="navbar-start ps-4" ty-scope="logo" ty-wy-ignore="children">
+      <div class="navbar-start ps-4" ty-scope="logo" ty-wy-edit="this">
         <a href="/" ty-href="link" class="flex min-h-11 min-w-11 items-center">
           <picture>
-            <source media="(min-width: 64rem)" srcset="/images/madrid-82/logo.svg" width="110" height="22" />
+            <source media="(min-width: 64rem)" srcset="/images/madrid-82/logo.svg"
+                    ty-srcset="image != null && has(image.meta.uid) && image.meta.uid != '' ? image.resize(330, 100) : './images/madrid-82/logo.svg'" width="110" height="22" />
             <img src="/favicon.svg" alt="Madrid 82" width="28" height="28"
-                 class="size-7 brightness-0 dark:invert lg:h-5.5 lg:w-auto" />
+                 ty-src="imageMobile != null && has(imageMobile.meta.uid) && imageMobile.meta.uid != '' ? imageMobile.resize(84, 84) : './favicon.svg'"
+                 class="size-7 object-contain lg:h-5.5 lg:w-auto" />
           </picture>
         </a>
       </div>
