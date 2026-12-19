@@ -34,30 +34,36 @@
       <div class="space-y-4">
         <a href="/" ty-href="globals.nav.logo.link">
           <img src="/images/madrid-82/logo.svg" alt="Madrid 82" width="177" height="32"
-               ty-src="globals.nav.logo.image != null && has(globals.nav.logo.image.meta.uid) && globals.nav.logo.image.meta.uid != '' && globals.nav.logo.image.extension != 'svg' ? globals.nav.logo.image.resize(480, 120) : './images/madrid-82/logo.svg'"
+               ty-src="globals.nav.logo.image != null && has(globals.nav.logo.image.meta.uid) && globals.nav.logo.image.meta.uid != '' && !globals.nav.logo.image.href.endsWith('.svg') ? globals.nav.logo.image.resize(480, 120) : './images/madrid-82/logo.svg'"
                class="madrid-wordmark h-8 w-auto" />
         </a>
       </div>
 
-      <div class="contents" ty-list="globals.footer.columns">
+      <div class="contents" ty-list="globals.footer.columns" ty-wy-ignore="self">
         <nav class="flex flex-col items-start gap-2" ty-list-item="colonne">
           <h6 class="footer-title" ty-text="title">Découvrir</h6>
-          <div class="contents" ty-list="items">
-            <a class="link-underline" href="./" ty-list-item="lien" ty-href="url" ty-text="label">Accueil</a>
-            <a class="link-underline" href="./page-doc.html" ty-ignore>Documentation</a>
-          </div>
+          <ul class="grid gap-2" role="list" ty-list="items">
+            <li ty-list-item="lien">
+              <a class="link-underline p-sm" href="./" ty-href="url" ty-text="label" ty-wy-edit="this">Accueil</a>
+            </li>
+            <li ty-ignore><a class="link-underline p-sm" href="./page-doc.html">Documentation</a></li>
+          </ul>
         </nav>
         <nav class="flex flex-col items-start gap-2" ty-ignore>
           <h6 class="footer-title">Contact</h6>
-          <a class="link-underline" href="./page-formulaire.html">Écrivez-nous</a>
+          <ul role="list">
+            <li><a class="link-underline p-sm" href="./page-formulaire.html">Écrivez-nous</a></li>
+          </ul>
         </nav>
       </div>
 
       <nav>
         <h6 class="footer-title" ty-text="globals.translations.footer.legal">Légal</h6>
-        <div class="contents" ty-list="globals.footer.bottomLinks">
-          <a class="link-underline" href="./page-conditions.html" ty-list-item="lien" ty-href="url" ty-text="label">Mentions légales et conditions</a>
-        </div>
+        <ul class="grid gap-2" role="list" ty-list="globals.footer.bottomLinks">
+          <li ty-list-item="lien">
+            <a class="link-underline p-sm" href="./page-conditions.html" ty-href="url" ty-text="label" ty-wy-edit="this">Mentions légales et conditions</a>
+          </li>
+        </ul>
         <button class="link-underline cursor-pointer" type="button" data-cc="show-consentModal"
                 ty-text="globals.translations.footer.cookies">Cookies</button>
       </nav>
