@@ -133,29 +133,41 @@
     border-radius: 50%;
 
     &[tabindex] { cursor: pointer; }
-    &:focus-visible { outline: 2px solid var(--color-neutral-900); }
+    &:focus-visible {
+        outline: 2px solid var(--color-brand-yellow);
+        outline-offset: 2px;
+    }
 
     &::before,
-    &::after {
-        content: '';
+    &::after,
+    > span,
+    > span::before {
         position: absolute;
         inset: 0;
-        width: .875rem;
-        height: .875rem;
+        width: 1.5rem;
+        height: 1.5rem;
         margin: auto;
         border-radius: 50%;
-        background-color: var(--color-brand-yellow);
         pointer-events: none;
     }
 
-    &::after { border: 1px solid var(--color-neutral-900); }
+    > span { background-color: var(--color-brand-yellow); }
 
     @media (prefers-reduced-motion: no-preference) {
-        &::before { animation: project-map-pulse 1s ease-out infinite; }
+        &::before,
+        &::after,
+        > span::before {
+            content: '';
+            border: 1px solid var(--color-brand-yellow);
+            animation: project-map-pulse 3s ease-out infinite;
+        }
+
+        &::after { animation-delay: -1s; }
+        > span::before { animation-delay: -2s; }
     }
 }
 
 @keyframes project-map-pulse {
-    from { opacity: .8; }
-    to { transform: scale(3); opacity: 0; }
+    from { opacity: .4; }
+    to { transform: scale(2.5); opacity: 0; }
 }

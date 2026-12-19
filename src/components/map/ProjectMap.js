@@ -85,6 +85,7 @@ export class ProjectMap {
             for (const { lngLat, name } of pins) {
                 const element = document.createElement('div');
                 element.className = 'project-map-marker';
+                element.append(document.createElement('span'));
                 const marker = new maplibregl.Marker({ element }).setLngLat(lngLat);
                 if (name) {
                     element.setAttribute('aria-label', name);
