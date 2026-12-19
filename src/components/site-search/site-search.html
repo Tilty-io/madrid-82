@@ -8,19 +8,21 @@
         <span class="sr-only" ty-text="globals.translations.search.label">Rechercher sur le site</span>
     </button>
 
-    <dialog id="site-search-dialog" class="modal modal-top" aria-labelledby="site-search-title" x-ref="dialog">
+    <dialog id="site-search-dialog" class="modal modal-top" aria-labelledby="site-search-title" x-ref="dialog"
+            x-on:keydown.arrow-down="moveFocus($event, 1, $refs.input, $refs.results)"
+            x-on:keydown.arrow-up="moveFocus($event, -1, $refs.input, $refs.results)">
         <div class="modal-box flex h-dvh max-h-none w-full max-w-none flex-col overflow-hidden rounded-none bg-level-0 p-0 text-level-9">
             <h2 id="site-search-title" class="sr-only" ty-text="globals.translations.search.label">Rechercher sur le site</h2>
             <div class="container-c flex w-full shrink-0 items-center gap-3 py-3 md:gap-4 md:py-4">
-                <div role="search" class="h4 relative min-w-0 flex-1">
-                    <span class="pointer-events-none absolute inset-y-0 start-4 z-10 grid place-items-center text-level-6" aria-hidden="true">
+                <div role="search" class="group h4 relative min-w-0 flex-1">
+                    <span class="pointer-events-none absolute inset-y-0 start-4 z-10 grid place-items-center text-level-6 group-focus-within:text-level-9" aria-hidden="true">
                         <include file="@comp/icon.html" $icon="lucide/search.svg" $size="20" />
                     </span>
                     <input type="search"
-                           class="input min-h-14 w-full border-level-4 bg-level-1 ps-12 pe-4 text-level-9 [font:inherit] focus:border-primary focus:outline-hidden focus:shadow-none md:min-h-16"
-                           aria-labelledby="site-search-title" autocomplete="off" autofocus x-model="query"
+                           class="input min-h-14 w-full border-0 bg-level-1 ps-12 pe-4 text-level-9 shadow-none [font:inherit] focus:bg-level-2 focus:outline-hidden focus:shadow-none md:min-h-16"
+                           aria-labelledby="site-search-title" autocomplete="off" autofocus x-ref="input" x-model="query"
                            x-on:keydown.escape.prevent="$refs.dialog.close()"
-                           placeholder="Saisissez un mot-clé" ty-bind:placeholder="globals.translations.search.placeholder" />
+                           placeholder="Rechercher" ty-bind:placeholder="globals.translations.search.placeholder" />
                 </div>
                 <form method="dialog" class="shrink-0">
                     <button class="btn btn-ghost btn-circle min-h-11 min-w-11">
@@ -38,22 +40,35 @@
                         <span x-show="status === 'ready' && terms.length && !results.length" ty-text="globals.translations.search.empty">Aucun résultat.</span>
                     </div>
 
-                    <ul class="divide-y divide-level-4 border-y border-level-4" x-show="results.length" aria-live="polite">
+                    <ul class="divide-y divide-level-4 border-y border-level-4" x-ref="results" x-show="results.length" aria-live="polite">
                         <template x-for="result in results" x-bind:key="result.url">
                             <li>
-                                <a class="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-2 py-5 hover:bg-level-0
+                                <a class="group relative grid grid-cols-[minmax(0,1fr)_clamp(4.5rem,22%,8rem)] items-center gap-x-4 gap-y-2 px-2 py-5 hover:bg-level-0
                                           focus-visible:bg-level-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-ochre
-                                          motion-safe:transition-colors md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] md:gap-x-8 md:px-4 md:py-7 dark:focus-visible:outline-brand-yellow"
-                                   x-bind:href="result.url" x-on:click="$refs.dialog.close()">
+                                          motion-safe:transition-colors md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_min(22%,14rem)] md:gap-x-8 md:px-4 md:py-7 dark:focus-visible:outline-brand-yellow"
+                                   x-bind:href="result.url" x-on:click="$refs.dialog.close()"
+                                   x-on:pointerenter="if ($event.pointerType === 'mouse') showThumbnail(result)"
+                                   x-on:focus="showThumbnail(result)">
                                     <span class="h5 col-start-1 row-start-1 wrap-anywhere" x-text="result.title"></span>
                                     <span class="p-sm col-start-1 row-start-2 line-clamp-3 text-level-6 md:col-start-2 md:row-start-1 md:line-clamp-2"
                                           x-show="result.description" x-text="result.description"></span>
-                                    <span class="col-start-2 row-start-1 grid size-9 place-items-center rounded-full border border-level-4 bg-level-0
-                                                 group-hover:border-brand-yellow group-hover:bg-brand-yellow group-hover:text-neutral-800
-                                                 group-focus-visible:border-brand-yellow group-focus-visible:bg-brand-yellow group-focus-visible:text-neutral-800
-                                                 motion-safe:transition-colors md:col-start-3 md:size-11" aria-hidden="true">
-                                        <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="16" />
-                                    </span>
+                                    <div class="pointer-events-none relative col-start-2 row-span-2 row-start-1 min-w-0 md:col-start-3 md:row-span-1" aria-hidden="true">
+                                        <div class="invisible grid aspect-3/2 place-items-center overflow-hidden rounded-sm bg-level-3 opacity-0
+                                                    group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100
+                                                    motion-safe:scale-95 motion-safe:transition-[opacity,scale,visibility] motion-safe:duration-200 motion-safe:starting:opacity-0
+                                                    motion-safe:group-hover:scale-100 motion-safe:group-focus-visible:scale-100
+                                                    md:absolute md:inset-x-0 md:top-1/2 md:-translate-y-1/2 md:group-hover:z-10 md:group-focus-visible:z-10"
+                                             x-show="result.thumbnail != null">
+                                            <template x-if="result.thumbnail">
+                                                <img class="size-full object-cover" alt="" referrerpolicy="no-referrer"
+                                                     x-bind:src="result.thumbnail" x-on:error="result.thumbnail = ''" />
+                                            </template>
+                                            <template x-if="result.thumbnail === ''">
+                                                <img class="madrid-wordmark w-2/3" src="/images/madrid-82/logo.svg"
+                                                     ty-src="'./images/madrid-82/logo.svg'" alt="" />
+                                            </template>
+                                        </div>
+                                    </div>
                                 </a>
                             </li>
                         </template>

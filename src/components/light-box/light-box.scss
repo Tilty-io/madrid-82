@@ -1,6 +1,15 @@
-.glightbox-container{
-  .gbtn{
+.glightbox-container {
+  .gbtn {
     border-radius: 0 !important;
-    background-color: color-mix(in srgb, var(--color-primary) 20%, transparent) !important;
+    background-color: transparent !important;
+
+    svg {
+      filter: drop-shadow(0 1px 3px var(--color-neutral-900));
+    }
+
+    &:is(.focused, :focus-visible) {
+      outline: 1px solid var(--color-primary);
+      outline-offset: -1px;
+    }
   }
 }

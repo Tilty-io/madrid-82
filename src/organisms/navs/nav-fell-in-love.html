@@ -4,8 +4,8 @@
 -->
 <div class="is-fixed-nav" ty-scope="globals.nav" x-data="navScrolled"
      x-effect="document.body.classList.toggle('overflow-hidden', drawerOpen === true)">
-  <header class="fixed inset-x-0 top-0 z-[9999] text-level-9 backdrop-blur-sm transition-colors duration-300"
-          x-bind:class="hasTopHero && !scrolled ? 'bg-level-0/60' : 'border-b border-level-3 bg-level-0'">
+  <header class="fixed inset-x-0 top-0 z-[9999] text-level-9 transition-colors duration-300"
+          x-bind:class="hasTopHero && !scrolled ? 'bg-level-0/60 backdrop-blur-sm' : 'border-b border-level-3 bg-level-0'">
     <div class="navbar container-c relative">
       <div class="navbar-start ps-4" ty-scope="logo" ty-wy-edit="this">
         <a href="/" ty-href="link" class="flex min-h-11 min-w-11 items-center">

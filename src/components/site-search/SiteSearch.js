@@ -35,6 +35,28 @@ async function loadDocuments(signal) {
     return language ? fetchJson(new URL(language.file, manifestUrl), signal) : [];
 }
 
+async function loadThumbnail(url, signal) {
+    if (new URL(url).origin !== location.origin) return '';
+
+    const response = await fetch(url, { signal, mode: 'same-origin', cache: 'no-store' });
+    if (!response.ok) return '';
+
+    // Le contenu du template reste inerte, y compris les ressources de la page.
+    const page = document.createElement('template');
+    page.innerHTML = await response.text();
+    const meta = page.content.querySelector('meta[property="og:image"]')?.content;
+    const original = meta && URL.canParse(meta, response.url) ? new URL(meta, response.url) : null;
+    const photos = Array.from(page.content.querySelectorAll('main img[src]:not([src=""]):not([src^="data:"])'),
+        photo => photo.getAttribute('src'));
+    // L'original Open Graph peut être privé dans l'aperçu Tilty.
+    const rendition = original?.pathname.length > 1 && photos.find(src => src.includes(original.pathname));
+    const source = rendition || meta || photos[0];
+    if (!source || !URL.canParse(source, response.url)) return '';
+
+    const image = new URL(source, response.url);
+    return ['https:', 'http:'].includes(image.protocol) ? image.href : '';
+}
+
 export class SiteSearch {
     query = '';
     status = 'idle';
@@ -58,6 +80,36 @@ export class SiteSearch {
         return titleMatches.concat(otherMatches);
     }
 
+    /** Déplace le focus entre le champ et les liens, qui gardent leur activation native. */
+    moveFocus(event, direction, input, list) {
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+        const links = Array.from(list.querySelectorAll('li > a'));
+        if (!links.length) return;
+
+        const index = links.indexOf(event.target);
+        const fromInput = event.target === input;
+        if (!fromInput && index === -1) return;
+
+        const next = fromInput ? links.at(direction > 0 ? 0 : -1) : links[index + direction] ?? input;
+        event.preventDefault();
+        next.focus();
+    }
+
+    /** Charge l'aperçu à la première interaction avec le résultat. */
+    async showThumbnail(result) {
+        if (result.thumbnail !== null) return;
+        result.thumbnail = undefined;
+
+        const signal = this.request?.signal;
+        try {
+            const thumbnail = await loadThumbnail(result.url, signal);
+            if (!signal?.aborted) result.thumbnail = thumbnail;
+        } catch {
+            if (!signal?.aborted) result.thumbnail = '';
+        }
+    }
+
     async load() {
         if (this.status === 'ready' || this.status === 'loading') return;
 
@@ -76,6 +128,7 @@ export class SiteSearch {
 
                 return [{
                     url: destination.href,
+                    thumbnail: null,
                     title: (title || name || '').replace(/ — Madrid 82$/u, ''),
                     description: description || searchExcerpt(content),
                     heading: normalize([title, name].join(' ')),
