@@ -103,7 +103,7 @@
 }
 
 .partner-logo-grid .swiper-wrapper {
-    transition-timing-function: linear(0, -0.026 31%, 0 37.5%, 0.1 43%, 0.5 50%, 0.9 57%, 1 62.5%, 1.026 69%, 1 87.5%, 1);
+    transition-timing-function: linear(0, -0.026 12%, 0 18%, 0.1 24%, 0.5 32%, 0.9 40%, 1 49%, 1.026 57%, 1 78%, 1);
 }
 
 @media (min-width: 40rem) {

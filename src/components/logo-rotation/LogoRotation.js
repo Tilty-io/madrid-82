@@ -85,12 +85,14 @@ export class LogoRotation {
         clearInterval(this.timer);
         this.delays.forEach(clearTimeout);
         this.delays = [];
-        if (this.columns && this.inView) {
-            this.timer = setInterval(() => {
-                if (this.$refs.viewport.matches(':hover, :focus-within')) return;
-                this.delays = this.carousels.map(({ swiper }, index) => setTimeout(() => swiper.slideNext(), index * 100));
-            }, 2800);
-        }
+        if (!this.columns || !this.inView) return;
+
+        const advance = () => {
+            if (this.$refs.viewport.matches(':hover, :focus-within') || this.carousels.some(({ swiper }) => swiper.animating)) return;
+            this.delays = this.carousels.map(({ swiper }, index) => setTimeout(() => swiper.slideNext(), index * 100));
+        };
+        advance();
+        this.timer = setInterval(advance, 2800);
     }
 
     clearCarousels() {
