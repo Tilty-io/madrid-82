@@ -1,14 +1,14 @@
 <include file="@layout/project.html" $project="La Halle des Savoirs" $place="Toulouse, France"
-         $projectLogo="./images/madrid-82/halle-des-savoirs-logo.png"
-         $year="2025" $leadName="Inés Valcárcel" $leadPhoto="ines-valcarcel" $leadImage="./images/madrid-82/ines-valcarcel.webp"
-         $heroUrl="./images/madrid-82/halle-des-savoirs-exterieur.webp" $heroAlt="Les trois pignons en brique et la grande porte ouverte de l’ancien atelier"
-         $program="Ateliers de quartier, salles de travail, nef polyvalente et cour."
-         $client="Une maison de quartier toulousaine (fictive)" $team="Inés Valcárcel, Julien Mercier, Julia Costas"
-         $mission="Diagnostic de l’existant, conception et suivi du réemploi." $area="1 420 m²" $status="Scénario de livraison, 2025">
+         $year="2025" $leadName="Inés Valcárcel" $leadPhoto="ines-valcarcel" $leadImage="./images/madrid-82/ines-valcarcel.webp">
     <template slot="sections">
-        <include file="@org/project/cover.html" $imageField="imagePrincipale" />
-        <include file="@org/project/facts.html" ty-scope="ficheTechnique" />
-        <include file="@org/project/story.html" $logoField="logoProjet" $chapterField="recit">
+        <include file="@org/project/cover.html" $imageField="imagePrincipale"
+                 $heroUrl="./images/madrid-82/halle-des-savoirs-exterieur.webp" $heroAlt="Les trois pignons en brique et la grande porte ouverte de l’ancien atelier" />
+        <include file="@org/project/facts.html" ty-scope="ficheTechnique" $place="Toulouse, France" $year="2025"
+                 $program="Ateliers de quartier, salles de travail, nef polyvalente et cour."
+                 $client="Une maison de quartier toulousaine (fictive)" $team="Inés Valcárcel, Julien Mercier, Julia Costas"
+                 $mission="Diagnostic de l’existant, conception et suivi du réemploi." $area="1 420 m²" $status="Scénario de livraison, 2025" />
+        <include file="@org/project/story.html" $logoField="logoProjet" $chapterField="recit"
+                 $projectLogo="./images/madrid-82/halle-des-savoirs-logo.png">
             <section class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
                 <h2 class="h2 text-balance">Une halle où l’on peut entrer depuis la rue</h2>
                 <p>Dans cet ancien atelier de serrurerie, les travées d’acier et la lumière de la verrière permettaient d’installer de nouveaux usages sous un même toit. Nous avons conservé la structure et placé les salles fermées le long des murs. Au centre, la nef reste libre pour les grandes tables, les expositions et les rencontres.</p>

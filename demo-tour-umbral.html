@@ -1,14 +1,15 @@
 <include file="@layout/project.html" $project="La Tour Umbral" $place="Castellana, Madrid"
-         $projectLogo="./images/madrid-82/tour-umbral-logo.png"
-         $year="2026" $leadName="Leïla Haddad" $leadPhoto="leila-haddad" $leadImage="./images/madrid-82/leila-haddad.webp"
-         $heroUrl="./images/madrid-82/tour-umbral-exterieur.webp" $heroAlt="La tour de pierre et de verre cadrée depuis le parvis planté" $width="1672" $height="941"
-         $program="Bureaux, hall ouvert sur le parvis et jardin commun en hauteur."
-         $client="Société Umbral (fictive)" $team="Leïla Haddad, Noa Serrano, Mateo Ferrer"
-         $mission="Étude de conception, espaces publics et coordination de la façade." $area="24 800 m² (estimation)" $status="Étude de conception, 2026">
+         $year="2026" $leadName="Leïla Haddad" $leadPhoto="leila-haddad" $leadImage="./images/madrid-82/leila-haddad.webp">
     <template slot="sections">
-        <include file="@org/project/cover.html" $imageField="imagePrincipale" />
-        <include file="@org/project/facts.html" ty-scope="ficheTechnique" />
-        <include file="@org/project/story.html" $logoField="logoProjet" $chapterField="recit">
+        <include file="@org/project/cover.html" $imageField="imagePrincipale"
+                 $heroUrl="./images/madrid-82/tour-umbral-exterieur.webp" $heroAlt="La tour de pierre et de verre cadrée depuis le parvis planté"
+                 $width="1672" $height="941" />
+        <include file="@org/project/facts.html" ty-scope="ficheTechnique" $place="Castellana, Madrid" $year="2026"
+                 $program="Bureaux, hall ouvert sur le parvis et jardin commun en hauteur."
+                 $client="Société Umbral (fictive)" $team="Leïla Haddad, Noa Serrano, Mateo Ferrer"
+                 $mission="Étude de conception, espaces publics et coordination de la façade." $area="24 800 m² (estimation)" $status="Étude de conception, 2026" />
+        <include file="@org/project/story.html" $logoField="logoProjet" $chapterField="recit"
+                 $projectLogo="./images/madrid-82/tour-umbral-logo.png">
             <section class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
                 <h2 class="h2 text-balance">Une tour qui commence sur la place</h2>
                 <p>Au pied de la tour, le hall prolonge le parvis. Le sol de pierre se poursuit derrière le vitrage et les grands piliers dégagent la vue à hauteur de rue. Les visiteurs peuvent rejoindre l’accueil directement depuis la place, à l’ombre des arbres.</p>

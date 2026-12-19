@@ -1,14 +1,14 @@
 <include file="@layout/project.html" $project="Les Maisons du Patio" $place="Carabanchel, Madrid"
-         $projectLogo="./images/madrid-82/maisons-du-patio-logo.png"
-         $year="2024" $leadName="Clara Moreau" $leadPhoto="clara-ibanez" $leadImage="./images/madrid-82/clara-ibanez.webp"
-         $heroUrl="./images/madrid-82/maisons-du-patio-cour.webp" $heroAlt="Une cour plantée entourée de logements et de paliers ouverts"
-         $program="Huit logements traversants, cour plantée, paliers ouverts et table commune."
-         $client="Coopérative du Patio (fictive)" $team="Clara Moreau, Amara Diallo, Alex Rivière"
-         $mission="Conception architecturale, aménagement de la cour et détails des façades." $area="960 m²" $status="Scénario de livraison, 2024">
+         $year="2024" $leadName="Clara Moreau" $leadPhoto="clara-ibanez" $leadImage="./images/madrid-82/clara-ibanez.webp">
     <template slot="sections">
-        <include file="@org/project/cover.html" $imageField="imagePrincipale" />
-        <include file="@org/project/facts.html" ty-scope="ficheTechnique" />
-        <include file="@org/project/story.html" $logoField="logoProjet" $chapterField="recit">
+        <include file="@org/project/cover.html" $imageField="imagePrincipale"
+                 $heroUrl="./images/madrid-82/maisons-du-patio-cour.webp" $heroAlt="Une cour plantée entourée de logements et de paliers ouverts" />
+        <include file="@org/project/facts.html" ty-scope="ficheTechnique" $place="Carabanchel, Madrid" $year="2024"
+                 $program="Huit logements traversants, cour plantée, paliers ouverts et table commune."
+                 $client="Coopérative du Patio (fictive)" $team="Clara Moreau, Amara Diallo, Alex Rivière"
+                 $mission="Conception architecturale, aménagement de la cour et détails des façades." $area="960 m²" $status="Scénario de livraison, 2024" />
+        <include file="@org/project/story.html" $logoField="logoProjet" $chapterField="recit"
+                 $projectLogo="./images/madrid-82/maisons-du-patio-logo.png">
             <section class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
                 <h2 class="h2 text-balance">Huit logements autour d’une cour</h2>
                 <p>Sur cette parcelle profonde, la distribution devait apporter de la lumière aux pièces éloignées de la rue. Nous avons réparti les logements dans deux volumes reliés par une cour. Les paliers donnent à l’air libre et s’élargissent devant certaines portes, où les habitants peuvent poser un pot ou s’asseoir.</p>

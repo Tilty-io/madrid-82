@@ -1,14 +1,14 @@
 <include file="@layout/project.html" $project="Le Pavillon des Pins" $place="Cercedilla, Communauté de Madrid"
-         $projectLogo="./images/madrid-82/pavillon-des-pins-logo.png"
-         $year="2026" $leadName="Mateo Ferrer" $leadPhoto="mateo-ferrer" $leadImage="./images/madrid-82/mateo-ferrer.webp"
-         $heroUrl="./images/madrid-82/pavillon-des-pins-sentier.webp" $heroAlt="Le pavillon bas en bois, ouvert sur un sentier entre les pins"
-         $program="Abri ouvert, bancs, table commune et rangement de matériel pédagogique."
-         $client="Syndicat des sentiers de la Sierra (fictif)" $team="Mateo Ferrer, Hugo Bernard, Amara Diallo"
-         $mission="Conception, implantation et mise au point des portiques préfabriqués." $area="145 m²" $status="Étude et prototype, 2026">
+         $year="2026" $leadName="Mateo Ferrer" $leadPhoto="mateo-ferrer" $leadImage="./images/madrid-82/mateo-ferrer.webp">
     <template slot="sections">
-        <include file="@org/project/cover.html" $imageField="imagePrincipale" />
-        <include file="@org/project/facts.html" ty-scope="ficheTechnique" />
-        <include file="@org/project/story.html" $logoField="logoProjet" $chapterField="recit">
+        <include file="@org/project/cover.html" $imageField="imagePrincipale"
+                 $heroUrl="./images/madrid-82/pavillon-des-pins-sentier.webp" $heroAlt="Le pavillon bas en bois, ouvert sur un sentier entre les pins" />
+        <include file="@org/project/facts.html" ty-scope="ficheTechnique" $place="Cercedilla, Communauté de Madrid" $year="2026"
+                 $program="Abri ouvert, bancs, table commune et rangement de matériel pédagogique."
+                 $client="Syndicat des sentiers de la Sierra (fictif)" $team="Mateo Ferrer, Hugo Bernard, Amara Diallo"
+                 $mission="Conception, implantation et mise au point des portiques préfabriqués." $area="145 m²" $status="Étude et prototype, 2026" />
+        <include file="@org/project/story.html" $logoField="logoProjet" $chapterField="recit"
+                 $projectLogo="./images/madrid-82/pavillon-des-pins-logo.png">
             <section class="space-y-5" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
                 <h2 class="h2 text-balance">Un toit au bord du sentier</h2>
                 <p>À l’entrée d’un chemin de randonnée, le pavillon sert de point de rendez-vous aux marcheurs et de salle ouverte aux classes qui viennent observer la forêt. Un grand toit couvre une table, quelques bancs et un local pour le matériel pédagogique. On peut s’y arrêter le temps de déplier une carte ou de regarder passer une averse.</p>
