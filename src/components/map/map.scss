@@ -126,3 +126,36 @@
         background-size: 1.25rem 1.25rem;
     }
 }
+
+.project-map-marker {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+
+    &[tabindex] { cursor: pointer; }
+    &:focus-visible { outline: 2px solid var(--color-neutral-900); }
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: .875rem;
+        height: .875rem;
+        margin: auto;
+        border-radius: 50%;
+        background-color: var(--color-brand-yellow);
+        pointer-events: none;
+    }
+
+    &::after { border: 1px solid var(--color-neutral-900); }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &::before { animation: project-map-pulse 1s ease-out infinite; }
+    }
+}
+
+@keyframes project-map-pulse {
+    from { opacity: .8; }
+    to { transform: scale(3); opacity: 0; }
+}

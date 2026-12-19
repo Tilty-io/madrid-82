@@ -1,5 +1,5 @@
 import maplibregl from 'maplibre-gl';
-import { BASEMAPS, MAP_ERRORS, createMapStyle, getThemeColor } from './map-config.js';
+import { BASEMAPS, MAP_ERRORS, createMapStyle } from './map-config.js';
 
 /**
  * Lit un repère Tilty en coordonnées MapLibre, ou écarte une saisie incomplète.
@@ -82,12 +82,13 @@ export class ProjectMap {
             };
 
             const bounds = new maplibregl.LngLatBounds();
-            const color = getThemeColor('--color-level-9');
             for (const { lngLat, name } of pins) {
-                const marker = new maplibregl.Marker({ color }).setLngLat(lngLat);
+                const element = document.createElement('div');
+                element.className = 'project-map-marker';
+                const marker = new maplibregl.Marker({ element }).setLngLat(lngLat);
                 if (name) {
-                    marker.getElement().setAttribute('aria-label', name);
-                    marker.setPopup(new maplibregl.Popup({ offset: 28, closeButton: false }).setText(name));
+                    element.setAttribute('aria-label', name);
+                    marker.setPopup(new maplibregl.Popup({ offset: 16, closeButton: false }).setText(name));
                 }
                 markers.push(marker.addTo(map));
                 bounds.extend(lngLat);
