@@ -3,6 +3,9 @@ const DEFAULT_COLOR_THEME = 'light';
 
 /** @typedef {'light' | 'dark'} ColorThemeName */
 
+/** @type {{ theme: ColorThemeName }} */
+const colorThemeState = { theme: DEFAULT_COLOR_THEME };
+
 /**
  * Pilote le thème clair ou sombre commun aux tokens Figma et DaisyUI.
  */
@@ -11,8 +14,8 @@ export class ColorTheme {
      * Prépare l'état du thème à partir du stockage ou du thème clair par défaut.
      */
     constructor() {
-        /** @type {ColorThemeName} */
-        this.theme = this.resolveTheme();
+        this.state = colorThemeState;
+        this.state.theme = this.resolveTheme();
     }
 
     /**
@@ -28,7 +31,7 @@ export class ColorTheme {
      * @returns {boolean}
      */
     get isDark() {
-        return this.theme === 'dark';
+        return this.state.theme === 'dark';
     }
 
     /**
@@ -101,7 +104,7 @@ export class ColorTheme {
      * @returns {void}
      */
     applyTheme(theme) {
-        this.theme = theme;
+        this.state.theme = theme;
         document.documentElement.dataset.theme = theme;
     }
 }

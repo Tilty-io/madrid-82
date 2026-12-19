@@ -71,7 +71,7 @@
   <div class="border-t border-neutral-0/15">
     <div class="container mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <p class="caption text-neutral-0/80">© Madrid 82</p>
-      <div class="footer-social-links flex items-center gap-4">
+      <div class="footer-social-links flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
         <div class="contents" ty-scope="globals.nav.footer">
           <a class="hover-icon text-neutral-0/80" aria-label="Instagram"
              ty-if="has(instagram.href) && instagram.href != null && instagram.href != ''" ty-href="instagram">
@@ -98,7 +98,10 @@
             <include file="@comp/icon.html" $icon="lucide/message-circle.svg" $size="16" $color="currentColor" />
           </a>
         </div>
-        <include file="@mol/nav/language-switch.html" class="[&>summary>img]:w-5" $placement="dropdown-top dropdown-end" />
+        <div class="flex items-center gap-1">
+          <include file="@mol/nav/theme-switch.html" />
+          <include file="@mol/nav/language-switch.html" class="[&>summary>img]:w-5" $placement="dropdown-top dropdown-end" />
+        </div>
       </div>
     </div>
   </div>

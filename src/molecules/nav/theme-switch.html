@@ -1,0 +1,6 @@
+<button type="button" class="btn btn-ghost btn-circle size-11 shrink-0 aria-pressed:bg-level-4/25"
+        x-data="colorTheme" x-on:click="toggle()" x-bind:aria-pressed="isDark"
+        aria-label="Mode sombre"
+        ty-bind:aria-label="has(globals.translations.darkMode) && globals.translations.darkMode != '' ? globals.translations.darkMode : 'Mode sombre'">
+    <include file="@comp/icon.html" $icon="lucide/sun-moon.svg" $size="18" aria-hidden="true" />
+</button>
