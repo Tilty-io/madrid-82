@@ -1,0 +1,41 @@
+.site-search-thumbnail {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.site-search-result:is(:hover, :focus-visible) {
+    background-color: var(--color-level-0);
+
+    .site-search-result-title {
+        text-decoration: underline;
+        text-underline-offset: .2em;
+    }
+
+    .site-search-thumbnail {
+        z-index: 1;
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .site-search-thumbnail {
+        scale: .9;
+        transition: opacity .25s ease, scale .25s ease-out, transform .25s ease-out, visibility .25s;
+    }
+
+    .site-search-result:is(:hover, :focus-visible) .site-search-thumbnail {
+        scale: 1;
+
+        @starting-style {
+            opacity: 0;
+            scale: .9;
+        }
+    }
+
+    @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+        .site-search-thumbnail {
+            transform: translateY(var(--magnetic-y, 0px));
+        }
+    }
+}
