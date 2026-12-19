@@ -21,7 +21,7 @@
             </div>
 
             <div role="search">
-                <input type="search" class="input p w-full border-level-4 bg-level-0 text-level-9"
+                <input type="search" class="input p w-full border-level-4 bg-level-0 text-level-9 focus:border-primary focus:outline-hidden focus:shadow-none"
                        aria-labelledby="site-search-title" autocomplete="off" autofocus x-model="query"
                        x-on:keydown.escape.prevent="$refs.dialog.close()"
                        placeholder="Saisissez un mot-clé" ty-bind:placeholder="globals.translations.search.placeholder" />
