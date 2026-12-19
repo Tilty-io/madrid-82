@@ -15,7 +15,12 @@
              ty-src="meta.thumbnail.resize(1200, 1000)" ty-alt="meta.thumbnail.description"
              loading="lazy" decoding="async" />
         <span id="lieu-{{$image}}" ty-id="'lieu-projet-' + string(index)"
-              class="caption self-start rounded-full bg-neutral-900/80 px-3 py-1" ty-text="titre.lieu">{{$place}}</span>
+              class="caption flex items-center gap-1 self-start rounded-full bg-neutral-900/80 px-3 py-1 motion-safe:transition-colors"
+              x-bind:class="{ 'text-brand-yellow': progress >= 0.75 }">
+            <include file="@comp/icon.html" $icon="lucide/map-pin.svg" $size="12" class="shrink-0" aria-hidden="true"
+                     ty-if="titre.lieu != null && titre.lieu != ''" />
+            <span ty-text="titre.lieu">{{$place}}</span>
+        </span>
         <div>
             <h2 id="titre-{{$image}}" ty-id="'titre-projet-' + string(index)" class="h3">
                 <span ty-text="titre.intitule != null && titre.intitule != '' ? titre.intitule : meta.name"
