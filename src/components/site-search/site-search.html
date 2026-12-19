@@ -1,0 +1,52 @@
+<div class="shrink-0" x-data="siteSearch"
+     x-on:tilty:accesschange.window="refresh($refs.dialog.open)"
+     x-on:pageshow.window="if ($event.persisted) refresh($refs.dialog.open)">
+    <button type="button" class="btn btn-ghost btn-circle min-h-11 min-w-11"
+            aria-haspopup="dialog" aria-controls="site-search-dialog"
+            x-on:click="$refs.dialog.showModal(); load()">
+        <span aria-hidden="true"><include file="@comp/icon.html" $icon="lucide/search.svg" $size="20" /></span>
+        <span class="sr-only" ty-text="globals.translations.search.label">Rechercher sur le site</span>
+    </button>
+
+    <dialog id="site-search-dialog" class="modal" aria-labelledby="site-search-title" x-ref="dialog">
+        <div class="modal-box max-w-xl space-y-4 bg-level-0 text-level-9" data-lenis-prevent>
+            <div class="flex items-center justify-between gap-3">
+                <h2 id="site-search-title" class="h4" ty-text="globals.translations.search.label">Rechercher sur le site</h2>
+                <form method="dialog">
+                    <button class="btn btn-ghost btn-circle min-h-11 min-w-11">
+                        <span aria-hidden="true"><include file="@comp/icon.html" $icon="lucide/x.svg" $size="20" /></span>
+                        <span class="sr-only" ty-text="globals.translations.search.close">Fermer la recherche</span>
+                    </button>
+                </form>
+            </div>
+
+            <div role="search">
+                <input type="search" class="input p w-full border-level-4 bg-level-0 text-level-9"
+                       aria-labelledby="site-search-title" autocomplete="off" autofocus x-model="query"
+                       x-on:keydown.escape.prevent="$refs.dialog.close()"
+                       placeholder="Saisissez un mot-clé" ty-bind:placeholder="globals.translations.search.placeholder" />
+            </div>
+
+            <div>
+                <div role="status" class="p-sm text-level-6">
+                    <span x-show="status === 'loading'" ty-text="globals.translations.search.loading">Chargement de la recherche…</span>
+                    <span x-show="status === 'error'" ty-text="globals.translations.search.unavailable">La recherche est momentanément indisponible.</span>
+                    <span x-show="status === 'ready' && terms.length && !results.length" ty-text="globals.translations.search.empty">Aucun résultat.</span>
+                </div>
+
+                <ul class="divide-y divide-level-4" aria-live="polite">
+                    <template x-for="result in results" x-bind:key="result.url">
+                        <li>
+                            <a class="block rounded-field px-3 py-3 hover:bg-level-3 focus-visible:outline-2"
+                               x-bind:href="result.url" x-on:click="$refs.dialog.close()">
+                                <span class="h6 block" x-text="result.title"></span>
+                                <span class="p-sm block text-level-6" x-show="result.description" x-text="result.description"></span>
+                            </a>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </div>
+        <form method="dialog" class="modal-backdrop" aria-hidden="true"><button tabindex="-1"></button></form>
+    </dialog>
+</div>

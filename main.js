@@ -11,6 +11,7 @@ import { SwiperThumbnails } from "@comp/swiper/SwiperThumbnails.js";
 import { HeroHeadingSwiper } from "@comp/swiper/HeroHeadingSwiper.js";
 import { VideoTextSlider } from "@comp/swiper/VideoTextSlider.js";
 import { NavScrolled } from "@comp/nav-scrolled/NavScrolled.js";
+import { SiteSearch } from "@comp/site-search/SiteSearch.js";
 import { MegaMenu } from "@comp/mega-menu/MegaMenu.js";
 import { SideBar } from "@comp/side-bar/SideBar.js";
 import { StyleGuidePreview } from "@comp/style-guide/StyleGuidePreview.js";
@@ -58,6 +59,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('heroHeadingSwiper', (args) => new HeroHeadingSwiper(args));
     Alpine.data('videoTextSlider', (args) => new VideoTextSlider(args));
     Alpine.data('navScrolled', () => new NavScrolled());
+    Alpine.data('siteSearch', () => new SiteSearch());
     Alpine.data('megaMenu', () => new MegaMenu());
     Alpine.data('sideBar', () => new SideBar());
     Alpine.data('styleGuidePreview', () => new StyleGuidePreview());

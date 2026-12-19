@@ -19,6 +19,7 @@
         <include file="@org/navs/madrid-navigation-links.html" class="hidden items-center gap-5 lg:flex"
                  $label="Navigation principale" $listClass="flex items-center gap-5"
                  $linkClass="label block py-2" />
+        <include file="@comp/site-search/site-search.html" />
         <button type="button" class="burger-button burger-button-arrow-right"
                 aria-label="Menu" aria-controls="fell-in-love-menu"
                 x-bind:aria-expanded="drawerOpen === true" x-on:click="toggleDrawer()">
