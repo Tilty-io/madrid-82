@@ -3,8 +3,9 @@
         <div class="mb-7 flex flex-wrap items-baseline justify-between gap-4"
              data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
             <h2 class="h2" ty-text="globals.translations.projets.autres">Découvrir d’autres projets</h2>
-            <a class="link p-sm" href="./page-realisations.html" ty-href="{{$collectionLink=lienCollection}}"
-               ty-text="globals.translations.projets.tous">Toutes les réalisations</a>
+            <a class="label inline-block py-2 text-level-9" href="./page-realisations.html" ty-href="{{$collectionLink=lienCollection}}">
+                <span class="link-underline inline-block" ty-text="globals.translations.projets.tous">Toutes les réalisations</span>
+            </a>
         </div>
         <ul role="list" class="grid gap-6 sm:grid-cols-3" ty-selection="{{$projectSelection=projets}}">
             <slot>

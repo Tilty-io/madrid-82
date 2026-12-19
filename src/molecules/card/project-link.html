@@ -5,7 +5,7 @@
 <li>
     <a href="{{$href}}" ty-href="this" class="block rounded-field" data-reveal="stagger" data-reveal-preset="maskUp">
         <img src="{{$imageUrl}}" ty-src="meta.thumbnail.resize(640, 640)" ty-if="meta.thumbnail != null" alt="" width="1536" height="1024" loading="lazy"
-             decoding="async" class="aspect-3/2 w-full rounded-field object-cover" />
+             decoding="async" class="aspect-3/2 w-full rounded-field bg-level-4/35 object-cover" />
         <h3 class="h5 mt-3">
             <span class="link-underline" ty-text="titre.intitule != null && titre.intitule != '' ? titre.intitule : meta.name"
                   ty-wy-edit="titre.intitule">{{$name}}</span>

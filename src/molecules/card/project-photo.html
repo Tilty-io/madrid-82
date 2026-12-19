@@ -2,9 +2,9 @@
   project-photo.html — Photo légendée et agrandissable de la galerie d’un projet.
   Variables : $imageUrl, $caption.
 -->
-<figure class="space-y-2" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-stagger="0.08">
+<figure class="space-y-2" data-reveal="stagger" data-reveal-preset="maskUp" data-reveal-selector="img, figcaption" data-reveal-stagger="0.08">
     <a href="{{$imageUrl}}" ty-href="this.resize(2400, 2400)"
-       class="lightbox group block overflow-hidden rounded-lg" data-gallery="projet" data-alt="{{$caption}}" ty-bind:data-alt="this.description">
+       class="lightbox group block overflow-hidden rounded-lg bg-level-4/35" data-gallery="projet" data-alt="{{$caption}}" ty-bind:data-alt="this.description">
         <img src="{{$imageUrl}}" ty-src="this.resize(1400, 1400)" alt="{{$caption}}" ty-alt="this.description"
              width="{{$width=1536}}" height="{{$height=1024}}" ty-width="this.width" ty-height="this.height"
              loading="lazy" decoding="async"
