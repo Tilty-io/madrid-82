@@ -8,45 +8,58 @@
         <span class="sr-only" ty-text="globals.translations.search.label">Rechercher sur le site</span>
     </button>
 
-    <dialog id="site-search-dialog" class="modal" aria-labelledby="site-search-title" x-ref="dialog">
-        <div class="modal-box max-w-xl space-y-4 bg-level-0 text-level-9" data-lenis-prevent>
-            <div class="flex items-center justify-between gap-3">
-                <h2 id="site-search-title" class="h4" ty-text="globals.translations.search.label">Rechercher sur le site</h2>
-                <form method="dialog">
+    <dialog id="site-search-dialog" class="modal modal-top" aria-labelledby="site-search-title" x-ref="dialog">
+        <div class="modal-box flex h-dvh max-h-none w-full max-w-none flex-col overflow-hidden rounded-none bg-level-0 p-0 text-level-9">
+            <h2 id="site-search-title" class="sr-only" ty-text="globals.translations.search.label">Rechercher sur le site</h2>
+            <div class="container-c flex w-full shrink-0 items-center gap-3 py-3 md:gap-4 md:py-4">
+                <div role="search" class="relative min-w-0 flex-1">
+                    <span class="pointer-events-none absolute inset-y-0 start-4 grid place-items-center text-level-6" aria-hidden="true">
+                        <include file="@comp/icon.html" $icon="lucide/search.svg" $size="20" />
+                    </span>
+                    <input type="search"
+                           class="input h4 min-h-14 w-full border-level-4 bg-level-1 ps-12 pe-4 text-level-9 focus:border-primary focus:outline-hidden focus:shadow-none md:min-h-16"
+                           aria-labelledby="site-search-title" autocomplete="off" autofocus x-model="query"
+                           x-on:keydown.escape.prevent="$refs.dialog.close()"
+                           placeholder="Saisissez un mot-clé" ty-bind:placeholder="globals.translations.search.placeholder" />
+                </div>
+                <form method="dialog" class="shrink-0">
                     <button class="btn btn-ghost btn-circle min-h-11 min-w-11">
-                        <span aria-hidden="true"><include file="@comp/icon.html" $icon="lucide/x.svg" $size="20" /></span>
+                        <span aria-hidden="true"><include file="@comp/icon.html" $icon="lucide/x.svg" $size="24" /></span>
                         <span class="sr-only" ty-text="globals.translations.search.close">Fermer la recherche</span>
                     </button>
                 </form>
             </div>
 
-            <div role="search">
-                <input type="search" class="input p w-full border-level-4 bg-level-0 text-level-9 focus:border-primary focus:outline-hidden focus:shadow-none"
-                       aria-labelledby="site-search-title" autocomplete="off" autofocus x-model="query"
-                       x-on:keydown.escape.prevent="$refs.dialog.close()"
-                       placeholder="Saisissez un mot-clé" ty-bind:placeholder="globals.translations.search.placeholder" />
-            </div>
+            <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-level-3 bg-level-2" data-lenis-prevent>
+                <div class="container-c py-6 md:py-10">
+                    <div role="status" class="p-sm text-level-6">
+                        <span x-show="status === 'loading'" ty-text="globals.translations.search.loading">Chargement de la recherche…</span>
+                        <span x-show="status === 'error'" ty-text="globals.translations.search.unavailable">La recherche est momentanément indisponible.</span>
+                        <span x-show="status === 'ready' && terms.length && !results.length" ty-text="globals.translations.search.empty">Aucun résultat.</span>
+                    </div>
 
-            <div>
-                <div role="status" class="p-sm text-level-6">
-                    <span x-show="status === 'loading'" ty-text="globals.translations.search.loading">Chargement de la recherche…</span>
-                    <span x-show="status === 'error'" ty-text="globals.translations.search.unavailable">La recherche est momentanément indisponible.</span>
-                    <span x-show="status === 'ready' && terms.length && !results.length" ty-text="globals.translations.search.empty">Aucun résultat.</span>
+                    <ul class="divide-y divide-level-4 border-y border-level-4" x-show="results.length" aria-live="polite">
+                        <template x-for="result in results" x-bind:key="result.url">
+                            <li>
+                                <a class="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-2 py-5 hover:bg-level-0
+                                          focus-visible:bg-level-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-ochre
+                                          motion-safe:transition-colors md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] md:gap-x-8 md:px-4 md:py-7 dark:focus-visible:outline-brand-yellow"
+                                   x-bind:href="result.url" x-on:click="$refs.dialog.close()">
+                                    <span class="h5 col-start-1 row-start-1 wrap-anywhere" x-text="result.title"></span>
+                                    <span class="p-sm col-start-1 row-start-2 text-level-6 md:col-start-2 md:row-start-1"
+                                          x-show="result.description" x-text="result.description"></span>
+                                    <span class="col-start-2 row-start-1 grid size-9 place-items-center rounded-full border border-level-4 bg-level-0
+                                                 group-hover:border-brand-yellow group-hover:bg-brand-yellow group-hover:text-neutral-800
+                                                 group-focus-visible:border-brand-yellow group-focus-visible:bg-brand-yellow group-focus-visible:text-neutral-800
+                                                 motion-safe:transition-colors md:col-start-3 md:size-11" aria-hidden="true">
+                                        <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="16" />
+                                    </span>
+                                </a>
+                            </li>
+                        </template>
+                    </ul>
                 </div>
-
-                <ul class="divide-y divide-level-4" aria-live="polite">
-                    <template x-for="result in results" x-bind:key="result.url">
-                        <li>
-                            <a class="block rounded-field px-3 py-3 hover:bg-level-3 focus-visible:outline-2"
-                               x-bind:href="result.url" x-on:click="$refs.dialog.close()">
-                                <span class="h6 block" x-text="result.title"></span>
-                                <span class="p-sm block text-level-6" x-show="result.description" x-text="result.description"></span>
-                            </a>
-                        </li>
-                    </template>
-                </ul>
             </div>
         </div>
-        <form method="dialog" class="modal-backdrop" aria-hidden="true"><button tabindex="-1"></button></form>
     </dialog>
 </div>
