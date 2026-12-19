@@ -1,4 +1,9 @@
 <include file="@layout/project.html" $project="Projet">
+    <template slot="collaborateurs">
+        <li ty-list-item="collaborateur">
+            <include file="@mol/card/project-collaborator.html" />
+        </li>
+    </template>
     <template slot="sections">
         <div ty-list="blocs">
             <include file="@org/project/cover.html" ty-list-item="couverture" />

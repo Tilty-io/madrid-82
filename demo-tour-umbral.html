@@ -1,5 +1,15 @@
 <include file="@layout/project.html" $project="La Tour Umbral" $place="Castellana, Madrid"
          $year="2026" $leadName="Leïla Haddad" $leadPhoto="leila-haddad" $leadImage="./images/madrid-82/leila-haddad.webp">
+    <template slot="collaborateurs">
+        <li ty-ignore>
+            <include file="@mol/card/project-collaborator.html" $photo="noa-serrano"
+                     $image="./images/madrid-82/noa-serrano.webp" $name="Noa Serrano" />
+        </li>
+        <li ty-ignore>
+            <include file="@mol/card/project-collaborator.html" $photo="mateo-ferrer"
+                     $image="./images/madrid-82/mateo-ferrer.webp" $name="Mateo Ferrer" />
+        </li>
+    </template>
     <template slot="sections">
         <include file="@org/project/cover.html" $imageField="imagePrincipale"
                  $heroUrl="./images/madrid-82/tour-umbral-exterieur.webp" $heroAlt="La tour de pierre et de verre cadrée depuis le parvis planté"

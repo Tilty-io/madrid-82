@@ -22,15 +22,13 @@
                             ty-text="intitule != null && intitule != '' ? intitule : root.meta.name" ty-wy-edit="intitule">{{$project}}</h1>
                     </template>
                     <template slot="details">
-                        <a class="label inline-flex items-center gap-2 rounded-field"
-                           href="./page-equipe.html#membre-{{$leadPhoto}}" ty-href="responsableProjet"
-                           ty-if="has(responsableProjet.meta.uid) && responsableProjet.meta.uid != ''"
-                           ty-wy-edit="responsableProjet" ty-wy-ignore="children">
-                            <img src="{{$leadImage}}" ty-src="responsableProjet.portrait.resize(80, 80)"
-                                 ty-if="has(responsableProjet.portrait.meta.uid) && responsableProjet.portrait.meta.uid != ''"
-                                 alt="" width="40" height="40" class="size-10 rounded-full bg-level-4/35 object-cover object-[center_28%]" />
-                            <span class="link-underline" ty-text="responsableProjet.nom">{{$leadName}}</span>
-                        </a>
+                        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+                            <include file="@mol/card/project-collaborator.html" $profile="responsableProjet"
+                                     $photo="{{$leadPhoto}}" $image="{{$leadImage}}" $name="{{$leadName}}" />
+                            <ul role="list" class="contents" ty-list="collaborateurs">
+                                <slot name="collaborateurs" />
+                            </ul>
+                        </div>
                     </template>
                 </include>
             </div>

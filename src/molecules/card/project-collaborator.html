@@ -1,0 +1,9 @@
+<a class="label inline-flex items-center gap-2 rounded-field"
+   href="./page-equipe.html#membre-{{$photo}}" ty-href="{{$profile=profil}}"
+   ty-if="has({{$profile=profil}}.meta.uid) && {{$profile=profil}}.meta.uid != ''"
+   ty-wy-edit="{{$profile=profil}}" ty-wy-ignore="children">
+    <img src="{{$image}}" ty-src="{{$profile=profil}}.portrait.resize(80, 80)"
+         ty-if="has({{$profile=profil}}.portrait.meta.uid) && {{$profile=profil}}.portrait.meta.uid != ''"
+         alt="" width="40" height="40" class="size-10 shrink-0 rounded-full bg-level-4/35 object-cover object-[center_28%]" />
+    <span class="link-underline" ty-text="{{$profile=profil}}.nom">{{$name}}</span>
+</a>
