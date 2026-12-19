@@ -4,18 +4,15 @@
  */
 
 .madrid-wordmark {
-    display: inline-flex;
-    align-items: flex-end;
-    gap: .1875rem;
+    color-scheme: light;
 }
 
-.madrid-wordmark::after {
-    content: '';
-    flex: none;
-    height: 24%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background-color: var(--color-brand-yellow);
+:is([data-theme="dark"], footer) .madrid-wordmark {
+    color-scheme: dark;
+}
+
+:is([data-theme="dark"], footer) .madrid-wordmark:not([src$=".svg"]) {
+    filter: brightness(0) invert(1);
 }
 
 .link-underline {
