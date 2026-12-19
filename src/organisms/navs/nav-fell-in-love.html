@@ -9,9 +9,11 @@
     <div class="navbar container-c relative">
       <div class="navbar-start ps-4" ty-scope="logo" ty-wy-edit="this">
         <a href="/" ty-href="link" class="flex min-h-11 min-w-11 items-center">
-          <img src="/images/madrid-82/logo.svg" alt="Madrid 82" width="110" height="22"
-               ty-src="image != null && has(image.meta.uid) && image.meta.uid != '' ? image.resize(330, 100) : './images/madrid-82/logo.svg'"
-               class="h-5.5 w-auto object-contain" />
+          <span class="madrid-wordmark h-5.5">
+            <img src="/images/madrid-82/logo.svg" alt="Madrid 82" width="110" height="22"
+                 ty-src="image != null && has(image.meta.uid) && image.meta.uid != '' ? image.resize(330, 100) : './images/madrid-82/logo.svg'"
+                 class="h-full w-auto object-contain" />
+          </span>
         </a>
       </div>
 

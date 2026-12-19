@@ -3,6 +3,21 @@
  * Utiliser exclusivement les tokens de couleur et les classes typographiques de Starter Zero.
  */
 
+.madrid-wordmark {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: .1875rem;
+}
+
+.madrid-wordmark::after {
+    content: '';
+    flex: none;
+    height: 24%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--color-brand-yellow);
+}
+
 .link-underline {
     background-image: linear-gradient(var(--color-primary), var(--color-primary));
     background-position: right bottom;

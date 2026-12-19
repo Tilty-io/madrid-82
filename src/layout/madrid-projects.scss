@@ -124,15 +124,13 @@
     width: .24em;
     height: .24em;
     margin-inline-start: .12em;
-    border-radius: 50%;
-    background-color: var(--color-brand-yellow);
 
     &::before {
       position: absolute;
       inset: 0;
       z-index: -1;
       content: '';
-      border-radius: inherit;
+      border-radius: 50%;
       background-color: var(--project-cover-color, var(--color-brand-yellow));
       transform: scale(calc(1 + (var(--project-cover-scale, 1) - 1) * var(--project-reveal, 0)));
       pointer-events: none;

@@ -33,9 +33,11 @@
       <!-- Brand -->
       <div class="space-y-4">
         <a href="/" ty-href="globals.nav.logo.link">
-          <img src="/images/madrid-82/logo.svg" alt="Madrid 82" width="160" height="32"
-               ty-src="globals.nav.logo.image != null && has(globals.nav.logo.image.meta.uid) && globals.nav.logo.image.meta.uid != '' ? globals.nav.logo.image.resize(480, 120) : './images/madrid-82/logo.svg'"
-               class="h-8 w-auto brightness-0 invert" />
+          <span class="madrid-wordmark h-8">
+            <img src="/images/madrid-82/logo.svg" alt="Madrid 82" width="160" height="32"
+                 ty-src="globals.nav.logo.image != null && has(globals.nav.logo.image.meta.uid) && globals.nav.logo.image.meta.uid != '' ? globals.nav.logo.image.resize(480, 120) : './images/madrid-82/logo.svg'"
+                 class="h-full w-auto brightness-0 invert" />
+          </span>
         </a>
       </div>
 
