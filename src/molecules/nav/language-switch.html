@@ -1,4 +1,4 @@
-<details class="dropdown dropdown-center {{$placement}} hidden has-[a[href]]:inline-block" x-data
+<details class="dropdown {{$placement}} hidden has-[a[href]]:inline-block" x-data
          x-on:click.outside="$el.open = false"
          x-on:keydown.escape="if ($el.open) { $event.preventDefault(); $el.open = false; $refs.trigger.focus() }">
     <summary class="grid size-11 cursor-pointer list-none place-items-center focus-visible:outline-2
@@ -9,24 +9,26 @@
         <img src="/images/madrid-82/flag-gb.svg" alt="English" width="24" height="16"
              ty-if="locale == 'en'" ty-src="'./images/madrid-82/flag-gb.svg'" />
     </summary>
-    <ul class="dropdown-content z-10 min-w-40 divide-y divide-level-4 border border-level-4 bg-level-0 text-level-9"
+    <ul class="dropdown-content z-10 w-max min-w-32 rounded-field border border-neutral-0/15 bg-neutral-800 p-1 text-neutral-0 shadow-lg"
         aria-label="Langues / Languages">
         <li>
-            <a class="group grid min-h-11 grid-cols-[auto_1fr_auto] items-center gap-3 px-3 focus-visible:outline-2"
+            <a class="group grid min-h-11 grid-cols-[auto_1fr_auto] items-center gap-2 rounded-field px-2.5 hover:bg-neutral-700
+                      focus-visible:bg-neutral-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-yellow"
                lang="fr" hreflang="fr" ty-href="root.meta.href.fr" ty-bind:aria-current="locale == 'fr' ? 'page' : 'false'">
-                <img src="/images/madrid-82/flag-fr.svg" alt="" width="24" height="16"
+                <img src="/images/madrid-82/flag-fr.svg" alt="" width="20" height="13"
                      ty-src="'./images/madrid-82/flag-fr.svg'" />
-                <span class="p group-hover:underline">Français</span>
-                <span class="size-1.5 rounded-full group-aria-[current=page]:bg-level-8" aria-hidden="true"></span>
+                <span class="caption">Français</span>
+                <span class="size-1.5 rounded-full group-aria-[current=page]:bg-brand-yellow" aria-hidden="true"></span>
             </a>
         </li>
         <li>
-            <a class="group grid min-h-11 grid-cols-[auto_1fr_auto] items-center gap-3 px-3 focus-visible:outline-2"
+            <a class="group grid min-h-11 grid-cols-[auto_1fr_auto] items-center gap-2 rounded-field px-2.5 hover:bg-neutral-700
+                      focus-visible:bg-neutral-700 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-yellow"
                lang="en" hreflang="en" ty-href="root.meta.href.en" ty-bind:aria-current="locale == 'en' ? 'page' : 'false'">
-                <img src="/images/madrid-82/flag-gb.svg" alt="" width="24" height="16"
+                <img src="/images/madrid-82/flag-gb.svg" alt="" width="20" height="10"
                      ty-src="'./images/madrid-82/flag-gb.svg'" />
-                <span class="p group-hover:underline">English</span>
-                <span class="size-1.5 rounded-full group-aria-[current=page]:bg-level-8" aria-hidden="true"></span>
+                <span class="caption">English</span>
+                <span class="size-1.5 rounded-full group-aria-[current=page]:bg-brand-yellow" aria-hidden="true"></span>
             </a>
         </li>
     </ul>
