@@ -1,0 +1,26 @@
+<section class="container-c" x-data="projectMap" ty-wy-edit="this">
+    <div data-project-map-config data-basemap="default" ty-bind:data-basemap="fondCarte" hidden>
+        <div ty-list="reperes">
+            <div ty-list-item="repere" data-project-map-pin
+                 ty-bind:data-latitude="latitude" ty-bind:data-longitude="longitude"
+                 ty-bind:data-name="nom"></div>
+        </div>
+    </div>
+
+    <div data-project-map-content class="py-14 md:py-20" hidden>
+        <header class="mb-7 flex flex-wrap items-center justify-between gap-4 md:mb-10">
+            <h2 class="h2" ty-text="globals.translations.carteProjet.titre">Localisation</h2>
+            <label data-project-map-picker>
+                <span class="sr-only" ty-text="globals.translations.carteProjet.fond">Fond de carte</span>
+                <select class="select select-sm" ty-wy-ignore>
+                    <option value="default" ty-text="globals.translations.carteProjet.plan">Plan</option>
+                    <option value="sat" ty-text="globals.translations.carteProjet.satellite">Satellite</option>
+                    <option value="terrain" ty-text="globals.translations.carteProjet.topographie">Topographie</option>
+                </select>
+            </label>
+        </header>
+        <div class="h-80 bg-level-3 md:h-112" data-project-map-canvas ty-wy-ignore
+             role="region" aria-label="Localisation" ty-bind:aria-label="globals.translations.carteProjet.titre"></div>
+        <p data-project-map-error class="caption" role="status" hidden></p>
+    </div>
+</section>

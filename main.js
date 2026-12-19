@@ -22,6 +22,7 @@ import { ScrollManager } from "@comp/scroll/ScrollManager.js";
 import { ParallaxManager } from "@comp/scroll/ParallaxManager.js";
 import { RevealManager } from "@comp/scroll/RevealManager.js";
 import { InteractiveMap } from "@comp/map/InteractiveMap.js";
+import { ProjectMap } from "@comp/map/ProjectMap.js";
 import { PageTransitionManager } from "@comp/page-transition/PageTransitionManager.js";
 import { PageCurtain } from "@comp/page-transition/PageCurtain.js";
 import { ColorTheme } from "@comp/color-theme/ColorTheme.js";
@@ -67,6 +68,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('stickyStats', (options) => new StickyStats(options));
     Alpine.data('stickyKeysMedias', (options) => new StickyKeysMedias(options));
     Alpine.data('interactiveMap', () => new InteractiveMap());
+    Alpine.data('projectMap', () => new ProjectMap());
     Alpine.data('magnetic', (options) => new Magnetic(options));
     Alpine.data('projectTileReveal', () => new ProjectTileReveal());
 

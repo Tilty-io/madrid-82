@@ -2,7 +2,7 @@
  * Configuration partagée du composant carte.
  */
 
-const PUBLIC_BASE_URL = import.meta.env.BASE_URL || './';
+const PUBLIC_BASE_URL = import.meta.env?.BASE_URL || './';
 
 const THEME_PALETTE_VARS = [
     '--color-primary',
@@ -60,7 +60,7 @@ export const BASEMAPS = [
         sourceId: 'basemap-default',
         layerId: 'basemap-default',
         tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-        attribution: '&copy; OpenStreetMap contributors',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     },
     {
         id: 'sat',
