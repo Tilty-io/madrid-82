@@ -6,7 +6,7 @@
     <a class="madrid-project-tile text-neutral-0" href="{{$href}}" ty-href="this" aria-labelledby="titre-{{$image}}"
        ty-bind:aria-labelledby="'titre-projet-' + string(index)" aria-describedby="lieu-{{$image}} detail-{{$image}}"
        ty-bind:aria-describedby="'lieu-projet-' + string(index) + ' detail-projet-' + string(index)"
-       x-data="projectTileReveal" x-bind:data-project-reveal="true" x-bind:class="{ 'is-open': open }"
+       x-data="projectTileReveal" x-bind:data-project-reveal="true"
        x-bind:style="{ '--project-reveal': progress, '--project-cover-scale': coverScale,
                        '--project-cover-color': coverColor, '--project-detail-height': detailHeight + 'px' }"
        x-on:pointerenter="enter($event)" x-on:pointerleave="leave($event)"
@@ -14,18 +14,13 @@
         <img class="madrid-project-tile-image bg-level-4" src="/images/madrid-82/{{$image}}.webp" alt="{{$imageAlt}}"
              ty-src="meta.thumbnail.resize(1200, 1000)" ty-alt="meta.thumbnail.description"
              loading="lazy" decoding="async" />
-        <div class="flex items-start justify-between gap-5">
-            <span id="lieu-{{$image}}" ty-id="'lieu-projet-' + string(index)"
-                  class="caption rounded-full bg-neutral-900/80 px-3 py-1" ty-text="titre.lieu">{{$place}}</span>
-            <span class="madrid-project-tile-arrow pointer-events-none grid shrink-0 place-items-center"
-                  aria-hidden="true" x-ref="arrow">
-                <include file="@comp/icon.html" $icon="lucide/arrow-up-right.svg" $size="20" />
-            </span>
-        </div>
+        <span id="lieu-{{$image}}" ty-id="'lieu-projet-' + string(index)"
+              class="caption self-start rounded-full bg-neutral-900/80 px-3 py-1" ty-text="titre.lieu">{{$place}}</span>
         <div>
-            <h2 id="titre-{{$image}}" ty-id="'titre-projet-' + string(index)" class="h3"
-                ty-text="titre.intitule != null && titre.intitule != '' ? titre.intitule : meta.name"
-                ty-wy-edit="titre.intitule">{{$name}}</h2>
+            <h2 id="titre-{{$image}}" ty-id="'titre-projet-' + string(index)" class="h3">
+                <span ty-text="titre.intitule != null && titre.intitule != '' ? titre.intitule : meta.name"
+                      ty-wy-edit="titre.intitule">{{$name}}</span><span aria-hidden="true">&NoBreak;<span class="madrid-project-tile-dot" x-ref="dot"></span></span>
+            </h2>
             <div class="madrid-project-tile-detail">
                 <p id="detail-{{$image}}" ty-id="'detail-projet-' + string(index)" class="p-sm max-w-sm" ty-text="meta.seo.description" x-ref="detail">{{$description}}</p>
             </div>

@@ -5,7 +5,6 @@ export class ProjectTileReveal {
     coverScale = 1;
     detailHeight = 0;
     coverColor = '';
-    open = false;
 
     constructor() {
         Object.defineProperty(this, 'reveal', {
@@ -25,9 +24,9 @@ export class ProjectTileReveal {
     }
 
     setOpen(open) {
-        this.coverScale = Math.hypot(this.$root.clientWidth, this.$root.clientHeight) * 2 / this.$refs.arrow.offsetWidth;
+        const dotWidth = this.$refs.dot.getBoundingClientRect().width;
+        this.coverScale = Math.hypot(this.$root.clientWidth, this.$root.clientHeight) * 2 / dotWidth;
         this.detailHeight = this.$refs.detail.scrollHeight;
-        this.open = open;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             this.reveal.jump(Number(open));
             return;
