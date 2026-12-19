@@ -168,6 +168,10 @@
   th {
     width: 39%;
     padding-inline-end: 1rem;
+
+    @media (width < 48rem) {
+      font-size: 1rem;
+    }
   }
 
   td.p { color: var(--color-level-6); }
