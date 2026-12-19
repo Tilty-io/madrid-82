@@ -1,9 +1,18 @@
+.site-search-input::-webkit-search-cancel-button {
+    appearance: none;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    background-color: var(--color-level-5);
+    mask: url('../../atoms/icons/lucide/x.svg') center / 1.125rem no-repeat;
+    cursor: pointer;
+}
+
 .site-search-thumbnail {
     visibility: hidden;
     opacity: 0;
 }
 
-.site-search-result:is(:hover, :focus-visible) {
+.site-search-result.is-active {
     background-color: var(--color-level-0);
 
     .site-search-result-title {
@@ -18,13 +27,20 @@
     }
 }
 
+.site-search-results:has(.site-search-result.is-active) .site-search-result:not(.is-active) {
+    &,
+    .site-search-thumbnail {
+        transition-duration: 0s;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .site-search-thumbnail {
         scale: .9;
         transition: opacity .25s ease, scale .25s ease-out, transform .25s ease-out, visibility .25s;
     }
 
-    .site-search-result:is(:hover, :focus-visible) .site-search-thumbnail {
+    .site-search-result.is-active .site-search-thumbnail {
         scale: 1;
 
         @starting-style {

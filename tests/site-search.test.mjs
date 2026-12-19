@@ -2,6 +2,41 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { SiteSearch } from '../src/components/site-search/SiteSearch.js';
 
+test('fait passer la sélection entre la souris et les flèches sans réactiver le survol immobile', () => {
+    const search = new SiteSearch();
+    const ownerDocument = { activeElement: null };
+    const input = {
+        matches: () => false,
+        focus: () => { ownerDocument.activeElement = input; },
+    };
+    const results = ['/studio', '/projets'].map(url => ({ url, thumbnail: '' }));
+    const links = results.map(result => ({
+        ownerDocument,
+        matches: () => true,
+        focus() {
+            ownerDocument.activeElement = this;
+            search.selectResult(result);
+        },
+    }));
+    const list = { querySelectorAll: () => links };
+    const move = clientY => search.movePointer({
+        pointerType: 'mouse', clientX: 24, clientY, currentTarget: links[1],
+    }, results[1]);
+
+    input.focus();
+    assert.equal(move(180), true);
+    assert.equal(search.activeUrl, '/projets');
+    assert.equal(ownerDocument.activeElement, input);
+    search.pointerPosition = { x: 24, y: 180 };
+    search.moveFocus({ target: input, preventDefault() {} }, 1, input, list);
+    assert.equal(search.activeUrl, '/studio');
+    assert.equal(move(180), false);
+    assert.equal(search.activeUrl, '/studio');
+    assert.equal(move(181), true);
+    assert.equal(search.activeUrl, '/projets');
+    assert.equal(ownerDocument.activeElement, links[1]);
+});
+
 test('classe les titres en premier et efface les documents quand la session change', async ({ mock }) => {
     globalThis.document = { querySelector: () => ({ content: '/api/search-preview' }) };
     globalThis.location = { href: 'https://example.test/preview' };

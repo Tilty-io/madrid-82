@@ -62,6 +62,8 @@ export class SiteSearch {
     status = 'idle';
     documents = [];
     request = null;
+    activeUrl = null;
+    pointerPosition = null;
 
     get terms() {
         return normalize(this.query).match(/[\p{L}\p{N}]+/gu) ?? [];
@@ -93,7 +95,30 @@ export class SiteSearch {
 
         const next = fromInput ? links.at(direction > 0 ? 0 : -1) : links[index + direction] ?? input;
         event.preventDefault();
+        this.activeUrl = null;
         next.focus();
+    }
+
+    selectResult(result) {
+        this.activeUrl = result.url;
+        void this.showThumbnail(result);
+    }
+
+    clearResult(result) {
+        if (this.activeUrl === result.url) this.activeUrl = null;
+    }
+
+    /** Un défilement au clavier peut changer la ligne sous une souris immobile. */
+    movePointer(event, result) {
+        const { pointerType, clientX, clientY, currentTarget: link } = event;
+        if (pointerType !== 'mouse' || (this.pointerPosition?.x === clientX && this.pointerPosition?.y === clientY)) return false;
+
+        if (this.activeUrl !== result.url) {
+            const focused = link.ownerDocument.activeElement;
+            if (focused !== link && focused?.matches('.site-search-result')) link.focus({ preventScroll: true });
+            this.selectResult(result);
+        }
+        return true;
     }
 
     /** Charge l'aperçu à la première interaction avec le résultat. */
@@ -143,6 +168,7 @@ export class SiteSearch {
 
     refresh(open) {
         this.destroy();
+        this.activeUrl = null;
         this.documents = [];
         this.status = 'idle';
         if (open) void this.load();
