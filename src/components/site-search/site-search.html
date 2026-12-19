@@ -12,12 +12,12 @@
         <div class="modal-box flex h-dvh max-h-none w-full max-w-none flex-col overflow-hidden rounded-none bg-level-0 p-0 text-level-9">
             <h2 id="site-search-title" class="sr-only" ty-text="globals.translations.search.label">Rechercher sur le site</h2>
             <div class="container-c flex w-full shrink-0 items-center gap-3 py-3 md:gap-4 md:py-4">
-                <div role="search" class="relative min-w-0 flex-1">
-                    <span class="pointer-events-none absolute inset-y-0 start-4 grid place-items-center text-level-6" aria-hidden="true">
+                <div role="search" class="h4 relative min-w-0 flex-1">
+                    <span class="pointer-events-none absolute inset-y-0 start-4 z-10 grid place-items-center text-level-6" aria-hidden="true">
                         <include file="@comp/icon.html" $icon="lucide/search.svg" $size="20" />
                     </span>
                     <input type="search"
-                           class="input h4 min-h-14 w-full border-level-4 bg-level-1 ps-12 pe-4 text-level-9 focus:border-primary focus:outline-hidden focus:shadow-none md:min-h-16"
+                           class="input min-h-14 w-full border-level-4 bg-level-1 ps-12 pe-4 text-level-9 [font:inherit] focus:border-primary focus:outline-hidden focus:shadow-none md:min-h-16"
                            aria-labelledby="site-search-title" autocomplete="off" autofocus x-model="query"
                            x-on:keydown.escape.prevent="$refs.dialog.close()"
                            placeholder="Saisissez un mot-clé" ty-bind:placeholder="globals.translations.search.placeholder" />
@@ -46,7 +46,7 @@
                                           motion-safe:transition-colors md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] md:gap-x-8 md:px-4 md:py-7 dark:focus-visible:outline-brand-yellow"
                                    x-bind:href="result.url" x-on:click="$refs.dialog.close()">
                                     <span class="h5 col-start-1 row-start-1 wrap-anywhere" x-text="result.title"></span>
-                                    <span class="p-sm col-start-1 row-start-2 text-level-6 md:col-start-2 md:row-start-1"
+                                    <span class="p-sm col-start-1 row-start-2 line-clamp-3 text-level-6 md:col-start-2 md:row-start-1 md:line-clamp-2"
                                           x-show="result.description" x-text="result.description"></span>
                                     <span class="col-start-2 row-start-1 grid size-9 place-items-center rounded-full border border-level-4 bg-level-0
                                                  group-hover:border-brand-yellow group-hover:bg-brand-yellow group-hover:text-neutral-800

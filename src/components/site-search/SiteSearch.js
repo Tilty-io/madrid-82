@@ -2,6 +2,17 @@ function normalize(text) {
     return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
 
+/**
+ * Résume le texte indexé lorsqu'une page ne fournit pas de description.
+ * @param {string | null | undefined} content Texte indexé de la page.
+ * @returns {string} Extrait en texte brut.
+ */
+function searchExcerpt(content) {
+    const text = (content ?? '').replace(/\s+/gu, ' ').trim();
+    if (text.length <= 160) return text;
+    return `${text.slice(0, 160).replace(/\s+\S*$/u, '')}…`;
+}
+
 async function fetchJson(url, signal) {
     const response = await fetch(url, { signal, credentials: 'same-origin', cache: 'no-store' });
     if (!response.ok) throw new Error(`Search index HTTP ${response.status}`);
@@ -65,8 +76,8 @@ export class SiteSearch {
 
                 return [{
                     url: destination.href,
-                    title: title || name,
-                    description,
+                    title: (title || name || '').replace(/ — Madrid 82$/u, ''),
+                    description: description || searchExcerpt(content),
                     heading: normalize([title, name].join(' ')),
                     text: normalize([title, name, description, content].join(' ')),
                 }];
