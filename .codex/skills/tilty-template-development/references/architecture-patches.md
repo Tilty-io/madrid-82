@@ -102,7 +102,7 @@ Les patchs de champ/item peuvent modifier `admin.label`, `description`, `compone
 Pour **Clic WYSIWYG**, utilise le paramètre de patch au premier niveau `wysiwygClick: "default" | "ignore" | "parent"` sur le propriétaire réel du champ. Ce réglage est stocké dans `admin.wysiwygClick` et touche toutes ses occurrences ; l’attribut HTML `ty-wy-clic` permet une exception locale. Lis [les priorités, exemples et étapes de vérification](../../tilty-attributes/references/wysiwyg-ux.md#clic--règle-de-propriété-et-exception-html) avant de choisir entre métadonnée et HTML. Les confirmations et fingerprints du workflow d’architecture restent requis.
 
 - `admin.icon` doit être une clé exacte de `supportedAdminIcons.names` retournée par l’outil, ou vide pour l’effacer ; n’invente pas un nom d’icône.
-- `admin.imageuid` doit viser une vraie image de médiathèque prévue comme aperçu d’item.
+- `admin.imageuid` doit viser une vraie image de médiathèque prévue comme aperçu d’item. Suis [la recette des vignettes de blocs](../../tilty-media/references/list-item-previews.md) pour la créer et la vérifier dans « Ajouter ».
 - `displayValueAsLabelPath` doit viser un enfant compatible du champ/item.
 - `select` exige des objets `{value,label}` complets.
 

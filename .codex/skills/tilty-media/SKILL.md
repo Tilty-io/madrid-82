@@ -1,6 +1,6 @@
 ---
 name: tilty-media
-description: "Rechercher, afficher, téléverser, décrire, taguer, affecter et supprimer les images, vidéos, sons et documents de la médiathèque Tilty."
+description: "Gérer les images, vidéos, sons et documents de la médiathèque Tilty et créer des vignettes de blocs à partir du rendu du site."
 ---
 
 # Médias Tilty
@@ -27,7 +27,11 @@ Quand l’utilisateur demande si un fichier existe ou veut le voir, utilise `ass
 
 Garde le lien signé privé et utilise-le depuis le shell. Si le client ne fournit ni liaison ni accès au fichier local exact, demande de joindre le fichier.
 
-`mediaScope=content` convient aux médias éditoriaux. `system` convient aux ressources techniques comme les aperçus d’items de liste ; pour ceux-ci, utilise `origin="list item thumbnail"`, un visuel schématique cohérent avec les voisins, ratio 13:6, sans texte embarqué.
+`mediaScope=content` convient aux médias éditoriaux. Pour les vignettes d’items de liste, utilise `mediaScope=system` et `origin="list item thumbnail"`.
+
+## Créer une vignette de bloc
+
+Pour le sélecteur « Ajouter », suis [la recette des vignettes de blocs](references/list-item-previews.md). Pars du rendu réel, cadre ce qui distingue chaque bloc et compare la série à sa taille d’affichage avant de l’affecter.
 
 ## Modifier et affecter
 
