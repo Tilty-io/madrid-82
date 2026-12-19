@@ -1,4 +1,4 @@
-import { mix, springValue } from 'motion';
+import { animate, mix, motionValue } from 'motion';
 
 export class ProjectTileReveal {
     progress = 0;
@@ -8,7 +8,7 @@ export class ProjectTileReveal {
 
     constructor() {
         Object.defineProperty(this, 'reveal', {
-            value: springValue(0, { stiffness: 500, damping: 60, mass: 1 }),
+            value: motionValue(0),
             writable: true,
         });
     }
@@ -31,7 +31,9 @@ export class ProjectTileReveal {
             this.reveal.jump(Number(open));
             return;
         }
-        this.reveal.set(Number(open));
+        animate(this.reveal, Number(open), open
+            ? { duration: 0.85, ease: [0.7, 0, 0.65, 1] }
+            : { type: 'spring', stiffness: 500, damping: 60, mass: 1 });
     }
 
     enter(event) {
