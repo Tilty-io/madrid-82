@@ -76,7 +76,7 @@ Les alias fixes `dark` et `light` correspondent respectivement à `neutral-900` 
 
 Les tokens `social-linkedin` et `social-instagram` sont réservés au survol et au focus clavier des icônes sociales.
 
-Le token `brand-yellow` fournit le jaune des accents sur fond sombre et le fond des actions principales en mode clair. Utiliser `text-brand-ochre` pour écrire en jaune sur un fond clair.
+Le token `brand-yellow` fournit le jaune des accents sur fond sombre et le fond des actions principales dans les deux modes. Utiliser `text-brand-ochre` pour écrire en jaune sur un fond clair.
 
 ### Modes clair et sombre
 
